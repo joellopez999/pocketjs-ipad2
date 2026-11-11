@@ -1,0 +1,48 @@
+Encargo Google Calendar UTM Fase5 (solo diseño/plan de implementación en código app+backend stub docs; SIN crear OAuth ni tocar Google/Vercel)
+==========================================================================
+Fecha: 2026-11-09 (America/Guayaquil). Depende de Fase 4i (modelo con id/calendarId/ubicacion/descripcion).
+Objetivo: conectar PRIMERO el calendario de la cuenta UTM en solo lectura.
+
+REGLAS DURAS
+- Scope Google: calendar.readonly y/o calendar.events.readonly. Nunca escritura.
+- Credenciales OAuth (client secret, refresh token) SOLO en un backend propio. NUNCA en el iPad, NUNCA en el repo, NUNCA en el .pocket.
+- El iPad NO habla con Google. Solo llama a un endpoint HTTP(S) del backend con un token de acceso del iPad→backend (opaco, rotativo, NO es el token de Google).
+- Zona America/Guayaquil. Ventana: mes visible ±30 días (o inicioVista−7 .. finVista+30). JSON compacto normalizado al modelo 4i:
+  { id, calendarId, titulo, inicio|inicioMs, fin|finMs, todoElDia, ubicacion?, descripcion?, categoria|color, participantes?[] }
+- Caché local en el iPad (fallar a ficticios si no hay red/caché). Refresco cada N minutos (configurable, p.ej. 15). Indicador discreto de última sync / error.
+- Datos ficticios siguen como respaldo y para tests offline.
+- Este encargo: implementar lo que se pueda en app (adaptador de fuente de eventos, caché, UI de sync) + documentar contrato del backend + stub/tests con fixtures.
+  NO crear proyecto OAuth, NO abrir consola Google, NO desplegar Vercel, NO poner secretos en env reales. Joel hará la autorización humana aparte.
+
+HALLAZGOS (solo lectura, 2026-11-09) — red en el stack actual
+- perfiles/ipad2-ios9-dev/pocket.host.json capabilities = ["input.touch","text.glyphs.baked"] — SIN red.
+- pocketjs.status N4f: svc=absent (POCKET_SVC_WIRE no compilado).
+- host.c fork: sin NSURLSession/NSURLConnection; el único canal de red aludido es svcwire (#ifdef POCKET_SVC_WIRE), ausente.
+- Guest QuickJS del calendario: no hay fetch() usable hacia LAN/Internet en este perfil.
+- iOS 9.3.5 TLS: Secure Transport; muchas CAs modernas OK, pero TLS 1.3 no; backends deben ofrecer TLS 1.2 y cipher suites compatibles. HTTP claro en LAN es opción de desarrollo.
+⇒ Para que el iPad consulte el backend HACE FALTA un cambio de HOST (mínimo): p.ej. NSURLSession dataTask en host.c expuesto al guest (API estrecha: GET url + headers → bytes/status) O habilitar/adaptar svcwire. Marcar cualquier parche de host.c como ENCARGO HOST aparte; no mezclarlo en el PR de UI 4i.
+⇒ Mientras no exista host de red: la app debe compilar y correr 100% con ficticios + caché vacía; el adaptador "remoto" queda detrás de un flag/feature detectado en runtime (p.ej. si host no exporta http.get → no llamar).
+
+ARQUITECTURA RECOMENDADA
+1) Backend en Vercel (función serverless preview/prod) con secretos SOLO en variables de entorno del proyecto Vercel (GOOGLE_CLIENT_ID/SECRET, REFRESH_TOKEN o mejor: almacenar refresh cifrado; IPAD_API_TOKEN).
+   - Por qué no servidor solo en Mac/ASUS: la Mac está en 192.168.10.x y el iPad en 192.168.100.x (subredes distintas; N4f instaló desde ASUS). Un server LAN en ASUS (192.168.100.35) SÍ alcanzaría al iPad, útil como modo dev HTTP, pero frágil (PC apagado, IP DHCP, sin HTTPS fácil en iOS 9).
+   - Recomendación: Vercel HTTPS (TLS 1.2) como ruta principal; opcionalmente stub LAN en ASUS para pruebas cuando el host de red exista.
+2) Flujo:
+   Joel autoriza OAuth UTM una vez (browser) → refresh token queda en el backend.
+   Backend GET /calendario?desde=&hasta= con header Authorization: Bearer <IPAD_API_TOKEN> → Google Calendar API readonly → JSON normalizado.
+3) App (cuando host tenga HTTP):
+   fuenteEventos = remota ?? cache ?? ficticios; mostrar punto/texto "sync HH:MM" o "sin red".
+4) Tests: fixtures JSON del contrato; sin red real; ficticios si falla.
+
+Trabajo de Claude en este encargo (sin secretos reales)
+- Documentar contrato OpenAPI/JSON del endpoint y mapeo a modelo.
+- Adaptador src/data/fuente.js (o similar) + caché + indicador UI (tema cálido, discreto).
+- Tests con fixtures; mantener suite en verde.
+- Lista clara "requiere encargo HOST: GET HTTP(S)" con superficie de API propuesta (sin implementar host aquí si no está autorizado).
+- Resultado.md Fase 5 + TRANSFERENCIA; sin client secret en ningún archivo.
+
+Qué debe hacer Joel (humano), fuera de Claude
+1) Crear cliente OAuth Google (tipo web/desktop) con calendar.readonly; autorizar la cuenta UTM una vez; guardar refresh token en el backend.
+2) Generar IPAD_API_TOKEN y configurarlo en el backend + (más adelante) en el host/app de forma no commiteada.
+3) Autorizar el encargo HOST de red cuando quiera tráfico real en el iPad.
+4) Decidir Vercel vs stub LAN ASUS para la primera prueba.

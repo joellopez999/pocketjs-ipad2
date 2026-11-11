@@ -1,0 +1,7 @@
+﻿N4e FALLO COMPILACIÓN — America/Guayaquil 2026-11-08 ~22:45 (parado; iPad NO tocado)
+Pruebas VERIFICADAS ASUS: 211 pass / 0 fail
+Transfer Mac OK (backup-pre-parche-fase4e-20261108-224341; N1e=0 tras copiar TRANSFERENCIA.json aparte; SDK ALL_MATCH)
+N4e EXIT=1: host.c:1302 undeclared identifier 'g_package_error' (clang -Werror al compilar runtime.c que incluye host.c)
+IPA en N4e-entregas = sobra N4d 02f0b2b6… — NO instalar
+Logs: Mac …/logs/N4e-* y Evidencia fallo N4e/; Comparacion Evidencia-fallo-N4e.zip
+Claude PID8928 no tocado; sin reinstalar iPad

@@ -1,0 +1,125 @@
+===CRASH_1223_HEAD===
+/tmp/st3-crash.sh: line 7: wc: command not found
+{"bug_type":"109","os_version":"iPhone OS 9.3.5 (13G36)","build_version":"0.1.0","timestamp":"2026-11-09 12:23:30.30 -0500","app_name":"PocketJSiPad2","bundleID":"dev.local.calendario-ipad2","name":"PocketJSiPad2","is_first_party":true,"app_version":"0.1.0","share_with_app_devs":false,"slice_uuid":"6110d695-5fb1-3089-9fd1-116e0edc376b","adam_id":0}
+Incident Identifier: B1C82E1B-EF48-4BC5-8008-25715C53D233
+CrashReporter Key:   ba0b74fb3532cea99522aad9637d44968915f421
+Hardware Model:      iPad2,1
+Process:             PocketJSiPad2 [232]
+Path:                /Applications/PocketJSiPad2.app/PocketJSiPad2
+Identifier:          dev.local.calendario-ipad2
+Version:             0.1.0 (0.1.0)
+Code Type:           ARM (Native)
+Parent Process:      launchd [1]
+
+Date/Time:           2026-11-09 12:23:29.29 -0500
+Launch Time:         2026-11-09 11:43:30.30 -0500
+OS Version:          iOS 9.3.5 (13G36)
+Report Version:      104
+
+Exception Type:  EXC_BAD_ACCESS (SIGSEGV)
+Exception Subtype: KERN_INVALID_ADDRESS at 0x00000001
+Triggered by Thread:  0
+
+Filtered syslog:
+None found
+
+Thread 0 name:  Dispatch queue: com.apple.main-thread
+Thread 0 Crashed:
+0   libGPUSupportMercury.dylib    	0x2fcbe2e2 0x2fcbd000 + 4834
+1   libGPUSupportMercury.dylib    	0x2fcbedc6 0x2fcbd000 + 7622
+2   IMGSGX543GLDriver             	0x32a27ebc 0x32a24000 + 16060
+3   GLEngine                      	0x32f8e7f2 0x32f62000 + 182258
+4   PocketJSiPad2                 	0x000de690 0xc8000 + 91792
+5   PocketJSiPad2                 	0x000d23f4 0xc8000 + 41972
+6   PocketJSiPad2                 	0x000e18a4 0xc8000 + 104612
+7   PocketJSiPad2                 	0x000f7ce0 0xc8000 + 195808
+8   PocketJSiPad2                 	0x000f7580 0xc8000 + 193920
+9   PocketJSiPad2                 	0x000fd660 0xc8000 + 218720
+10  PocketJSiPad2                 	0x000d1fb0 0xc8000 + 40880
+11  PocketJSiPad2                 	0x000d534c 0xc8000 + 54092
+12  PocketJSiPad2                 	0x000e4840 0xc8000 + 116800
+13  PocketJSiPad2                 	0x000e46c8 0xc8000 + 116424
+14  PocketJSiPad2                 	0x000ccd2a 0xc8000 + 19754
+15  PocketJSiPad2                 	0x000ca93c 0xc8000 + 10556
+16  QuartzCore                    	0x25a8fa0a 0x25a35000 + 371210
+17  QuartzCore                    	0x25a8f856 0x25a35000 + 370774
+18  IOMobileFramebuffer           	0x2517650a 0x25171000 + 21770
+19  IOKit                         	0x23684758 0x23680000 + 18264
+20  CoreFoundation                	0x233e237c 0x2333a000 + 689020
+21  CoreFoundation                	0x233f65b2 0x2333a000 + 771506
+22  CoreFoundation                	0x233f5cc6 0x2333a000 + 769222
+23  CoreFoundation                	0x233f40d8 0x2333a000 + 762072
+24  CoreFoundation                	0x23343228 0x2333a000 + 37416
+25  CoreFoundation                	0x23343014 0x2333a000 + 36884
+26  GraphicsServices              	0x24933ac8 0x2492a000 + 39624
+27  UIKit                         	0x27a17188 0x2799b000 + 508296
+28  PocketJSiPad2                 	0x000c9ede 0xc8000 + 7902
+29  libdyld.dylib                 	0x22feb872 0x22fe9000 + 10354
+
+Thread 1 name:  Dispatch queue: com.apple.libdispatch-manager
+Thread 1:
+0   libsystem_kernel.dylib        	0x230c02f8 0x230aa000 + 90872
+1   libdispatch.dylib             	0x22fb5d60 0x22f9f000 + 93536
+2   libdispatch.dylib             	0x22fb5abe 0x22f9f000 + 92862
+
+Thread 2:
+0   libsystem_kernel.dylib        	0x230ade94 0x230aa000 + 16020
+1   PocketJSiPad2                 	0x000d0eae 0xc8000 + 36526
+2   libsystem_pthread.dylib       	0x2316785a 0x23164000 + 14426
+3   libsystem_pthread.dylib       	0x231677ce 0x23164000 + 14286
+4   libsystem_pthread.dylib       	0x23165724 0x23164000 + 5924
+
+Thread 3:
+0   libsystem_kernel.dylib        	0x230bf864 0x230aa000 + 88164
+1   libsystem_pthread.dylib       	0x23165b34 0x23164000 + 6964
+2   libsystem_pthread.dylib       	0x23165718 0x23164000 + 5912
+
+Thread 4:
+0   libsystem_kernel.dylib        	0x230bf864 0x230aa000 + 88164
+1   libsystem_pthread.dylib       	0x23165b34 0x23164000 + 6964
+2   libsystem_pthread.dylib       	0x23165718 0x23164000 + 5912
+
+Thread 5:
+===CRASH_0631_HEAD===
+/tmp/st3-crash.sh: line 9: wc: command not found
+{"bug_type":"109","os_version":"iPhone OS 9.3.5 (13G36)","build_version":"0.1.0","timestamp":"2026-11-09 06:31:27.27 -0500","app_name":"PocketJSiPad2","bundleID":"dev.local.calendario-ipad2","name":"PocketJSiPad2","is_first_party":true,"app_version":"0.1.0","share_with_app_devs":false,"slice_uuid":"6a449660-3af1-3f8d-befe-baa9b4fe120b","adam_id":0}
+Incident Identifier: B3687E3D-93CF-43FF-954D-83FE83EE6EED
+CrashReporter Key:   ba0b74fb3532cea99522aad9637d44968915f421
+Hardware Model:      iPad2,1
+Process:             PocketJSiPad2 [945]
+Path:                /Applications/PocketJSiPad2.app/PocketJSiPad2
+Identifier:          dev.local.calendario-ipad2
+Version:             0.1.0 (0.1.0)
+Code Type:           ARM (Native)
+Parent Process:      launchd [1]
+
+Date/Time:           2026-11-09 06:31:25.25 -0500
+Launch Time:         2026-11-09 05:35:04.04 -0500
+OS Version:          iOS 9.3.5 (13G36)
+Report Version:      104
+
+Exception Type:  EXC_BAD_ACCESS (SIGSEGV)
+Exception Subtype: KERN_INVALID_ADDRESS at 0x00000001
+Triggered by Thread:  0
+
+Filtered syslog:
+None found
+
+Thread 0 name:  Dispatch queue: com.apple.main-thread
+Thread 0 Crashed:
+0   libGPUSupportMercury.dylib    	0x306522e2 0x30651000 + 4834
+1   libGPUSupportMercury.dylib    	0x30652dc6 0x30651000 + 7622
+2   IMGSGX543GLDriver             	0x333bbebc 0x333b8000 + 16060
+3   GLEngine                      	0x339227f2 0x338f6000 + 182258
+4   PocketJSiPad2                 	0x0004d690 0x37000 + 91792
+5   PocketJSiPad2                 	0x000413f4 0x37000 + 41972
+6   PocketJSiPad2                 	0x000508a4 0x37000 + 104612
+7   PocketJSiPad2                 	0x00066ce0 0x37000 + 195808
+8   PocketJSiPad2                 	0x00066580 0x37000 + 193920
+9   PocketJSiPad2                 	0x0006c660 0x37000 + 218720
+10  PocketJSiPad2                 	0x00040fb0 0x37000 + 40880
+11  PocketJSiPad2                 	0x0004434c 0x37000 + 54092
+12  PocketJSiPad2                 	0x00053840 0x37000 + 116800
+13  PocketJSiPad2                 	0x000536c8 0x37000 + 116424
+14  PocketJSiPad2                 	0x0003bd2a 0x37000 + 19754
+CRASH_DONE

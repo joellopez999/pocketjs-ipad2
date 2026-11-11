@@ -1,0 +1,20 @@
+EXE_SHA=SHA256(/Applications/PocketJSiPad2.app/PocketJSiPad2)= 0da6998e75cdedca24b18e1ecbda91508cb217a8d1e6712b445fc70796e9dad5
+POCKET_SHA=SHA256(/Applications/PocketJSiPad2.app/app.pocket)= ac29c29896a08f6dc644b47651b69441c881a1d127976e4f9eb9747337fe596a
+total 6528
+drwxr-xr-x  3 root admin     374 Nov  9 23:45 .
+drwxrwxr-x 79 root admin    2720 Nov  9 23:51 ..
+-rw-r--r--  1 root admin    4560 Nov  9 23:45 Default-Portrait~ipad.png
+-rw-r--r--  1 root admin     221 Nov  9 23:45 Icon-72.png
+-rw-r--r--  1 root admin     229 Nov  9 23:45 Icon-76.png
+-rw-r--r--  1 root admin    2149 Nov  9 23:45 Info.plist
+-rw-r--r--  1 root admin       8 Nov  9 23:45 PkgInfo
+-rwxr-xr-x  1 root admin 4621872 Nov  9 23:45 PocketJSiPad2
+drwxr-xr-x  2 root admin     102 Nov  9 23:51 _CodeSignature
+-rw-r--r--  1 root admin 2028248 Nov  9 23:45 app.pocket
+-rw-r--r--  1 root admin    1527 Nov  9 23:45 build-receipt.json
+total 4
+drwxr-xr-x 2 root admin  102 Nov  9 23:51 .
+drwxr-xr-x 3 root admin  374 Nov  9 23:45 ..
+-rw-r--r-- 1 root admin 3317 Nov  9 23:45 CodeResources
+root             708   1.2  0.2   545172   1016   ??  Ss   11:51PM   0:00.02 sh -c set -e; echo EXE_SHA=$(openssl dgst -sha256 /Applications/PocketJSiPad2.app/PocketJSiPad2); echo POCKET_SHA=$(openssl dgst -sha256 /Applications/PocketJSiPad2.app/app.pocket); ls -la /Applications/PocketJSiPad2.app; ls -la /Applications/PocketJSiPad2.app/_CodeSignature; ps aux | grep -i '[P]ocketJSiPad2' || true; rm -f /var/mobile/Documents/PocketJSiPad2-n4j.app.tar; echo VERIFY_DONE
+VERIFY_DONE

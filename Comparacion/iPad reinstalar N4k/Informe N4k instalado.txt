@@ -1,0 +1,20 @@
+N4k INSTALADO - America/Guayaquil 2026-11-11 06:36:37
+=================================================
+Scroll vertical Fase4k (guest). App estaba cerrada. No se lanzó, no se reinició,
+no se creó archivo de token. Temporales SSH borrados.
+host.c idéntico a N4j. pocket el esperado.
+
+buildId a7c6df2c188e90e2308fc351f20d3f46
+IPA     91b654cc3ed7e6eaa4705db9132ed33a64937734fb602cd0bc14bd95358567e1  6688525 B
+exe     667411b82abc605f361832db0b2b208721217eadce9739148e70ebd21645649f  (openssl dgst en el iPad, coincide)
+pocket  b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717  (openssl dgst en el iPad, coincide)
+exe suelto (Mac) 3cf61cd4cea4b7cd8f0b6ddca3ff5a92a8bb1fda3379de33329ab6ba9bcd80e4
+
+Respaldo Mac: backup-pre-parche-n4k-20261111-063326 (558M, upstream fddc5f38)
+Respaldo iPad: /var/mobile/Documents/PocketJSiPad2.app.bak-N4j-20261111-063536
+  (N4j, exe 0da6998e75cdedca24b18e1ecbda91508cb217a8d1e6712b445fc70796e9dad5)
+No había pocketjs.status actual (app cerrada).
+uicache OK. Avisos LIBARCHIVE.xattr en tar ignorados (SHA coincidió).
+
+Entregas: Comparacion\N4k-entregas
+Informe de compile: Comparacion\Informe N4k compilado 20261111 0635.txt

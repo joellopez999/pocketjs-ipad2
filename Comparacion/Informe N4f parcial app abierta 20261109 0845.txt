@@ -1,0 +1,24 @@
+﻿N4f PARCIAL - America/Guayaquil 2026-11-09 08:45
+========================================
+Claude PID 8928: terminado Fase4h (~07:39); sin writes recientes al verificar. NO tecleado/duplicado.
+Cambios 4h VERIFICADOS: tema.ts paleta calida (papel/terracota), categorias (trabajo/clases/audiencias/personal), hoy resaltado, pildoras active, indicador Ahora/hora; app.tsx sin literales de clase.
+host.c/firma.ts/empaquetar.ts/toolchain.json INTACTOS (host mtime 8/11 23:00:52; revisadoPor=null; minimoRustc=10.0). SECRET_HITS=0.
+Pruebas VERIFICADAS: 243 pass / 0 fail (Comparacion\Pruebas Fase4h 20261109 083810). Declaradas Claude=243.
+
+Transfer Mac: ZIP sha=5b270df84b1c01da4f23dd789660b9aa887d8404d22eda7b9baf25704f1f0c17 (1887323) OK
+Backup Mac: backup-pre-parche-fase4h-20261109-084057
+N1h/N2h/N3h=0; pocket sha=2f75c3359d9c3590dae3f84a392c20d2a140226525a5a758c3d384fe3159cc89
+N4h EXIT=0 (~08:41:56-08:42:03)
+IPA sha=862c2be3eb5f13d1e9c5a3b898c94ef1da6eca900c5266f79ae8127b04fa8f13 (5118173)
+exe sha=a1ab3ceac1eb5959867511feccba6188c2e011830274fb2fd273e3490c6fe5fd (3840800) Mach-O arm_v7
+MinOS=9.0; codesign --strict .app e IPA=0; CodeResources si; sin ._* en IPA/tar (COPYFILE_DISABLE)
+
+INSTALACION iPad: ABORTADA (app ABIERTA)
+- Mac en 192.168.10.103 NO alcanza iPad 192.168.100.89 (otra subred). Install preparado desde ASUS (misma LAN).
+- HostKey VERIFICADO SHA256:+L+gt6jooCWV1o99QXeXorAWRkj6OH+JL9LGHIan3+I
+- App en marcha: PID 988 /Applications/PocketJSiPad2.app/PocketJSiPad2 desde ~06:31 (America/Guayaquil). NO matada (autorizacion: si abierta, decirlo y no matar).
+- Artefactos listos: Comparacion\N4h-entregas\ (ipa, tar limpio, resultado) + script Instalar-N4f-cuando-app-cerrada.ps1
+- Al cerrar la app: correr ese script o pedir 'verifica/instala' de nuevo.
+
+Captura diseño: NO (Claude: simulador wasm/Rust ausente en Windows). Sin preview PNG en proyecto.
+Logs: Mac .../logs/N4h-*; Comparacion\Pruebas Fase4h *; Comparacion\iPad reinstalar N4f\; Comparacion\N4h-entregas\

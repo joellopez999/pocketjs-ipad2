@@ -1,0 +1,81 @@
+{
+  "archivos": [
+    {
+      "ruta": "nativo/herramientas/tbd.ts",
+      "sha256": "d39a24b77611d410f0c368642a9bc2adaf10bfe051aeb5d7798b37837900772c",
+      "bytes": 12564
+    },
+    {
+      "ruta": "nativo/herramientas/ipad2-ios9.ts",
+      "sha256": "03fe331b94c788df34be74283420bf3ccf574cbe33c786bd391bd6ff387ea6df",
+      "bytes": 32973
+    },
+    {
+      "ruta": "nativo/herramientas/generar_toolchain.ts",
+      "sha256": "fbe47df83f19df1270228c429eace304747d44f95cb074e8261b5712d5fe41ee",
+      "bytes": 8395
+    },
+    {
+      "ruta": "nativo/herramientas/empaquetar.ts",
+      "sha256": "43393784faf6a61670a613b5cd0c684359b58190de92f9e7d8be08c7c9657b31",
+      "bytes": 9348
+    },
+    {
+      "ruta": "nativo/herramientas/lista_transferencia.ts",
+      "sha256": "65622a1197ff950e0d247cfe6e9f58a50f415f9e020e30f767ae81a5636e90a0",
+      "bytes": 5161
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/toolchain.json",
+      "sha256": "d89b8cbe061c3b444c9bd837f50a480cb6a4818e7f8026be46822c3b4eb77a84",
+      "bytes": 8048
+    },
+    {
+      "ruta": "tests/nativo-ipad2-ios9.test.ts",
+      "sha256": "dabc95d67f3718d4d7e7ac6e6af3f73e06d9a638c0cb02aea9b6388636417dc3",
+      "bytes": 32394
+    },
+    {
+      "ruta": "docs/NATIVO_IPAD2_IOS9.md",
+      "sha256": "301d915971594de91c4728a108013098ffc13c1f37c06dc7cb47ae0681ff4941",
+      "bytes": 16099
+    },
+    {
+      "ruta": "nativo/TRANSFERENCIA.json",
+      "sha256": "9a4cc688fc1039466cbbe81753a9b87da54bd09db75bee73991f9599672ddb88",
+      "bytes": 10684
+    },
+    {
+      "ruta": "Resultado.md",
+      "sha256": "fedfba74cf6bda0e2835dbc48cd203c76d9c7848dae37faf8fa473a78b058ea0",
+      "bytes": 23457
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/N4-compilar.err.txt",
+      "sha256": "cc1e507d3c18ca37d491d8c133f21c92789259a00797a1b29cec20cf28887603",
+      "bytes": 5595
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/comando-enlace-extraido.txt",
+      "sha256": "d0b2d555bdb8a99c255350e9e2e0b533eeb7bfd5071903b2d995cf18daf87168",
+      "bytes": 2891
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/N4-compilar.out.txt",
+      "sha256": "3c30b8dc3225489bab7b90b0e40b543db13cd232c7e73cacd8754048daa5cec4",
+      "bytes": 215
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/warnings-y-error-clave.txt",
+      "sha256": "27f361b01952b10e340c88b9d9d265d57f3c9f4d134f047e07dd18f0e07504a8",
+      "bytes": 189
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/N4-fallo-enlace.txt",
+      "sha256": "2398f7eace08a356c4dd1b9ade2fc288054223e99151e56c03207986ac4c4ad2",
+      "bytes": 477
+    }
+  ],
+  "sha256Zip": "54216adf3291da8e15b9a99b1b9fad810c6b76c95ec8b9709b2ea4a9b618c1ce",
+  "bytesZip": 170782
+}

@@ -1,0 +1,30 @@
+N4i COMPILADO - America/Guayaquil 2026-11-09 21:36 (sin instalar)
+===============================================================
+Autorizacion: «compila» pt197u. Solo compile en la Mac; NO se instalo en el iPad.
+
+Transferencia
+- Zip ASUS: PocketJS-n4i-posix.zip SHA ae4899c56c95e5805491dabec45e923015755b8409ee6aa99cebcecab01dd07e (verificado en Mac).
+- Backup: backup-pre-parche-n4i-20261109-213524 (546M, incluye build y upstream).
+- N1 lista --check: coinciden. N2 toolchain --check: coinciden. N3 plan EXIT 0; pocket 9e3bbc4a6bffa03be0f0e7453a7858eb69f428139a3becc4b5a0e5d74bafe1bd (igual que en ASUS, 315/315).
+- N4 wrapper 21:36:28–21:36:35 EXIT 0. runtime-sintaxis -Werror paso primero.
+
+Validacion (verificada)
+- file: Mach-O executable arm_v7. otool-classic -hv: ARM V7, MH_MAGIC, EXECUTE.
+- LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3; LC_MAIN; LC_CODE_SIGNATURE; Info.plist MinimumOSVersion=9.0, UIDeviceFamily=2.
+- codesign --verify --strict: exe suelto, .app y .app del IPA = 0. Sin ._* en .app ni IPA.
+- Enlace: UIKit, Foundation, CoreGraphics, OpenGLES, libobjc, libSystem, libgcc_s.1. CFNetwork NO es LC_LOAD_DYLIB (como el plan: solo Foundation). NSURLSession, NSURLSessionConfiguration, NSMutableURLRequest, NSURL y NSOperationQueue aparecen en strings y se resuelven en runtime via objc_getClass.
+- nm: una sola definicion T _pocket_native_extension_v1 (0x7dc0). Aparece como indefinido en otro objeto y se resuelve al enlazar. informe-simbolos sinResolver = __mh_execute_header (simbolo del ejecutable, no de red).
+- strings: sin token real. Hay «Bearer %.*s» (formato), marcador «gestionado-por-el-host» y la ruta de config /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json (esperada). El JS del guest incluye la cabecera con config.token (marcador, el host la ignora).
+- Rutas /Users/cristinachancay embebidas: rutas de rustlib (panic/debug de alloc/core) y de la carpeta de build PocketJS; no hay secretos. Igual clase que builds anteriores.
+- Compatibilidad ya conocida: el binario declara iOS 9.0; rustc informa minimo 10.0 en 80 objetos. Falta ejecutarlo en el iPad (no autorizado).
+
+SHAs
+- IPA  bd9c9c48406c17928d7634f695017960aa8e1d1187bb53b73d49a327287cc55c  6859469 B (verificado en ASUS)
+- exe en IPA  d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df
+- exe suelto  88333700a6fe08d46141adb44c92f7c5e3d8e1d1093fa45851779149eeb90bb5  4721424 B  arm_v7
+- app.tar  6b646a757d9cc186a5d27ae810bccb8fa8d4ce430ae5b0778258f1c9a8ea028e  6877696 B
+- pocket  9e3bbc4a6bffa03be0f0e7453a7858eb69f428139a3becc4b5a0e5d74bafe1bd
+- buildId  c9f3fca535382d6a5ee86eb864ebc144
+
+Entregas: Comparacion\N4i-entregas (IPA, app.tar, logs). NO instalado.
+Siguiente: que Joel autorice «verifica» en dispositivo o la instalacion, cuando quiera.

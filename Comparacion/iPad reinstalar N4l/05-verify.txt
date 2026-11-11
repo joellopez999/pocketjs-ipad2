@@ -1,0 +1,16 @@
+EXE_SHA=SHA256(/Applications/PocketJSiPad2.app/PocketJSiPad2)= b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79
+POCKET_SHA=SHA256(/Applications/PocketJSiPad2.app/app.pocket)= b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754
+total 6548
+drwxr-xr-x  3 root admin     374 Nov 11 08:55 .
+drwxrwxr-x 79 root admin    2720 Nov 11 09:00 ..
+-rw-r--r--  1 root admin    4560 Nov 11 08:55 Default-Portrait~ipad.png
+-rw-r--r--  1 root admin     221 Nov 11 08:55 Icon-72.png
+-rw-r--r--  1 root admin     229 Nov 11 08:55 Icon-76.png
+-rw-r--r--  1 root admin    2149 Nov 11 08:55 Info.plist
+-rw-r--r--  1 root admin       8 Nov 11 08:55 PkgInfo
+-rwxr-xr-x  1 root admin 4638608 Nov 11 08:55 PocketJSiPad2
+drwxr-xr-x  2 root admin     102 Nov 11 09:00 _CodeSignature
+-rw-r--r--  1 root admin 2035496 Nov 11 08:55 app.pocket
+-rw-r--r--  1 root admin    1527 Nov 11 08:55 build-receipt.json
+root             492   0.7  0.2   545172   1016   ??  Ss    9:00AM   0:00.02 sh -c set +e^Jecho EXE_SHA=$(openssl dgst -sha256 /Applications/PocketJSiPad2.app/PocketJSiPad2)^Jecho POCKET_SHA=$(openssl dgst -sha256 /Applications/PocketJSiPad2.app/app.pocket)^Jls -la /Applications/PocketJSiPad2.app^Jps aux | grep -i '[P]ocketJSiPad2' || true^Jecho VERIFY_DONE
+VERIFY_DONE

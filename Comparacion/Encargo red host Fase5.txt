@@ -1,0 +1,37 @@
+Encargo red host Fase5
+======================
+Fecha: 2026-11-09 (America/Guayaquil). Autorizado por Joel para PREPARAR e IMPLEMENTAR el puente de red en el host.
+Depende de: Encargo Google Calendar UTM Fase5 (app+contrato+fuente ya hechos), parche lifecycle N4h en host.c.
+NO tocar: firma.ts, empaquetar.ts (salvo Info.plist ATS mínimo documentado), toolchain.json, secretos Google, OAuth, Vercel deploy, iPad install sin revisión.
+EXPLICA el cambio de host.c en Resultado.md (diseño + superficie de API + riesgos) ANTES de aplicarlo; luego aplícalo y regenera host.c.patch.
+
+Contexto ya existente (encaja con esto; no reinventes)
+- Guest: src/data/fuente.js espera exactamente:
+    globalThis.http.get(url, cabeceras) -> handle (>0) | 0
+    globalThis.http.poll(handle) -> null/undefined (pendiente) | { status, body }   (status 0 = fallo de red)
+    globalThis.http.cancel?(handle)
+    globalThis.__CALENDARIO_BACKEND = { url, token, intervaloMin? }
+  detectarHttp()/leerConfig() ya cableados en app/calendario/app.tsx; sin http+config la app = ficticios (como ahora).
+- Contrato: docs/CONTRATO_BACKEND_CALENDARIO.md — GET /api/calendario?desde&hasta, Bearer token iPad→backend (NO Google).
+- Status hoy: svc=absent (POCKET_SVC_WIRE no compilado). No reutilices svcwire USB; este encargo es HTTP(S) del calendario.
+- Lifecycle N4h: g_foreground / setPaused / glFinish / pocket_tick guarda. La red DEBE pausarse igual (cancelar o no completar trabajo GL; no iniciar nuevos GET en background; al volver, el guest decide reintentar).
+
+Pedido (host mínimo, sin red arbitraria)
+1) NSURLSession (preferido) o NSURLConnection en iOS 9.3.5, solo GET HTTPS a una URL base configurable (el path/query lo arma el guest vía url completa, pero el host DEBE rechazar hosts que no coincidan con la base permitida / allowlist de un solo origen). Sin POST/PUT/DELETE, sin redirects a otro host, sin cleartext salvo excepción ATS explícita de desarrollo.
+2) TLS 1.2 (Secure Transport / session mínimas iOS 9). Backend prod = HTTPS TLS 1.2 (p.ej. Vercel). Dev opcional: stub LAN en ASUS (192.168.100.x) — documenta excepción ATS mínima (NSAppTransportSecurity / NSExceptionDomains) solo para ese host IP o nombre local; no abras ATS global.
+3) Asíncrono: no bloquear el hilo principal ni el render. Completar resultados en el hilo adecuado y exponerlos vía poll() al guest (mismo patrón de sondeo por fotograma que usa fuente.js). Timeout configurable (alineado con TIEMPO_ESPERA_MS de fuente.js, p.ej. 30 s). Límite duro de tamaño de body (p.ej. 512 KiB o el tope del contrato ~600 eventos); si se pasa → fallo status 0 / error de tamaño, sin entregar body parcial enorme.
+4) Authorization: Bearer <token opaco iPad→backend>. El token se LEE de un archivo local FUERA del bundle y del repo, p.ej.
+     /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.plist
+   o un fichero en /var/mobile/Documents/ con permisos 600 (solo mobile/root). Formato documentado (plist o JSON mínimo: url base + token + intervaloMin opcional). NUNCA loguear el token, NUNCA meterlo en pocketjs.status, NUNCA en Resultado.md ni tests con valor real. El host publica __CALENDARIO_BACKEND al guest solo en memoria.
+5) Background (N4h): al WillResignActive/DidEnterBackground — no nuevos GET; cancelar pendientes o marcarlos fallidos de forma segura; al DidBecomeActive no auto-disparar ráfagas (el guest hace tick). No romper g_foreground / glFinish.
+6) Status (write_acceptance_record): svc=present cuando el puente http está registrado; campos http_* mínimos: último código HTTP (o 0), bytes de la última respuesta, written/hora del último intento/éxito, contador de fallos/ok. SIN body, SIN URL con query sensible si lleva token, SIN token. Mantén lifecycle=* de N4h.
+7) Guest: no hace falta reescribir fuente.js salvo ajustes menores de detección; debe seguir usando caché + ficticios si falla. Si tocas app/tests, mantén suite en verde. Prueba de persistencia de caché opcional si montas un almacén mínimo (hoy almacen es null).
+8) Pruebas:
+   - mock del puente http en el arnés (get/poll/cancel) — ya hay e2e en tests/fuente.test.ts; amplía si cambia el contrato del host;
+   - pruebas de parseo/límites (timeout, body demasiado grande, status 401/502 → modo error/ficticios);
+   - prueba estructural de host.c (registros, allowlist, que no hay logs de token) como en cierre-n4g;
+   - NO pruebas que requieran red real ni secretos.
+9) Info.plist / empaquetar: si hace falta ATS para LAN, cambia el generador en perfiles/.../contrato.ts infoPlist de forma mínima y documentada; regenera de forma determinista. Sin --deep. Sin tocar firma.ts ni toolchain.
+10) Entrega: Resultado.md «Red host Fase5» (explicación ANTES + qué se aplicó), host.c + host.c.patch, docs breve (cómo colocar el archivo de config en el iPad, ejemplo stub LAN ASUS), TRANSFERENCIA.json, tests. Informe final. Sin crear cuentas ni desplegar.
+
+Fuera de alcance: OAuth Google, refresh tokens, instalar iPad sin «verifica», red abierta a cualquier URL, WebView, cookies de sesión Google.

@@ -1,0 +1,8 @@
+N4i status - America/Guayaquil 2026-11-09 22:01 (solo lectura)
+==============================================================
+Sano. exe d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df coincide.
+Proceso mobile 583 desde 21:58, state=running, build_id=c9f3fca5 (N4i), error vacio, error_view=none.
+~60 fps (window_frames=60 / window_us=999190). lifecycle=active lifecycle_pauses=5 (Inicio/bloqueo usados).
+http=sin-config (esperado, sin archivo de token); http_ok/fallos/rechazadas=0; svc=absent.
+Toques: 8 secuencias completadas, action_sequence=7, ultima calendario.elegir=34.
+Sin crashes nuevos: solo los de N4g (06:31 y 12:23). Temporales SSH borrados. No se lanzo, mato ni instalo nada.

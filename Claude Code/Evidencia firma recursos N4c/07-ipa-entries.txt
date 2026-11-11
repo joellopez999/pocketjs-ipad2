@@ -1,0 +1,10 @@
+Payload/
+Payload/PocketJSiPad2.app/
+Payload/PocketJSiPad2.app/Default-Portrait~ipad.png
+Payload/PocketJSiPad2.app/Icon-72.png
+Payload/PocketJSiPad2.app/Icon-76.png
+Payload/PocketJSiPad2.app/Info.plist
+Payload/PocketJSiPad2.app/PkgInfo
+Payload/PocketJSiPad2.app/PocketJSiPad2
+Payload/PocketJSiPad2.app/app.pocket
+Payload/PocketJSiPad2.app/build-receipt.json

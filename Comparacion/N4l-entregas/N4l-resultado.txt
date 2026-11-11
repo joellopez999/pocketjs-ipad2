@@ -1,0 +1,95 @@
+{
+  "exit": 0,
+  "host_c_sha256": "eed2aeefbd84dc48d8c59457cf8c8636fa28e7afa21e1af0e980e393d2b4b0fc",
+  "host_c_size": 90361,
+  "bin_sha": "89271d4e61a82b7648bbeef04b0263cc9bae8892af1236262cbf9ee43e40163d",
+  "bin_size": 4638608,
+  "bin_file": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: Mach-O executable arm_v7",
+  "bin_otool_hv": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\n   MH_MAGIC      ARM         V7  0x00     EXECUTE    19       1784   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+  "minos": null,
+  "sdk": null,
+  "arm_v7": true,
+  "bin_strict": 0,
+  "otool_L": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2:\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 3512.60.7)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 1280.25.0)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 1033.1.0)\n\t/System/Library/Frameworks/OpenGLES.framework/OpenGLES (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1226.10.1)\n\t/usr/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 8.0.0)",
+  "links_Foundation": true,
+  "links_UIKit": true,
+  "links_CFNetwork": false,
+  "sym_NSURLSession": false,
+  "pocket_native_extension_v1_defined": 0,
+  "pocket_native_extension_v1_nm_a": 1,
+  "pocket_native_extension_v1_addr": "00007b90",
+  "nm_definidos_files": [
+    "nm-definidos.txt",
+    "nm-definidos.txt"
+  ],
+  "pocket_native_extension_v1_in_nm_files": 0,
+  "strings_suspicious_counts": {
+    "mac_home": 71
+  },
+  "strings_has_config_path": true,
+  "strings_has_guest_marker": true,
+  "strings_has_Bearer_fmt": true,
+  "resumen_keys": [
+    "buildId",
+    "ejecutableSueltoSha256",
+    "ejecutableEnBundleSha256",
+    "codeResourcesSha256",
+    "ipa",
+    "ipaSha256",
+    "entradasIpa",
+    "verificado",
+    "upstream",
+    "pendientes",
+    "compatibilidad",
+    "ejecutadoEnDispositivo",
+    "instalacion"
+  ],
+  "build_id": "3a55a953099fae2edabe109fb46f505c",
+  "hex32_in_strings_count": 1,
+  "app_strict": 0,
+  "app_appledouble": [],
+  "app_plist_orientations": [
+    "UIInterfaceOrientationPortrait"
+  ],
+  "app_plist_minos": "9.0",
+  "app_plist_family": [
+    2
+  ],
+  "ipa": {
+    "sha256": "e47fdfb1fc8862790218df46f8c0cdd3bbc3c114f5a71327828d819cb1f87120",
+    "size": 6687933,
+    "zip_slip": false,
+    "appledouble_entries": [],
+    "plist": {
+      "CFBundleExecutable": "PocketJSiPad2",
+      "CFBundleIdentifier": "dev.local.calendario-ipad2",
+      "MinimumOSVersion": "9.0",
+      "UIDeviceFamily": [
+        2
+      ],
+      "CFBundleVersion": "0.1.0",
+      "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait"
+      ]
+    },
+    "has_CodeResources": true,
+    "exe_sha256": "b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79",
+    "exe_file": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4l-ipa-s68ifoqy/Payload/PocketJSiPad2.app/PocketJSiPad2: Mach-O executable arm_v7"
+  },
+  "app_from_ipa_strict": 0,
+  "exe_from_ipa_strict": 0,
+  "ipa_appledouble": [],
+  "pocket_sha256": "b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754",
+  "pocket_size": 2035496,
+  "app_pocket_sha256": "b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754",
+  "resumen_path": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/resumen.json",
+  "resumen_excerpt": {
+    "buildId": "3a55a953099fae2edabe109fb46f505c",
+    "ejecutableSueltoSha256": "89271d4e61a82b7648bbeef04b0263cc9bae8892af1236262cbf9ee43e40163d",
+    "ejecutableEnBundleSha256": "b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79",
+    "codeResourcesSha256": "d605f5c51f437d12de0182437a5b9fda1fab89cb4e3f0dfd4dfe31d58cdfc864",
+    "ipaSha256": "e47fdfb1fc8862790218df46f8c0cdd3bbc3c114f5a71327828d819cb1f87120"
+  },
+  "app_tar_sha": "841b32ba8e77ec715d14dff7e5451bf3efda1bf044935b5cb3482d882c08c6c4",
+  "app_tar_size": 6706176
+}

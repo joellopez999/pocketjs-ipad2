@@ -1,0 +1,22 @@
+﻿Encargo: toques sin efecto visible en calendario iPad N4e2 — America/Guayaquil 2026-11-09 ~06:34
+
+Contexto verificado (coordinador; no tocar iPad en esta corrección):
+- App N4e2 corre (state=running, gles1, 1024x768). Joel toca y no ve cambios de UI.
+- Lectura 05:36 pocketjs.status: touch_sequences=19, completed_touch_sequences=19,
+  uikit_touch_events=61, last_touch_x=81 last_touch_y=325 last_touch_hit=147,
+  action_name= action_sequence=0. Toques SÍ llegan al host y al hit-test del guest;
+  no hay acciones de app reportadas.
+- Mac estaba offline al re-diagnóstico 06:33 (no hay status más reciente aquí).
+- Código app/calendario/app.tsx: SIN onPress / botones de navegación. Solo redibuja
+  cuando el reloj de pared cambia de minuto/día (onFrame + setMs). Datos ficticios.
+
+Pedido a Claude (solo carpeta Claude Code; sin iPad/Mac/install):
+1) Añadir interacción visible mínima y real: p.ej. botones Semana ant./sig. y/o Hoy
+   con onPress (API PocketJS View onPress verificada en upstream), actualizando el ms
+   de la vista / semana mostrada; opcional feedback al tocar un evento.
+2) Pruebas: que un toque/simulación cambie el modelo de semana o dispare acción
+   observable (action_sequence / estado). No fake tests.
+3) Mantener firma bundle, toolchain, hashes SDK, revisadoPor=null, aviso Rust 10.0.
+4) Actualizar Resultado.md + TRANSFERENCIA.json; no tocar dispositivo.
+
+Evidencia: Evidencia toques sin efecto/ (+ Comparacion). Status 05:36 incluido.

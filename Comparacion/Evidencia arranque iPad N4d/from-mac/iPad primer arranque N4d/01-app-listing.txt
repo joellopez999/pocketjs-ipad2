@@ -1,0 +1,19 @@
+SHA256(/Applications/PocketJSiPad2.app/PocketJSiPad2)= ddd45518705dfc6b3bbec69d035dde6f8100c75df0dd38b75b933e0016c2c0c9
+total 6464
+drwxr-xr-x  3 root admin     374 Nov  8 22:09 .
+drwxrwxr-x 79 root admin    2686 Nov  8 22:09 ..
+-rw-r--r--  1 root admin    4560 Nov  8 22:09 Default-Portrait~ipad.png
+-rw-r--r--  1 root admin     221 Nov  8 22:09 Icon-72.png
+-rw-r--r--  1 root admin     229 Nov  8 22:09 Icon-76.png
+-rw-r--r--  1 root admin    2149 Nov  8 22:09 Info.plist
+-rw-r--r--  1 root admin       8 Nov  8 22:09 PkgInfo
+-rwxr-xr-x  1 root admin 4587184 Nov  8 22:09 PocketJSiPad2
+drwxr-xr-x  2 root admin     102 Nov  8 22:09 _CodeSignature
+-rw-r--r--  1 root admin 2000648 Nov  8 22:09 app.pocket
+-rw-r--r--  1 root admin    1527 Nov  8 22:09 build-receipt.json
+total 4
+drwxr-xr-x 2 root admin  102 Nov  8 22:09 .
+drwxr-xr-x 3 root admin  374 Nov  8 22:09 ..
+-rw-r--r-- 1 root admin 3317 Nov  8 22:09 CodeResources
+  PID STAT    RSS COMMAND
+  787 Ss     3712 /Applications/PocketJSiPad2.app/PocketJSiPad2

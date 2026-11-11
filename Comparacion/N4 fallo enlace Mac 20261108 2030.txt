@@ -1,0 +1,13 @@
+﻿N4 resultado (America/Guayaquil 2026-11-08 ~20:30)
+================================================
+Mac PID 18034 TERMINADO. Sin binario PocketJSiPad2 ni IPA.
+
+OUT llegó a: enlace (quickjs* + rust-core Finished 53.26s + offload/qjs/guest/libc/runtime/nm/*/enlace)
+Error concreto (stderr, no inventado):
+  /usr/lib/libSystem.B.dylib: exports para armv7k, que no está en archs
+También: warning rustc IPHONEOS_DEPLOYMENT_TARGET 9.0 vs mínimo rustc 10.0
+
+Artefactos: solo .o / rust-target / app.js.bin / app.pak — native/sign vacío.
+Watcher kqueue: FALLÓ al armar (SyntaxError elif tras except en Python); shellID 455675; N4 ya había salido.
+No corrección de código. Encargo a Claude: fallo de enlace ld-classic/syslibroot armv7 (armv7k).
+Logs Mac: .../integración PocketJS 2026-11-08/logs/N4-compilar.{out,err} y N4-fallo-enlace.txt

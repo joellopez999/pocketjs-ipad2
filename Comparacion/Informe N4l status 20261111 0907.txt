@@ -1,0 +1,33 @@
+Informe N4l status — America/Guayaquil 2026-11-11 09:07:36
+================================================
+Autorización: «verifica» pt219u. Solo lectura por SSH desde la ASUS.
+No se abrió, cerró ni mató la app; no se reinició el iPad; no se instaló ni cambió nada.
+Temporales SSH borrados.
+
+1) Proceso (09:06:58 America/Guayaquil, iPad ECT)
+- Verificado: la app CORRE. ps: PID 516, usuario mobile, arranque 9:05AM, 0:37.72 CPU, estado Us.
+- pocketjs.status coincidente y en vivo (mtime y written_at 2026-11-11 09:06:58): state=running, pid=516, lifecycle=active, lifecycle_pauses=0, heartbeat=93, guest_frames=4155.
+- build_id=3a55a953099fae2edabe109fb46f505c  (coincide con el esperado de N4l).
+- Binario instalado (openssl dgst): exe b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79, pocket b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754 (los de N4l).
+
+2) Rendimiento y errores
+- fps en la ventana del status: window_frames=18 en window_us=299447 → ~60,1 fps. renderer=gles1, 1024×768, clock=displaylink.
+  present_us=13159, frame_us=2377. (Ventana corta, ~0,3 s; no es una media de toda la sesión.)
+- error vacío, error_view=none. http=sin-config, contadores en 0. svc=absent.
+
+3) Orientación (campos nuevos Fase4l)
+- orientation=4, orientation_turns=1.
+- Según el esquema de Claude (declarado): 3 = LandscapeLeft (botón a la derecha, arranque), 4 = LandscapeRight (botón a la izquierda).
+- Verificado: el host registró un giro a la orientación 4. No se puede ver desde el status si la imagen en pantalla giró 180° ni si los toques acertaron tras el volteo; eso quedó pendiente de prueba en el iPad.
+
+4) Toques y acciones
+- 35 secuencias de toque, 35 completadas, touch_max_contacts=1, 275 eventos UIKit, touch_down=0.
+- Último toque x=247 y=543, hit=233.
+- action_sequence=21; última acción: calendario.elegir (valor -18).
+- El -18 es compatible con haber navegado a un día 18 jornadas antes de hoy, posiblemente en otro mes; el status solo guarda la última acción, no nombra un deslizamiento de mes ni el uso del panel de hoy.
+
+5) Cierres inesperados (.ips) desde las 09:00 del 11 nov
+- No hay .ips nuevos de PocketJSiPad2. Siguen solo los de N4g (09 nov 06:31 y 12:23).
+- Los .ips del 11 nov (LowBatteryLog 06:12, ServerFileProvider 06:19) son ajenos a esta app y anteriores a las 09:00.
+
+Copia cruda del sondeo: Comparacion\iPad status N4l 0906

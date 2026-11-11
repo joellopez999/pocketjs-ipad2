@@ -1,0 +1,49 @@
+﻿Encargo: discrepancia firma N4b — otool vs codesign (antes de empaquetar IPA) — 2026-11-08 ~21:16 America/Guayaquil
+================================================================================
+Autor: coordinador (Joel t151u). Ejecuta TÚ (Claude Code, sesión ffe758df-c17b-4225-8a99-3b8d51ca8578).
+El coordinador NO modifica código: solo aportó evidencia de lectura.
+
+Hechos medidos en Mac (binario N4b intacto)
+-------------------------------------------
+Ruta: ~/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2
+sha256 273d119f65be1d8cbc025c29d43a7597e07c907a6f1e1c0861601ce297e77bf6  (4587184 B) — verificado antes y después de la sonda
+file: Mach-O executable arm_v7
+otool-classic -hv: MH_MAGIC ARM V7 EXECUTE ncmds=19 PIE NOUNDEFS DYLDLINK TWOLEVEL
+
+N4b EXIT=1 con mensaje exacto:
+  otool-classic no muestra LC_CODE_SIGNATURE
+(en N4b-compilar.err tras pasos == enlace … == firma)
+
+Evidencia relectura AHORA (misma binario, sin resign):
+- otool-classic -l COMPLETO: SÍ contiene Load command LC_CODE_SIGNATURE
+  (cmdsize 16, dataoff 4511408, datasize 75776) — ver Evidencia firma N4b/03-otool-l-completo.txt
+  y 04-load-commands-resumen.txt (HAS_LC_CODE_SIGNATURE True; también LC_MAIN, LC_VERSION_MIN_IPHONEOS)
+- codesign --verify --verbose=2: EXIT 0 (valid on disk / Designated Requirement)
+- codesign -dv --verbose=4: Format=Mach-O thin (armv7); flags=adhoc; VersionMin~9.0.0 VersionSDK~9.3.0
+
+Pista en el código del fork (para que INVESTIGUES; no se impone como rootcause):
+- nativo/herramientas/ipad2-ios9.ts ~416-417: tras compilar exige que salidas.otool incluya la marca "LC_CODE_SIGNATURE"
+- El plan de pasos hace id "otool" ANTES de id "firma" (codesign --force --sign -). Si la salida capturada de otool es pre-firma, no tendría LC_CODE_SIGNATURE aunque codesign luego firme bien.
+- macho.ts sí reconoce LC.CODE_SIGNATURE=0x1d al parsear bytes.
+Otras hipótesis posibles (explóralas): parser/captura de stdout distinta, otool vs otool-classic, timing, locale, etc. Demuestra con tests.
+
+Evidencia adjunta
+-----------------
+Evidencia firma N4b.zip / carpeta homónima:
+  00-hash.txt, 01-file.txt, 02-otool-hv.txt, 03-otool-l-completo.txt,
+  04-load-commands-resumen.txt, 05-codesign-verify.txt, 06-codesign-dv.txt,
+  07-otool-modern-CODE_SIGNATURE.txt, 08-check-en-script.txt, 09-n4b-log-contexto.txt
+
+Qué debes hacer
+---------------
+1) Investigar la discrepancia (check falla vs otool-l actual y codesign OK) sin quitar controles a ciegas.
+2) Corrección robusta + tests reales/sintéticos ARMv7 que cubran firmado vs no firmado y el orden otool/firma; no parsing frágil ni fake firma.
+3) Conservar checks de metadatos/imports; no inventar revision.revisadoPor; no relajar hashes SDK.
+4) Warning Rust minimo 10.0 vs runtime 9.3.5: sigue pendiente honesto; no disfrazar metadata a 10.
+5) Actualizar Resultado.md/docs. Lista de archivos a transferir al Mac cuando esté listo.
+6) No IPA/iPad/install; no build Mac desde aquí.
+
+Límites: carpeta Claude Code; no rival; no secretos/SDK fuera; no bypass permisos.
+Sesión PID 8928 ya resume ffe758df… permission-mode manual: trabaja ahí; no abras otra concurrente.
+
+Criterio de listo: tests en verde; explicación de por qué falló N4b; empaquetado podrá continuar tras recompilar Mac con tu parche.

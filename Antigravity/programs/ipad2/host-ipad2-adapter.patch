@@ -1,0 +1,81 @@
+diff --git a/programs/ipodtouch4/Info.plist b/programs/ipodtouch4/Info.plist
+--- a/programs/ipodtouch4/Info.plist
++++ b/programs/ipodtouch4/Info.plist
+@@ -47,19 +47,20 @@
+   <key>LSRequiresIPhoneOS</key>
+   <true/>
+   <key>MinimumOSVersion</key>
+-  <string>6.0</string>
++  <string>9.3</string>
+   <key>UIDeviceFamily</key>
+   <array>
+-    <integer>1</integer>
++    <integer>2</integer>
+   </array>
+   <key>UILaunchImageFile</key>
+   <string>Default</string>
+   <key>UIPrerenderedIcon</key>
+   <true/>
+   <key>UIRequiresFullScreen</key>
+   <true/>
+   <key>UIStatusBarHidden</key>
+   <true/>
+   <key>UISupportedInterfaceOrientations</key>
+   <array>
+-    <string>UIInterfaceOrientationPortrait</string>
++    <string>UIInterfaceOrientationLandscapeRight</string>
++    <string>UIInterfaceOrientationLandscapeLeft</string>
+   </array>
+ </dict>
+ </plist>
+diff --git a/programs/ipodtouch4/host.c b/programs/ipodtouch4/host.c
+--- a/programs/ipodtouch4/host.c
++++ b/programs/ipodtouch4/host.c
+@@ -89,9 +89,9 @@
+-static int g_package_width = 320;
+-static int g_package_height = 480;
+-static int g_package_density = 2;
++static int g_package_width = 1024;
++static int g_package_height = 768;
++static int g_package_density = 1;
+ #define POCKET_LOGICAL_WIDTH g_package_width
+ #define POCKET_LOGICAL_HEIGHT g_package_height
+ #define POCKET_RASTER_DENSITY g_package_density
+ #endif
+@@ -726,13 +726,16 @@
+-  if (g_package.raster_density != 2 ||
+-      !((g_package.view_width == 320 && g_package.view_height == 480) ||
+-        (g_package.view_width == 480 && g_package.view_height == 320))) {
++  if (!((g_package.raster_density == 2 &&
++         ((g_package.view_width == 320 && g_package.view_height == 480) ||
++          (g_package.view_width == 480 && g_package.view_height == 320))) ||
++        (g_package.raster_density == 1 &&
++         ((g_package.view_width == 1024 && g_package.view_height == 768) ||
++          (g_package.view_width == 768 && g_package.view_height == 1024))))) {
+     snprintf(
+       g_package_error,
+       sizeof g_package_error,
+-      "the game's plan asks for %ux%u at density %u; this panel is 320x480 or 480x320 at 2",
++      "the game's plan asks for %ux%u at density %u; unsupported panel geometry",
+       (unsigned)g_package.view_width,
+       (unsigned)g_package.view_height,
+       (unsigned)g_package.raster_density
+     );
+     return;
+   }
+diff --git a/tools/repack/ipod.ts b/tools/repack/ipod.ts
+--- a/tools/repack/ipod.ts
++++ b/tools/repack/ipod.ts
+@@ -50,2 +50,3 @@
+-const SURFACES = [[320, 480], [480, 320]] as const;
++const SURFACES_IPOD = [[320, 480], [480, 320]] as const;
++const SURFACES_IPAD2 = [[1024, 768], [768, 1024]] as const;
+@@ -133,4 +134,8 @@
+   const logical = viewport?.logical ?? [];
+-  if (!SURFACES.some(([width, height]) => logical[0] === width && logical[1] === height) || viewport?.rasterDensity !== 2) {
+-    throw new Error("repack ipod: the game's plan is not 320x480 or 480x320 at density 2");
++  const isIpod = SURFACES_IPOD.some(([w, h]) => logical[0] === w && logical[1] === h) && viewport?.rasterDensity === 2;
++  const isIpad2 = SURFACES_IPAD2.some(([w, h]) => logical[0] === w && logical[1] === h) && viewport?.rasterDensity === 1;
++  if (!isIpod && !isIpad2) {
++    throw new Error("repack ios: the game's plan is neither 320x480@2 nor 1024x768@1");
+   }

@@ -1,0 +1,7 @@
+﻿Revision SOLO LECTURA Fase 4e — America/Guayaquil 2026-11-08 22:41
+Claude PID8928 vivo (resume ffe758df…, permission-mode manual). Últimos writes ~22:28–22:36; sin writes código tras 22:36:30 (parece terminado escribiendo). No interrumpido.
+Leyó Encargo: SÍ (Resultado.md Fase 4e cita «Encargo arranque iPad negro.txt» + Evidencia arranque iPad N4d).
+Causa: HIPÓTESIS/deducida (ASLR+PIE+getsectdata); Claude dice falta confirmar en iPad.
+Cambios: arranque.h, host.c(+patch), prueba_arranque.c, status schema3/boot_stage, PocketJSErrorView, tests/docs/TRANSFERENCIA; firma.ts/empaquetar/toolchain NO tocados.
+Pruebas: DECLARADAS 211 pass (no reejecutadas esta revisión). C nuevo NO compilado.
+Listo para: revisión humana → luego tests verificados + transferir + N4e recompilar; reinstalar iPad solo tras IPA OK.

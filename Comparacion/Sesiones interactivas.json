@@ -1,0 +1,14 @@
+﻿[
+    {
+        "Agent":  "Claude Code",
+        "TerminalPID":  28848,
+        "Session":  "ffe758df-c17b-4225-8a99-3b8d51ca8578",
+        "PermissionMode":  "manual"
+    },
+    {
+        "Agent":  "Antigravity",
+        "TerminalPID":  2640,
+        "Session":  "3d401de7-af3f-4ce9-a664-ecbcf70b43ea",
+        "PermissionMode":  "accept-edits comandos requieren aprobacion"
+    }
+]

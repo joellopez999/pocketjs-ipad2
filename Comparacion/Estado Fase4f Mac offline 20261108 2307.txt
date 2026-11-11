@@ -1,0 +1,4 @@
+﻿Fase 4f — America/Guayaquil 2026-11-08 ~23:07
+(1) Claude PID8928 leyó Encargo fallo compilacion N4e.txt → Fase 4f. Terminó (~23:00–23:04; sin writes recientes). Fix: g_package_error solo bajo #ifdef POCKET_PACKAGE_RUNTIME; runtime-sintaxis -fsyntax-only -Werror; alcance_c.ts. firma/empaquetar/toolchain intactos.
+(2) Pruebas VERIFICADAS: 217 pass / 0 fail (=declarado). ZIP listo sha=6252d703068b549c50aa908a110da0e76271eeffef7537c0ec7bd097e844fd06 (75 archivos) en TEMP/Comparacion y /workspace/PocketJS/xfer/
+(3–5) PARADO: Mac 6c105222 OFFLINE (2 intentos CopyFromBox). Sin backup/N4e/iPad. Reconectar Mac y reanudar transferencia.

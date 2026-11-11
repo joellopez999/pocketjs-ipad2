@@ -1,0 +1,29 @@
+{
+  "format": "pocket-host/2",
+  "id": "ipad2-ios9-dev",
+  "platform": "ios",
+  "form": "takeover",
+  "cadences": [60],
+  "display": {
+    "logicalViewports": [
+      [1024, 768],
+      [768, 1024]
+    ],
+    "presentations": ["native"],
+    "rasterDensity": 1,
+    "animation": "composited"
+  },
+  "panel": {
+    "primary": [1024, 768]
+  },
+  "input": {
+    "touchContacts": 8,
+    "coordinateBits": 10
+  },
+  "capabilities": [
+    "input.touch",
+    "io.offload",
+    "text.glyphs.baked",
+    "ui.physics"
+  ]
+}

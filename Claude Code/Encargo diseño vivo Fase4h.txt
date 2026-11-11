@@ -1,0 +1,46 @@
+﻿Encargo: diseño vivo Fase 4h (calendario menos triste) — America/Guayaquil 2026-11-09 ~07:25
+
+Contexto (solo lectura del coordinador; NO tocar iPad/Mac/host en esta fase):
+- App N4e2/4g corre en iPad 2: Solid + Tailwind-subset → styles.bin; runtime QuickJS;
+  núcleo de render/paquete en Rust; host UIKit/GLES1 en C (host.c). Joel: el look actual
+  (blanco / slate / azul frío / pie rojo) se ve triste.
+- Viewport fijo: 1024×768 @ densidad 1, español, ~60 fps en iPad 2 (gles1).
+- Primitivas FEASIBLES (docs upstream styling.md + FONT_SLOTS del build actual):
+  • Colores Tailwind v3 + hex `bg-[#…]` / `text-[#…]` / `border-[#…]` (con alpha).
+  • `rounded` / `rounded-sm|md|lg|xl` / `rounded-[N]` / `rounded-full` (con w/h fijos).
+  • `border`, `border-2|4|8`, sombras `shadow|shadow-md|shadow-lg`.
+  • Gradientes SOLO cardinales: `bg-gradient-to-t|b|l|r` + `from-*`/`via-*`/`to-*`.
+  • Tipografía en slots horneados (Inter): tamaños fijos del subset (`text-base`…`text-5xl`,
+    `font-bold`); NO hay tamaño arbitrario de fuente. Mono limitado.
+  • `active:` / `focus:` para estado pulsado (ya usado en botones).
+  • `Image`/`Sprite` existen en el framework, pero para esta fase PREFERIR rectángulos+texto
+    (menos peso en GLES1 / sin texturas nuevas salvo que sea barato y justificado).
+- Evitar / costoso o no fiable en GLES1 iPad2: blur, muchos shadows apilados, animaciones
+  pesadas, overflow complejo, degradados diagonales no cardinales, tipografía libre.
+
+Pedido a Claude (código solo en Claude Code; sin red/Google/iPad):
+1) Rediseñar la UI del calendario con paleta CÁLIDA y moderna, buen contraste AA práctico:
+   - Fondo claro cálido (p.ej. crema/papel) O modo oscuro elegante (elegir uno y documentarlo).
+   - Acento principal (ámbar/terracota/coral suave).
+   - Colores por categoría de evento: trabajo / clases / audiencias / personal
+     (añadir campo categoría a ficticios + mapeo a clases; mantener `ficticio: true` y `[F]`).
+2) Layout:
+   - Encabezado con mes/año grande + título de semana; botones Anterior/Hoy/Siguiente tipo
+     PÍLDORA (`rounded-full` con w/h fijos) y `active:` visible.
+   - Día de hoy resaltado (círculo/acento en cabecera de columna, no solo fondo amarillo plano).
+   - Tarjetas de evento: `rounded-lg`, barra lateral de color de categoría, padding generoso.
+   - Tipografía jerárquica (slots existentes), cuadrícula sutil (`border` fino / líneas light).
+   - En panel Hoy: indicador de “hora actual” (línea o chip) sin efectos caros.
+3) Restricciones duras:
+   - Español; 1024×768 dens.1; mantener ~60 fps (pocos nodos, sin effects costosos; fallback
+     si algo del subset no aplica).
+   - NO tocar host.c, firma.ts, empaquetar, toolchain.json, hashes SDK, revisadoPor=null,
+     aviso Rust 10.0.
+   - Mantener los 228 tests actuales en verde; AÑADIR tests de tema (contraste mínimo texto/
+     fondo, categorías con color distinto, botones píldora presentes).
+   - Sin red, sin Google, sin secretos.
+4) Entregar: Resultado.md fase 4h, docs breve, TRANSFERENCIA.json; informe final de Claude
+   listando qué utilities usó y qué descartó por GLES1. Si el preview/web-app o demo local
+   puede generar captura del diseño, incluirla en Evidencia diseño Fase4h/ (opcional, sin iPad).
+
+No transferir/compilar/instalar en dispositivo hasta revisión humana.

@@ -1,0 +1,14 @@
+{
+  "id": "calendario-ipad2",
+  "projectRoot": "../..",
+  "manifest": "pocket.app.json",
+  "bundleId": "ec.guayaquil.calendario-ipad2-ficticio",
+  "bundleName": "PocketJSCalendario.app",
+  "executable": "PocketJSCalendario",
+  "title": "Calendario iPad",
+  "scheme": "pocketjs-calendario-ipad2",
+  "receiptSlug": "pocketjs-calendario-ipad2",
+  "actionName": "volver-a-hoy",
+  "svcWire": false,
+  "keepAwake": true
+}

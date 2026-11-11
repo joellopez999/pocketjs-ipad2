@@ -1,0 +1,6 @@
+﻿PREPARADO (no enviado a Claude) — America/Guayaquil 2026-11-08 ~22:19
+Encargo: Claude Code\Encargo arranque iPad negro.txt (+ Comparacion)
+Evidencia: Claude Code\Evidencia arranque iPad N4d\ + zip sha256=c17bd6e2ebf2413717487fadb5b7b4e3f34bc1491397472a9f33b6c3050f2a5f
+Mac logs: .../logs/iPad primer arranque N4d/ (PID787 no tocado; sin uninstall)
+Línea pegar ventana Claude PID8928:
+Lee Encargo arranque iPad negro.txt y Evidencia arranque iPad N4d; diagnostica/corrige allocation-config en iOS 9.3.5 ARMv7; status+pantalla de error detallados; pruebas; sin tocar dispositivo.

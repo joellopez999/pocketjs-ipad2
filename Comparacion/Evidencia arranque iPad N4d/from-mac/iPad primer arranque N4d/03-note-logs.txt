@@ -1,0 +1,1 @@
+syslog: no /private/var/log/syslog on this device snapshot; CrashReporter listing captured; no new .ips reported by Joel for this launch.

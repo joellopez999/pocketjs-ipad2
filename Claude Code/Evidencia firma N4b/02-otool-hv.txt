@@ -1,0 +1,4 @@
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2:
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+   MH_MAGIC      ARM         V7  0x00     EXECUTE    19       1784   NOUNDEFS DYLDLINK TWOLEVEL PIE

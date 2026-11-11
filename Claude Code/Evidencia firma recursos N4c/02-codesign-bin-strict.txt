@@ -1,0 +1,3 @@
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: valid on disk
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: satisfies its Designated Requirement
+BIN_STRICT=0

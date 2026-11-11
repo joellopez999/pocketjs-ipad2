@@ -1,0 +1,8 @@
+TRY /private/var/log/syslog
+TRY /var/log/syslog
+TRY /private/var/log/asl
+TRY /private/var/logs/AppleSupport/general.log
+TRY /private/var/mobile/Library/Logs/AppleSupport/general.log
+TRY /private/var/log/lockdownd.log
+TRY /private/var/log/appstored.log
+DONE

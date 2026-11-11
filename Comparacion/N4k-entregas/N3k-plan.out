@@ -1,0 +1,29 @@
+plan: /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/plan-comandos.sh (31 pasos, no ejecutados)
+{
+  "pocketSha256": "b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717",
+  "planSha256": "e7d3ff929d2d6e32563b458fca9c04d94319cda764b5a7bae02ddcc69bb76eb0",
+  "jsBinSha256": "e95a79dc4a2771e4025ee2e217b3a319a3cd576cdf979fdd8c96ecd5a2515e17",
+  "pakSha256": "4ab9232e6ca59d0f23ccbd41ac61e3c6b52e5b9cd6fc6666102f6d6db2387fbe",
+  "cabeceraPerfilSha256": "226c9e26f820ae9b5aa0f75abe99374196e87c2a603bd3a898b7922c10983d13",
+  "profileHash": "sha256:490f3833558ebb49b19681bc4081a19e9c345a397b7a607aa1dfa843fc33ce33",
+  "hostAbi": 12,
+  "features": {
+    "text.glyphs.baked": true
+  },
+  "viewport": {
+    "logical": [
+      1024,
+      768
+    ],
+    "physical": [
+      1024,
+      768
+    ],
+    "presentation": "native",
+    "rasterDensity": 1
+  },
+  "pendientes": [
+    "origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)",
+    "revision.revisadoPor: falta la revisión humana independiente"
+  ]
+}

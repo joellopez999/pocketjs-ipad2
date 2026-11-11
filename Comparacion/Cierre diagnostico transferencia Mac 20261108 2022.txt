@@ -1,0 +1,25 @@
+﻿Cierre diagnóstico (America/Guayaquil 2026-11-08 ~20:22)
+========================================================
+ASUS + Mac connected. Sin compilación en marcha. Sin IPA/Mach-O.
+
+Pruebas: 160 pass, 0 fail, 1229 expect, exit 0, Diff hashes 0
+Evidencia: Comparacion\Pruebas Claude nativo 20261108 200043
+
+SDK/toolchain: hashes 7 stubs + SDKSettings coinciden con
+  ~/Library/Caches/PocketJS setup/SDK iOS 9.3/iPhoneOS9.3.sdk
+revisadoPor=null (pendiente humana; no bloquea como error en manifiesto SDK)
+
+Transferido a Mac (única pieza confirmada):
+  ~/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/PocketJS-proyecto-55-posix.zip
+  SHA256 8cfb268b14d08be95242c502a3b2a094ee5f8f973ace75348b40c035eb98d54f (2311085 B)
+  No extraído. proyecto/ vacío. upstream NO en Mac.
+
+Zips POSIX listos en ASUS %TEMP% (no clon nuevos):
+  PocketJS-proyecto-55-posix.zip 2311085
+  PocketJS-upstream-posix.zip 42417426  SHA be29682e5bf4c32973828e5220bc0bcd861497dfe4433ec27847eb34271f7553
+  PocketJS-upstream-git-posix.zip 55024109 SHA c37333d5af955e4d3153c3676f141423eaa11c1016aaf2100a7b59397c55e51b
+
+N1–N4: no ejecutados.
+Bloqueo: (a) CopyFromBox grandes falló/interrumpido; (b) quickjs-rs ba5bdd0 ausente local (ASUS/Mac) y sin clon autorizado.
+
+Sin modificar código Claude. Zip Windows inicial usó "\" → se limpió; zip POSIX sustituye.

@@ -1,0 +1,16 @@
+N4i NO INSTALADO - app abierta - 2026-11-09 21:53:56 America/Guayaquil
+=======================================================
+Joel autorizo «instala» (pt199u). No se mato el proceso. No se copio la app. No se lanzo, no se reinicio, no se creo el archivo de token.
+
+Verificado de antemano:
+- IPA  bd9c9c48406c17928d7634f695017960aa8e1d1187bb53b73d49a327287cc55c  (Comparacion\N4i-entregas\PocketJSiPad2.ipa)
+- tar  6b646a757d9cc186a5d27ae810bccb8fa8d4ce430ae5b0778258f1c9a8ea028e  (PocketJSiPad2.app.tar)
+- exe esperado en el IPA/tar: d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df
+- iPad 192.168.100.89 responde; HostKey SHA256:+L+gt6jooCWV1o99QXeXorAWRkj6OH+JL9LGHIan3+I OK
+- askpass y known_hosts temporales, borrados tras el sondeo
+
+Proceso en marcha (ps, no se toco):
+mobile  496  /Applications/PocketJSiPad2.app/PocketJSiPad2
+inicio ~19:40, CPU ~36:40 (sigue siendo N4h)
+
+Cuando Joel cierre la app y vuelva a decir «instala»: backup de N4h en /var/mobile/Documents con nombre fechado, copiar N4i a /Applications, openssl dgst del exe, uicache. Sin lanzar.

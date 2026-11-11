@@ -1,0 +1,36 @@
+  }
+  bounds = send_rect(self, "bounds");
+  (void)rect;
+  draw_status(context, bounds);
+}
+
+/* FORK ipad2-ios9 (N4d): drawRect: de la vista de error (CALayer normal): el mismo draw_status. */
+static void pocket_error_draw_rect(id self, SEL command, CGRect rect) {
+  CGContextRef context = current_graphics_context();
+  (void)command;
+  (void)rect;
+  if (context == NULL) return;
+  draw_status(context, send_rect(self, "bounds"));
+}
+
+static void show_error_view(void) {
+  CGRect bounds;
+  if (g_error_view != NULL || g_view == NULL || g_package_error[0] != '\0') return; /* un paquete rechazado ya usa CALayer */
+  bounds = send_rect(g_view, "bounds");
+  g_error_view = send_id_rect(send_id(objc_getClass("PocketJSErrorView"), "alloc"), "initWithFrame:", bounds);
+  if (g_error_view == NULL) return;
+  send_void_object(g_view, "addSubview:", g_error_view);
+  send_void(g_error_view, "setNeedsDisplay");
+}
+
+static PocketTouchSlot *touch_slot_for(id touch) {
+  int index;
+  if (touch == NULL) return NULL;
+  for (index = 0; index < POCKET_TOUCH_SLOT_COUNT; index += 1) {
+    PocketTouchSlot *slot = &g_touch_slots[index];
+    if (slot->live && slot->touch == touch) return slot;
+  }
+  return NULL;
+}
+
+static void touch_slot_begin(PocketTouchSlot *slot, id touch, int x, int y) {

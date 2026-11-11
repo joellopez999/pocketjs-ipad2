@@ -1,0 +1,9 @@
+N4c EXIT 0 (America/Guayaquil 2026-11-08 ~21:30)
+shellID=455677 PID=20026
+BIN sign/PocketJSiPad2 sha256=40276db86944eea4e3e7d2741722da5bac6ba505a1cbcdfe4b85f9ff70e7dd25 size=4587184 LC_CODE_SIGNATURE=yes codesign --strict exit=0
+IPA paquete/PocketJSiPad2.ipa sha256=67284ebbfb570999a6a7d6591439c55e40f1164c8ca26a418d7128017ef4ed22 size=6597855
+exe_in_ipa_matches_bin=True MinimumOS=9.0 UIDeviceFamily=[2]
+app_codesign_strict={'exit': 1, 'out': '/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/pjipa-f4xqb4q0/Payload/PocketJSiPad2.app: code has no resources but signature indicates they must be present\n'}
+zip_slip=False
+NO instalado en iPad. Runtime 9.3.5 NO demostrado. revisadoPor=null.
+Rust objetos 10.0 vs minimo binario 9.0: advertencia honesta en resumen.

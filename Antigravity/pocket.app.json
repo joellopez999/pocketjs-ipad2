@@ -1,0 +1,35 @@
+{
+  "$schema": "https://pocketjs.dev/schema/pocket-2.json",
+  "pocket": 2,
+  "id": "ec.guayaquil.calendario-ipad2-ficticio",
+  "title": "Calendario Semanal iPad 2 (Ficticio)",
+  "version": "1.0.0",
+  "author": "Proyecto Calendario Local (Datos Ficticios)",
+  "engine": {
+    "capabilities": {
+      "requires": [
+        "input.touch",
+        "text.glyphs.baked"
+      ]
+    }
+  },
+  "app": {
+    "entry": "src/main.tsx",
+    "output": "calendario-ipad2",
+    "framework": "solid",
+    "tickHz": 60,
+    "viewport": {
+      "fixed": {
+        "logical": [
+          [1024, 768]
+        ],
+        "presentation": "native"
+      },
+      "dynamic": {
+        "default": [1024, 768],
+        "min": [1024, 768],
+        "max": [1024, 768]
+      }
+    }
+  }
+}

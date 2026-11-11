@@ -1,0 +1,53 @@
+1:// Empaquetado del fork ipad2-ios9: .app y .ipa deterministas a partir de un ejecutable ARMv7 REAL.
+5:// - Info.plist sale de perfiles/ipad2-ios9-dev/contrato.ts (UIDeviceFamily 2) y el contenido del .ipa
+120:export function expectativas(d: DecisionesEnlace, firmado: boolean): Expectativas {
+123:    pie: d.pie, entrada: d.entrada, versionMin: d.versionMin, sdk: d.sdk, embebido: true, firmado,
+154:  archivos.set("Info.plist", ascii(infoPlist(f)));
+180:  const app = join(opciones.salida, `${f.ejecutable}.app`);
+186:    { nombre: "Payload/", datos: new Uint8Array(), modo: 0o040755 },
+---BODY 150-230---
+150:  if (!/^[0-9a-f]{32}$/.test(opciones.buildId)) throw new Error("buildId: 32 hex");
+151:  const f = opciones.identidad;
+152:  const archivos = new Map<string, Uint8Array>();
+153:  archivos.set(f.ejecutable, exe);
+154:  archivos.set("Info.plist", ascii(infoPlist(f)));
+155:  archivos.set("PkgInfo", ascii("APPL????"));
+156:  for (const i of ICONOS) archivos.set(i.archivo, icono(i.px));
+157:  archivos.set(IMAGEN_ARRANQUE.archivo, imagenArranque());
+158:  archivos.set("app.pocket", new Uint8Array(readFileSync(opciones.pocket)));
+159:  const receipt = {
+160:    schema: 1,
+161:    buildId: opciones.buildId,
+162:    bundleId: f.id,
+163:    target: PERFIL_ID,
+164:    hostAbi: opciones.hostAbi,
+165:    deploymentTarget: opciones.decisiones.versionMin,
+166:    sdk: opciones.decisiones.sdk,
+167:    ...(opciones.compatibilidad ? { compatibilidad: opciones.compatibilidad } : {}),
+168:    files: Object.fromEntries([...archivos].sort(([a], [b]) => a.localeCompare(b)).map(([n, d]) => [n, sha256(d)])),
+169:    viewport: { logical: [1024, 768], physical: [1024, 768], rasterDensity: 1 },
+170:    instalacion: INSTALACION.soportada ? "soportada" : "NO soportada: empaquetado sin camino de instalación validado",
+171:  };
+172:  archivos.set("build-receipt.json", ascii(JSON.stringify(receipt, null, 2) + "\n"));
+173:
+174:  const raizApp = rutaApp(f);
+175:  const rutas = [...archivos.keys()].map((n) => `${raizApp}/${n}`).sort();
+176:  const problemas = comprobarIpa(rutas, f);
+177:  if (problemas.length) throw new Error(`contenido del .ipa fuera de contrato: ${problemas.join("; ")}`);
+178:  if (JSON.stringify(rutas) !== JSON.stringify(archivosIpa(f))) throw new Error("rutas del .ipa distintas de archivosIpa");
+179:
+180:  const app = join(opciones.salida, `${f.ejecutable}.app`);
+181:  rmSync(app, { recursive: true, force: true });
+182:  mkdirSync(app, { recursive: true });
+183:  for (const [n, d] of archivos) writeFileSync(join(app, n), d);
+184:  try { chmodSync(join(app, f.ejecutable), 0o755); } catch { /* sistemas sin modos POSIX */ }
+185:  const entradas: Entrada[] = [
+186:    { nombre: "Payload/", datos: new Uint8Array(), modo: 0o040755 },
+187:    { nombre: `${raizApp}/`, datos: new Uint8Array(), modo: 0o040755 },
+188:    ...[...archivos].map(([n, d]) => ({ nombre: `${raizApp}/${n}`, datos: d, modo: n === f.ejecutable ? 0o100755 : 0o100644 })),
+189:  ];
+190:  const bytes = zip(entradas);
+191:  const ipa = join(opciones.salida, `${f.ejecutable}.ipa`);
+192:  writeFileSync(ipa, bytes);
+193:  return { app, ipa, receipt, ipaSha256: sha256(bytes) };
+194:}

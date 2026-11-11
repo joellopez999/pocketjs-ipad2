@@ -1,0 +1,5 @@
+﻿Retoma Fase4f — America/Guayaquil 2026-11-08 ~23:22–23:26
+Mac estuvo ONLINE: ZIP 6252d703…fd06 aplicado; backup-pre-parche-fase4f-20261108-232236; N1f/N2f/N3f=0; SDK ALL_MATCH; fix ifdef verificado en host.c:1303–1306.
+N4e2 lanzado wrapper PID~22769 (logs N4e2-*). Antes de leer EXIT/IPA la Mac pasó a OFFLINE (2 comprobaciones). Resultado N4e2 DESCONOCIDO desde aquí.
+iPad NO tocado. En línea ahora: solo ASUSLOPEZ. Mac y Pixel offline.
+Al reconectar: leer …/logs/N4e2-wrapper.txt y N4e2-resultado.txt; si EXIT=0 e IPA nueva OK → reinstalar; si fallo → evidencia+encargo.

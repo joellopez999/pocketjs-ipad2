@@ -1,0 +1,5 @@
+﻿Avance N4c ~21:29 America/Guayaquil
+Tests 185 pass Diff0. Parche firma SHA 67a64bf6…ba36 transferido; backup-pre-parche-firma-…
+N1c/N2c/N3c OK (N1c tras copiar Evidencia firma N4b al proyecto).
+N4c shellID=455677 PID=20026 Mac 6c105222… en marcha o por notificar.
+revisadoPor=null; Rust min 10 preservado; sin install iPad.

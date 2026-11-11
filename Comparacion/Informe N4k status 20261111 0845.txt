@@ -1,0 +1,30 @@
+Informe N4k status — America/Guayaquil 2026-11-11 08:45:28
+================================================
+Autorización: «verifica» pt216u. Solo lectura por SSH desde la ASUS.
+No se abrió, cerró ni mató la app; no se reinició el iPad; no se instaló ni cambió nada.
+Temporales SSH borrados.
+
+1) Proceso ahora (08:44 America/Guayaquil, iPad ECT)
+- Verificado: PocketJSiPad2 NO está en ejecución (ps no muestra el binario; el único acierto es el propio ssh de esta revisión).
+- El ejecutable instalado sigue siendo N4k (openssl dgst):
+  exe    667411b82abc605f361832db0b2b208721217eadce9739148e70ebd21645649f
+  pocket b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717
+
+2) Último pocketjs.status (no es el estado actual)
+- Ruta: /var/tmp/pocketjs.status (mismo inodo que /tmp), mtime y written_at 2026-11-11 07:47:53.
+- Quedó congelado al pasar a segundo plano: state=running (declarado en el archivo), pid=401, lifecycle=paused, lifecycle_pauses=2.
+- Ese pid 401 ya no existe. El archivo no se actualizó después (heartbeat=282).
+- build_id=a7c6df2c188e90e2308fc351f20d3f46  (coincide con el esperado de N4k).
+- fps en esa ventana: window_frames=60 en window_us=999970 → ~60 fps. renderer=gles1, 1024×768, clock=displaylink.
+- error vacío, error_view=none. http=sin-config, contadores en 0. svc=absent.
+
+3) Cierres inesperados (.ips) desde 06:36 del 11 nov
+- No hay .ips nuevos de PocketJSiPad2. Siguen solo los de N4g (09 nov 06:31 y 12:23).
+- En la mañana del 11 nov hay otros ajenos a esta app, y anteriores al corte: LowBatteryLog 06:12 y ServerFileProvider 06:19.
+
+4) Toques, arrastres y acciones (solo el status de las 07:47)
+- 26 secuencias de toque, 18 completadas, 8 no completadas (compatible con arrastres que reclaman el contacto y cancelan el pulso; el status no nombra «scroll»).
+- 230 eventos UIKit; touch_max_contacts=5; último toque x=762 y=391 (columna central), hit=356; al pausar quedaba touch_down=2.
+- action_sequence=6; última acción: calendario.elegir (valor 0). No hay un registro por tipo de lista (columna / panel / detalle).
+
+Copia cruda del sondeo: Comparacion\iPad status N4k 0844

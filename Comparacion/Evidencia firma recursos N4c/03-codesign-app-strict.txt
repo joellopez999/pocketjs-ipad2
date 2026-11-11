@@ -1,0 +1,2 @@
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app: code has no resources but signature indicates they must be present
+APP_STRICT=1

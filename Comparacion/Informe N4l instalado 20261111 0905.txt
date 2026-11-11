@@ -1,0 +1,29 @@
+Informe N4l instalado - America/Guayaquil 2026-11-11 09:05:10
+=================================================
+Día actual, mes deslizable y giro 180° Fase4l (host + guest).
+No se lanzó la app, no se reinició el iPad, no se tocó el jailbreak.
+Temporales SSH de esta verificación borrados.
+
+Estado verificado a las 09:04 (America/Guayaquil), openssl dgst en el iPad:
+- App CERRADA (ps no muestra PocketJSiPad2).
+- exe    b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79  (coincide con la IPA N4l)
+- pocket b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754  (coincide)
+- buildId declarado del binario/resumen: 3a55a953099fae2edabe109fb46f505c
+  (pocketjs.status sigue congelado a las 07:47 con build_id N4k a7c6df2c…: la app no se ha vuelto a abrir).
+
+Instalación: un flujo paralelo la hizo a las 09:00, con la app cerrada. Este flujo no reinstalo
+(los SHA del exe y del pocket ya eran los de esta N4l). uicache quedó en 0 según su log.
+Avisos LIBARCHIVE.xattr en tar: los mismos de N4k; el SHA del exe/pocket coincidió.
+
+Respaldo iPad: /var/mobile/Documents/PocketJSiPad2.app.bak-N4k-20261111-085913
+  exe    667411b82abc605f361832db0b2b208721217eadce9739148e70ebd21645649f
+  pocket b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717
+  (N4k, verificado).
+
+Respaldo Mac pre-N4l: backup-pre-parche-n4l-20261111-085509 (host.c 97b93532…, verificado).
+Respaldo Mac de este flujo: backup-pre-parche-n4l-20261111-090145 (ya con árbol N4l).
+IPA     e47fdfb1fc8862790218df46f8c0cdd3bbc3c114f5a71327828d819cb1f87120
+host.c  eed2aeefbd84dc48d8c59457cf8c8636fa28e7afa21e1af0e980e393d2b4b0fc
+
+Entregas: Comparacion\N4l-entregas
+Informe de compile: Comparacion\Informe N4l compilado 20261111 0905.txt

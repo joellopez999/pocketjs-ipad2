@@ -1,0 +1,6 @@
+﻿Fase 4g verificación — America/Guayaquil 2026-11-09 ~07:22
+Claude PID8928 vivo (manual); últimos writes ~06:39–06:45; sin writes recientes → parece terminado. No tecleado.
+Código: onPress Anterior/Hoy/Siguiente + navegacion.js; host.c no tocado (mtime 23:00). firma/empaquetar/toolchain intactos.
+Pruebas VERIFICADAS: ver Estado.json en C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Comparacion\Pruebas Fase4g 20261109 072247
+Mac: OFFLINE — status iPad no leído esta pasada.
+Listo N4f?: código+tests sí; falta Mac para transfer/compilar/instalar.

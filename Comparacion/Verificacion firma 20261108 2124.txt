@@ -1,0 +1,6 @@
+﻿Verificación solo lectura Encargo firma (21:24 America/Guayaquil)
+ASUS+Mac connected. PID8928 ALIVE idle (CPU delta 0 / 2s).
+Claude sí trabajó 21:20–21:22 (ipad2-ios9.ts, macho.ts, tests, docs, Resultado, TRANSFERENCIA, builds .pocket).
+Hipótesis otool PRE-firma: CONFIRMADA en código/tests (describe fallo N4b; plan ids otool-sin-firmar → firma → otool-firmado).
+Checks conservados y reforzados (bytes+otool+codesign). Pruebas nuevas DECLARADAS no reejecutadas aquí.
+Listo para revisión/transfer/recompilar Mac tras autorización. Sin IPA aún.

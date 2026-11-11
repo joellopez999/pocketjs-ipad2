@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "profileId": "ipad2-ios9-dev",
+  "inputSourceKind": "ipad2-device-dyld-shared-cache-9.3.5",
+  "compiler": {
+    "target": "armv7-apple-ios9.3",
+    "minimumVersion": "9.3",
+    "linker": "ld-classic",
+    "pie": true,
+    "sysrootFiles": {
+      "System/Library/Frameworks/UIKit.framework/UIKit.tbd": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_SDK_OR_SHARED_CACHE",
+      "System/Library/Frameworks/Foundation.framework/Foundation.tbd": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_SDK_OR_SHARED_CACHE",
+      "System/Library/Frameworks/CoreGraphics.framework/CoreGraphics.tbd": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_SDK_OR_SHARED_CACHE",
+      "System/Library/Frameworks/OpenGLES.framework/OpenGLES.tbd": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_SDK_OR_SHARED_CACHE",
+      "usr/lib/libSystem.tbd": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_SDK_OR_SHARED_CACHE",
+      "usr/lib/libobjc.tbd": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_SDK_OR_SHARED_CACHE"
+    }
+  },
+  "firmware": {
+    "productTypes": ["iPad2,1", "iPad2,2", "iPad2,3", "iPad2,4"],
+    "productVersion": "9.3.5",
+    "buildVersion": "13G36",
+    "sharedCacheLinkIdentitySha256": "UNVERIFIED_REQUIRES_REAL_IOS9_3_5_DYLD_SHARED_CACHE_ARMV7"
+  }
+}

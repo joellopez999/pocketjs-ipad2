@@ -1,0 +1,54 @@
+===PS===
+mobile           496  34.7  4.6   672412  23492   ??  Us    7:40PM   0:33.81 /Applications/PocketJSiPad2.app/PocketJSiPad2
+===EXE===
+-rwxr-xr-x 1 root admin 4703824 Nov  9 19:06 /Applications/PocketJSiPad2.app/PocketJSiPad2
+EXE_SHA=73c519828c8c69ff7c8c99b8955a89ca6a26603bd45cce508579774a4548092b
+===STATUS_MTIME===
+-rw-r--r-- 1 mobile wheel 657 Nov  9 19:42 /private/var/tmp/pocketjs.status
+===STATUS===
+schema=3
+build_id=d615a9d581fe8c75010ec529ea65358d
+state=running
+pid=496
+written_at=1794271362
+heartbeat=90
+boot_stage=running
+image_slide=0x4d000
+js_bytes=276413
+pak_bytes=1845808
+error_view=none
+guest_frames=4892
+touch_sequences=8
+completed_touch_sequences=3
+touch_max_contacts=5
+uikit_touch_events=24
+touch_down=0
+last_touch_x=771
+last_touch_y=275
+last_touch_hit=1048854
+action_name=evento.cerrar
+action_value=0
+action_sequence=2
+renderer=gles1
+clock=displaylink
+raster_density=1
+drawable_width=1024
+drawable_height=768
+frame_us=775
+submit_us=15413
+present_us=15639
+window_frames=60
+window_us=999638
+lifecycle=active
+lifecycle_pauses=4
+svc=absent
+error=
+===CRASHES_ALL_POCKET===
+-rw-rw-rw- 1 root mobile 31834 Nov  9 06:31 /var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-063127.ips
+PATH /var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-063127.ips
+-rw-rw-rw- 1 root mobile 32030 Nov  9 12:23 /var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-122330.ips
+PATH /var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-122330.ips
+===CRASH_NAMES===
+-rw-rw-rw- 1 root mobile 31834 Nov  9 06:31 /var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-063127.ips
+-rw-rw-rw- 1 root mobile 32030 Nov  9 12:23 /var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-122330.ips
+DONE

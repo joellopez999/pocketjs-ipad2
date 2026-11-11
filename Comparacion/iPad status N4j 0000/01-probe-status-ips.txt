@@ -1,0 +1,12 @@
+=== DATE ===
+Tue Nov 10 00:01:12 ECT 2026
+=== PS ===
+mobile           718  43.3  5.5   663260  28160   ??  Us   11:59PM   0:49.16 /Applications/PocketJSiPad2.app/PocketJSiPad2
+root             721   5.7  0.2   545172   1004   ??  Ss   12:01AM   0:00.02 sh -c set +e^Jecho '=== DATE ==='^Jdate^Jecho '=== PS ==='^Jps aux | grep -i '[P]ocketJSiPad2' || echo 'PS_NONE'^Jecho '=== STATUS CANDIDATES ==='^Jfor p in \^J /var/mobile/Documents/pocketjs.status \^J /var/mobile/Library/Preferences/pocketjs.status \^J /var/tmp/pocketjs.status \^J /tmp/pocketjs.status \^J /Applications/PocketJSiPad2.app/pocketjs.status \^J /var/mobile/Containers/Data/Application/*/Documents/pocketjs.status^J do^J if [ -f $p ]; then echo FOUND $p; ls -la $p; fi^Jdone^J# broader locate without touching^Jfind /var/mobile /tmp /var/tmp /Applications/PocketJSiPad2.app -name 'pocketjs.status*' -o -name 'PocketJSiPad2*.ips' -o -name '*.ips' 2>/dev/null | head -200^Jecho '=== IPS DIRS ==='^Jls -la /var/mobile/Library/Logs/CrashReporter/ 2>/dev/null | tail -40^Jls -la /Library/Logs/CrashReporter/ 2>/dev/null | tail -40^Jls -la /var/mobile/Library/Logs/CrashReporter/Retired/ 2>/dev/null | tail -20^Jecho '=== PROBE_DONE ==='
+=== STATUS CANDIDATES ===
+FOUND /var/tmp/pocketjs.status
+-rw-r--r-- 1 mobile wheel 792 Nov 10 00:01 /var/tmp/pocketjs.status
+FOUND /tmp/pocketjs.status
+-rw-r--r-- 1 mobile wheel 792 Nov 10 00:01 /tmp/pocketjs.status
+=== IPS DIRS ===
+=== PROBE_DONE ===

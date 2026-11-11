@@ -1,0 +1,6 @@
+﻿Estado PREPARADO (NO enviado). Sesión PID8928 idle. Sin teclas/send.
+Archivos:
+  Claude Code\Encargo firma recursos IPA.txt
+  Claude Code\Evidencia firma recursos N4c.zip (+ carpeta)
+  Comparacion\ iguales
+Artefactos N4c hashes intactos. CHANGED_SINCE_2131=0 (no se sobrescribió trabajo Claude).

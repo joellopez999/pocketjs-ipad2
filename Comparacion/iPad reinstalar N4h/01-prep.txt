@@ -1,0 +1,6 @@
+===BEFORE===
+NO_RUNNING
+STATUS_SAVED
+BACKUP_OK
+-rwxr-xr-x 1 root admin 4686992 Nov  9 10:34 /var/mobile/Documents/PocketJSiPad2.app.bak-N4h-20261109-190721/PocketJSiPad2
+PREP_DONE

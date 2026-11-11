@@ -1,0 +1,32 @@
+﻿Encargo: fallo compilación N4e (g_package_error) — America/Guayaquil 2026-11-08 ~22:50
+
+Contexto (coordinador; no tocar iPad ni Mac build hasta corrección revisada):
+- Pruebas ASUS VERIFICADAS: 211 pass / 0 fail. No compilan el C host para ARMv7 con SDK iOS 9.3.
+- Transfer Fase 4e al Mac OK; N1e/N2e/N3e=0; SDK stubs ALL_MATCH; revisadoPor=null; aviso Rust 10.0 intacto.
+- N4e EXIT=1. IPA en entregas es sobra N4d (02f0b2b6…); NO instalar.
+
+Error exacto (clang -Werror):
+  host.c:1302:49: error: use of undeclared identifier 'g_package_error'
+  1302 |   if (g_error_view != NULL || g_view == NULL || g_package_error[0] != '\0') return;
+Comando (resumen del plan N4e):
+  clang -target armv7-apple-ios9.0 -miphoneos-version-min=9.0 … -Wall -Wextra -Werror …
+    -c nativo/ipad2-ios9/runtime.c -o build/…/runtime.o
+  (runtime.c incluye host.c; g_package_error está bajo #ifdef POCKET_PACKAGE_RUNTIME u otro alcance
+   y la nueva ruta PocketJSErrorView/fail lo usa fuera de ese alcance — hipótesis; confirma en código.)
+
+Evidencia: carpeta "Evidencia fallo N4e" + Evidencia-fallo-N4e.zip
+  (N4e-compilar.err/out, N4e-wrapper.txt, N4e-status.json, host.c-1302-context.txt, g_package_error-refs.txt)
+Mac: ~/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/logs/N4e-* y Evidencia fallo N4e/
+
+Pedido a Claude (solo código en esta carpeta; sin iPad/Mac/install):
+1) Corregir el identificador g_package_error (alcance/ifdef/guards) para que host.c+runtime.c
+   compilen con los mismos flags ARMv7/iOS9 (-Wall -Wextra -Werror) del plan N4e.
+2) Añadir prueba o comprobación en el plan/herramientas que compile host.c/runtime.c (o
+   prueba_arranque / smoke C) con esos flags, para que un error así falle en Windows/CI
+   antes del Mac; no relajar -Werror.
+3) Mantener firma de bundle (sin --deep), empaquetado, macho/firma.ts, toolchain.json,
+   hashes SDK y revisadoPor=null; preservar aviso Rust 10.0 / runtime 9.3.5 no demostrado.
+4) Actualizar Resultado.md y docs; TRANSFERENCIA.json / lista si cambian archivos.
+5) No tocar dispositivo, no instalar, no fake tests.
+
+Upstream pin: fddc5f38696bfc835ec75f6a4d151d5dcf97783e

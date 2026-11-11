@@ -1,0 +1,11 @@
+total 12928
+drwxr-xr-x@ 10 cristinachancay  staff      320 Nov  8 21:30 .
+drwxr-xr-x@  4 cristinachancay  staff      128 Nov  8 21:30 ..
+-rw-r--r--@  1 cristinachancay  staff     4560 Nov  8 21:30 Default-Portrait~ipad.png
+-rw-r--r--@  1 cristinachancay  staff      221 Nov  8 21:30 Icon-72.png
+-rw-r--r--@  1 cristinachancay  staff      229 Nov  8 21:30 Icon-76.png
+-rw-r--r--@  1 cristinachancay  staff     2149 Nov  8 21:30 Info.plist
+-rw-r--r--@  1 cristinachancay  staff        8 Nov  8 21:30 PkgInfo
+-rwxr-xr-x@  1 cristinachancay  staff  4587184 Nov  8 21:30 PocketJSiPad2
+-rw-r--r--@  1 cristinachancay  staff  2000648 Nov  8 21:30 app.pocket
+-rw-r--r--@  1 cristinachancay  staff     1380 Nov  8 21:30 build-receipt.json

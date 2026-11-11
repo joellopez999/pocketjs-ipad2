@@ -1,0 +1,6 @@
+﻿Hallazgos código (ASUS, solo lectura)
+- Error exacto: pocket_qjs_program.c:311
+- Host boot: host.c:1013 pocket_qjs_program_boot(js,pak,W,H,density) tras load_bundle_package
+- fail_runtime: host.c:525-536 (stop_timer + setNeedsDisplay; no exit)
+- Capa: host.c:764 si g_package_error → CALayer; si no → CAEAGLLayer (caso actual)
+- Status fields: host.c:296-335 write_acceptance_record

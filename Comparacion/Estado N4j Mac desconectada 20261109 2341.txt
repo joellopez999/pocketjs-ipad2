@@ -1,0 +1,26 @@
+Estado N4j: Mac desconectada — America/Guayaquil 2026-11-09 23:41:17
+===============================================================
+Autorización: «procede» (pt204u, 23:33). Objetivo: compilar N4j e instalar.
+La Mac 6c105222-589e-43d8-a55d-e6beadc1a241 (MacBook-Air-de-Cristina.local)
+estuvo conectada al empezar; se desconectó al transferir el zip y sigue
+inalcanzable tras reintento. NO se compiló ni se instaló.
+
+Preparado en ASUS (listo para transferir cuando la Mac vuelva)
+- Zip: Comparacion\PocketJS-n4j-posix.zip
+  SHA-256 0a6c728eb9d70f00ebde60304cd1f666e55d1d2c0377e6de9327ac76650571fa
+  2932550 B, 100 entradas (99 de TRANSFERENCIA.json + el propio manifiesto).
+  Manifiesto: Comparacion\PocketJS-n4j-manifest.json
+- lista_transferencia --check: coincide.
+- pocket (dist/ipad2-ios9-dev/calendario.pocket):
+  ac29c29896a08f6dc644b47651b69441c881a1d127976e4f9eb9747337fe596a
+  (igual al esperado de validar.sh / Fase4j).
+- host.c idéntico a N4i:
+  97b9353284d830e6e1dacacd1afc7cdbf5d0edc29d55167ae2c657d2e4e2da37
+  (86829 B). firma.ts, empaquetar.ts y toolchain.json no estaban en el
+  diff frente a N4i; solo cambian guest/docs/pruebas.
+
+Pendiente (cuando la Mac esté conectada y Joel lo autorice de nuevo)
+- Transferir zip, respaldo pre-parche-n4j, N1–N4, validar IPA/firma/ARMv7,
+  traer IPA a ASUS e instalar por SSH si PocketJSiPad2 no está abierta.
+- No hay respaldo nuevo en la Mac ni en el iPad. El iPad sigue con N4i.
+

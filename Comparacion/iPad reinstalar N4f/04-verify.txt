@@ -1,0 +1,36 @@
+/tmp/n4f-verify.sh: line 4: sha256sum: command not found
+/tmp/n4f-verify.sh: line 4: awk: command not found
+EXE_SHA=
+-rwxr-xr-x 1 root admin 3840800 Nov  9 08:42 /Applications/PocketJSiPad2.app/PocketJSiPad2
+total 5016
+drwxr-xr-x  3 root admin     374 Nov  9 08:42 .
+drwxrwxr-x 79 root admin    2720 Nov  9 09:32 ..
+-rw-r--r--  1 root admin    4560 Nov  9 08:42 Default-Portrait~ipad.png
+-rw-r--r--  1 root admin     221 Nov  9 08:42 Icon-72.png
+-rw-r--r--  1 root admin     229 Nov  9 08:42 Icon-76.png
+-rw-r--r--  1 root admin    2149 Nov  9 08:42 Info.plist
+-rw-r--r--  1 root admin       8 Nov  9 08:42 PkgInfo
+-rwxr-xr-x  1 root admin 3840800 Nov  9 08:42 PocketJSiPad2
+drwxr-xr-x  2 root admin     102 Nov  9 09:32 _CodeSignature
+-rw-r--r--  1 root admin 1263544 Nov  9 08:42 app.pocket
+-rw-r--r--  1 root admin    1527 Nov  9 08:42 build-receipt.json
+total 4
+drwxr-xr-x 2 root admin  102 Nov  9 09:32 .
+drwxr-xr-x 3 root admin  374 Nov  9 08:42 ..
+-rw-r--r-- 1 root admin 3317 Nov  9 08:42 CodeResources
+---PLIST---
+/tmp/n4f-verify.sh: line 10: head: command not found
+---ICONS---
+-rw-r--r-- 1 root admin     221 Nov  9 08:42 /Applications/PocketJSiPad2.app/Icon-72.png
+-rw-r--r-- 1 root admin     229 Nov  9 08:42 /Applications/PocketJSiPad2.app/Icon-76.png
+-rw-r--r-- 1 root admin    2149 Nov  9 08:42 /Applications/PocketJSiPad2.app/Info.plist
+-rw-r--r-- 1 root admin       8 Nov  9 08:42 /Applications/PocketJSiPad2.app/PkgInfo
+-rw-r--r-- 1 root admin 1263544 Nov  9 08:42 /Applications/PocketJSiPad2.app/app.pocket
+---APPLEDOUBLE---
+---PS---
+NO_RUNNING
+---BAK---
+-rwxr-xr-x 1 root admin 4587440 Nov  8 23:23 /var/mobile/Documents/PocketJSiPad2.app.bak-N4f-20261109-093208/PocketJSiPad2
+---STATUS_PRE---
+-rw-r--r-- 1 root mobile 621 Nov  9 09:32 /var/mobile/Documents/pocketjs.status.pre-N4f-20261109-093208
+VERIFY_DONE

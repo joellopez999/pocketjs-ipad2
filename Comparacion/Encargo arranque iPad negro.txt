@@ -1,0 +1,45 @@
+﻿Encargo: arranque iPad negro / program allocation (N4d) — America/Guayaquil 2026-11-08 ~22:14
+
+Contexto verificado (no tocar dispositivo; no instalar; no matar PID 787):
+- IPA N4d instalada en /Applications/PocketJSiPad2.app (root:admin, patcyh; sin AppSync).
+- Exe SHA256 ddd45518705dfc6b3bbec69d035dde6f8100c75df0dd38b75b933e0016c2c0c9 (= IPA).
+- app.pocket presente (2000648 B). Info.plist + CodeResources en bundle.
+- Joel abrió la app: pantalla negra. PID 787 Ss vivo; sin .ips nuevo.
+- /private/var/tmp/pocketjs.status (mobile, 22:10):
+  schema=2 build_id=fb05e84bf9a382589cd542aba7e17240 state=failed heartbeat=2
+  guest_frames=0 renderer=none clock=displaylink raster_density=1
+  drawable_width=0 drawable_height=0 window_frames=0 svc=absent
+  error=PocketJS program allocation or configuration failed
+
+Emisión del error (lectura código, hipótesis — no causa impuesta):
+1) Frase exacta: upstream/pocketjs/programs/native/quickjs/pocket_qjs_program.c:311
+   fallback cuando create_program() devuelve NULL y last_error está vacío.
+2) Host iPad2: nativo/ipad2-ios9/host.c ~1011-1026
+   pocket_qjs_program_create() OK → pocket_qjs_program_boot(js, pak, 1024?, 768?, density 1)
+   (PAYLOAD_CODE vía js/pak extraídos de app.pocket en load_bundle_package; no falló admisión de paquete:
+   g_package_error vacío ⇒ capa CAEAGLLayer, no CALayer de error de paquete).
+3) create_program → pocket_native_program_create_profile(...) (o create_package en otras rutas)
+   devolvió NULL sin mensaje detallado hacia qjs last_error.
+4) Status: DisplayLink arrancó (clock=displaylink); GL no (renderer=none, drawable 0x0);
+   guest_frames=0 ⇒ fallo en boot nativo/Rust antes del primer frame / antes de setup_gl exitoso.
+5) Pantalla negra (hipótesis): fail_runtime() pone FAILED, stop_timer(), destroy program,
+   setNeedsDisplay. Con CAEAGLLayer sin renderbuffer el layer queda negro; draw_status (CG)
+   puede no verse. El proceso NO termina: FAILED ≠ TERMINATED; UIApplication runloop sigue.
+6) Factor posible (aviso ya documentado): rustc mínimo 10.0 vs objetivo iOS 9.3.5 —
+   NO ocultar; runtime en 9.3.5 no demostrado. Otras hipótesis: fallo heap/perfil/hash,
+   mmap/JIT/WX en ARMv7 iOS9, tamaños viewport/density, lectura bytes js/pak, APIs iOS9.
+
+Evidencia: carpeta "Evidencia arranque iPad N4d" (+ zip). Mac:
+  ~/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/logs/iPad primer arranque N4d/
+Comparacion: copia. Sin contraseñas/SDK.
+
+Pedido a Claude (código solo en CLI Claude; no tocar iPad):
+- Diagnosticar y corregir el fallo de asignación/configuración del programa en iOS 9.3.5 ARMv7 real.
+- Propagar error detallado desde pocket_native_program_create_* / Rust (código etapa, tamaños,
+  errno/resultado) hasta pocketjs.status y pantalla de error visible (no negro).
+- Pruebas de regresión reales; no relajar hashes/firma bundle; no --deep; preservar aviso Rust 10.0
+  y revisadoPor=null; no fake symbols; parches documentados si tocan upstream.
+- Entregar lista de transferencia / TRANSFERENCIA.json actualizado.
+- NO compilar/transferir/instalar en dispositivo en esta corrección hasta revisión humana.
+
+Upstream pin: fddc5f38696bfc835ec75f6a4d151d5dcf97783e | QuickJS/rs: ba5bdd0dc013518768e76cd9e05cd30ed53dd35b

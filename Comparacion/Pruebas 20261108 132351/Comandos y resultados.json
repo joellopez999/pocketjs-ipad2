@@ -1,0 +1,11 @@
+﻿{
+    "Evidence":  "C:\\Users\\lopez\\OneDrive\\Desktop\\Temporal\\Calendario iPad\\Comparacion\\Pruebas 20261108 132351",
+    "Timezone":  "America/Guayaquil",
+    "ClaudeCommand":  "bun.exe --no-env-file --no-install test ./tests",
+    "ClaudeCwd":  "C:\\Users\\lopez\\OneDrive\\Desktop\\Temporal\\Calendario iPad\\Claude Code",
+    "ClaudeExit":  0,
+    "AntigravityCommand":  "bun.exe --no-env-file --no-install ./tests/calendar.test.ts",
+    "AntigravityCwd":  "C:\\Users\\lopez\\OneDrive\\Desktop\\Temporal\\Calendario iPad\\Antigravity",
+    "AntigravityExit":  0,
+    "ChangedInputFiles":  0
+}

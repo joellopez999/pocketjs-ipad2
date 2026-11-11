@@ -1,0 +1,14 @@
+Error exacto emitido en:
+  upstream/pocketjs/programs/native/quickjs/pocket_qjs_program.c:311
+  (fallback cuando create_program() devuelve NULL y last_error vacío)
+create_program → pocket_native_program_create_package(...) (PAYLOAD_PACKAGE / app.pocket)
+Host call: nativo/ipad2-ios9/host.c ~1011-1026
+  g_program=pocket_qjs_program_create(); pocket_qjs_program_boot(...);
+Status observado: guest_frames=0 renderer=none drawable 0x0 clock=displaylink heartbeat=2
+  ⇒ UI+DisplayLink arrancaron; GL no; boot del programa nativo/Rust falló antes del primer frame.
+Pantalla negra (hipótesis, no causa): fail_runtime detiene el timer y pide setNeedsDisplay;
+  draw_status debería pintar el error en drawRect, pero con CAEAGLLayer / sin contexto CG
+  o sin nuevo tick tras stop_timer el contenido puede quedar negro; proceso no sale
+  (FAILED != TERMINATED; main runloop sigue).
+Factor posible: rustc mínimo 10.0 vs iOS 9.3.5 (aviso preservado; runtime no demostrado).
+app.pocket presente (2000648 B); exe sha ddd45518…c0c9.

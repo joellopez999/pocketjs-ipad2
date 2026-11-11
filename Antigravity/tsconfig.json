@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@pocketjs/framework/*": ["./upstream-pocketjs/framework/src/*"],
+      "solid-js": ["./upstream-pocketjs/node_modules/solid-js"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/**/*.ts",
+    "programs/**/*.ts",
+    "./upstream-pocketjs/framework/src/jsx.d.ts"
+  ]
+}

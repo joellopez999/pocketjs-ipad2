@@ -1,0 +1,12 @@
+﻿Avance N4b (America/Guayaquil ~21:10)
+=====================================
+ASUS+Mac connected.
+Tests: 174 pass / 0 fail / 1328 expect; Diff hashes 0
+  Evidencia: Comparacion\Pruebas Claude enlace 20261108 210917
+Parche ZIP SHA 54216adf…c1ce (15 archivos) → Mac integración; backup-pre-parche-enlace-20261108-211010
+N1b/N2b/N3b EXIT 0; revisadoPor=null (pendiente humana, no falsificado)
+SDK 7 stubs ALL_MATCH
+N4b EN MARCHA shellID=455676 PID=19408 machine=6c105222…
+  logs: …/logs/N4b-compilar.{out,err} ; status al fin: N4b-status.json
+  N4 anterior preservado: N4-compilar.{out,err}
+Pins: pocketjs fddc5f38… quickjs ba5bdd0d… VERSION 2026-06-04

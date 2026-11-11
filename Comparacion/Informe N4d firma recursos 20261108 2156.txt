@@ -1,0 +1,20 @@
+﻿N4d COMPLETADO — America/Guayaquil 2026-11-08 ~21:55–21:56
+Pruebas VERIFICADAS ASUS: 201 pass / 0 fail; hashes Diff=0 (Pruebas Claude recursos 20261108 215339)
+Seguridad: --deep solo comentarios/tests (not.toContain); firma-bundle sin --deep; sin sudo/installIPA/red
+Parche ZIP sha256=12122ebed6cd40cc2da7b639bd9001625cfdff043b547e8aa93579ed4e190453 → Mac integración PocketJS 2026-11-08
+Backup Mac: backup-pre-parche-firma-recursos-20261108-215430; N4c logs/IPA preservados
+N1d/N2d/N3d=0; SDK stubs ALL_MATCH; revisadoPor=null; rustMin/rustcInforma=10.0 preservado
+N4d EXIT=0 (wrapper PID20740, ~6s recompile+pack)
+
+BUILD/FIRMA VERIFICADOS (disco Mac):
+- native/sign/PocketJSiPad2: Mach-O arm_v7, codesign --verify --strict=0, sha256=de5ef579f6c0b57c398aa280c30e603dcf7afbf042947c0a0917249b2154cd00 (4587184 B)
+- PocketJSiPad2.app: codesign --strict=0; Info.plist entries=21 (bound); Sealed Resources version=2 rules=10 files=5; CodeResources presente
+- IPA: sha256=02f0b2b6666c4d8bff034a23905bb91bf607b81250d22c0b71f2b89d66534b22 (6601661 B); zip_slip=false; Payload/OK
+- IPA extraída: .app codesign --strict=0; exe codesign --strict=0; Mach-O arm_v7
+- Info.plist: CFBundleExecutable=PocketJSiPad2; id=dev.local.calendario-ipad2; MinimumOSVersion=9.0; UIDeviceFamily=[2]; version=0.1.0
+- Nota: exe IPA ≠ native/sign hash (esperado: firma-bundle reescribe firma del ejecutable con Info.plist ligado)
+
+EMPAQUETADO: OK. RUNTIME iPad 9.3.5: NO PROBADO (ejecutadoEnDispositivo=false; rustc objetos 10.0).
+Entregas: /workspace/PocketJS/{PocketJSiPad2.ipa,N4d-resultado.txt,N4d-resumen.json,N4d-status.json,N4d-entregas.zip}
+Comparacion: IPA reassembled + N4d-* + partes; Mac logs/N4d-*
+No instalado en iPad; no Claude autoarrancado; no clones/cloud.

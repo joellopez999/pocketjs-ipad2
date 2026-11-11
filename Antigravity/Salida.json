@@ -1,0 +1,1 @@
+{"conversation_id":"3d401de7-af3f-4ce9-a664-ecbcf70b43ea","status":"SUCCESS","response":"","duration_seconds":12.0105591,"num_turns":1,"usage":{"input_tokens":8370,"output_tokens":135,"thinking_tokens":73,"cache_read_tokens":0,"total_tokens":8505},"denied_actions":[{"action":"command","display_name":"RunCommand"}]}

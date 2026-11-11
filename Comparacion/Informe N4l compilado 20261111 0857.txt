@@ -1,0 +1,52 @@
+N4l COMPILADO - America/Guayaquil 2026-11-11 08:57:36
+===============================================================
+Autorización: «compila» pt217u. Compilado en la Mac 6c105222. IPA y tar
+traídos a la ASUS (SHA verificados). Instalación: solo si la app está cerrada.
+
+Revisión de seguridad (verificada en ASUS, solo lectura del diff N4k→N4l)
+- host.c 97b93532… → eed2aeef… (86829→90361 B). El cambio se limita al giro
+  horizontal 180° (apply_landscape_turn / follow_landscape_orientation,
+  beginGeneratingDeviceOrientationNotifications, campos orientation en el
+  status). logical_touch_point y visit_touches no cambian: el mapeo de toques
+  sigue en locationInView: de la vista con transform. Sin I/O, red, ni secretos
+  nuevos. manifiesto.ts solo añade la clase UIDevice al inventario.
+- Intactos vs N4k: firma.ts, empaquetar.ts, toolchain.json, fuente.js,
+  runtime.c.patch, contrato.ts, verificar_plist.py, ipad2-ios9.ts.
+
+Pruebas verificadas (ASUS): Comparacion\Pruebas verificadas Fase4l.txt
+- validar.sh EXIT 0, 98.2 s. 350 pass / 0 fail. Oráculo 38/0.
+  Barrido civil 330960 muestras, 0 discrepancias. plist y toolchain OK.
+  Resultado: TODO OK (lógica y contrato; NO runtime iOS).
+
+Transferencia
+- Zip ASUS: PocketJS-n4l-posix.zip SHA 6116715949eeffa939211a7a6c8de70991fd9e928ec3e9a86fd6763ed71da57d
+  (3 015 522 B, 106 entradas; verificado en Mac).
+- Backup Mac: backup-pre-parche-n4l-20261111-085509 (563M, upstream fddc5f38,
+  host.c del respaldo sigue siendo N4k 97b93532…).
+- N1 lista --check: coincide. N2 toolchain --check: coincide.
+- N3 plan EXIT 0; pocket b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754 (el esperado).
+- N4 wrapper 08:55:50-08:55:57 -0500 EXIT 0. runtime-sintaxis primero.
+  host.c del árbol de compile: eed2aeef… (N4l).
+
+Validación (verificada)
+- file: Mach-O executable arm_v7. otool -hv: ARM V7, MH_MAGIC, EXECUTE.
+- LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3; Info.plist MinimumOSVersion=9.0,
+  UIDeviceFamily=2. UISupportedInterfaceOrientations=Portrait (el giro 180°
+  lo hace el host, no UIKit).
+- codesign --verify --strict: exe suelto, .app, .app de la IPA y exe de la IPA = 0.
+  Sin ._* en .app ni IPA.
+- nm: T _pocket_native_extension_v1 en 0x7b90 (cambió vs 0x7dc0 de N4k porque
+  creció host.c).
+- strings: Bearer %.*s, gestionado-por-el-host, ruta de config, orientation_turns;
+  sin token real.
+
+SHAs (verificados en Mac y ASUS)
+- IPA     e47fdfb1fc8862790218df46f8c0cdd3bbc3c114f5a71327828d819cb1f87120  6687933 B
+- exe IPA b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79  arm_v7
+- exe suelto 89271d4e61a82b7648bbeef04b0263cc9bae8892af1236262cbf9ee43e40163d  4638608 B
+- app.tar 841b32ba8e77ec715d14dff7e5451bf3efda1bf044935b5cb3482d882c08c6c4  6706176 B
+- pocket  b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754
+- host.c  eed2aeefbd84dc48d8c59457cf8c8636fa28e7afa21e1af0e980e393d2b4b0fc
+- buildId 3a55a953099fae2edabe109fb46f505c
+
+Entregas: Comparacion\N4l-entregas

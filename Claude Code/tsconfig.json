@@ -1,0 +1,23 @@
+{
+  // Solo para el chequeo de tipos que hace `pocket check/compile` del upstream.
+  // solid-js se toma de la copia ya instalada en upstream/pocketjs (sin instalar nada aquí);
+  // el compilador PocketJS empaqueta su propia copia (framework/compiler/runtime-packages.ts).
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext"],
+    "typeRoots": ["./upstream/pocketjs/node_modules/@types"],
+    "types": ["bun"],
+    "jsx": "preserve",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "solid-js": ["./upstream/pocketjs/node_modules/solid-js/types/index.d.ts"]
+    }
+  },
+  "include": ["app", "src"]
+}

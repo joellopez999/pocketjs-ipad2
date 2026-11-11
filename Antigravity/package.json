@@ -1,0 +1,15 @@
+{
+  "name": "calendario-ipad2-pocketjs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Calendario semanal PocketJS para iPad 2 (ARMv7 32-bit, iOS 9.3.5, 1024x768 densidad 1) con datos ficticios y hora civil America/Guayaquil",
+  "scripts": {
+    "check": "bun ./upstream-pocketjs/tools/pocket.ts check --manifest pocket.app.json --host-config programs/ipad2/pocket.host.config.ts",
+    "compile": "bun ./upstream-pocketjs/tools/pocket.ts compile --manifest pocket.app.json --host-config programs/ipad2/pocket.host.config.ts --output dist/ipad2/calendario-ipad2.pocket",
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tests/run-tests.ps1"
+  },
+  "dependencies": {
+    "solid-js": "1.9.14"
+  }
+}

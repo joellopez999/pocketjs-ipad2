@@ -1,0 +1,41 @@
+PREPARACION SDK iOS9 — 8 noviembre 2026, comprobaciones17:56-17:59 America/Guayaquil
+Objetivo exclusivo PocketJS NATIVO iPad2/iOS9.3.5. No alternativa web ni instalacion iPad.
+
+1. PRUEBAS NUEVAS VERIFICADAS INDEPENDIENTEMENTE AHORA
+ASUS: C:/Users/lopez/OneDrive/Desktop/Temporal/Calendario iPad/Claude Code.
+Sesion Claude existente idle, no se duplico ni se enviaron instrucciones.
+Revisados completos tests/perfil-ipad2-ios9.test.ts, perfiles/ipad2-ios9-dev/contrato.ts y manifiesto.ts; imports y operaciones de dependencias upstream relevantes inspeccionados. Nuevos tests usan lectura de archivos del proyecto, crypto y funciones puras, sin red, subprocess ni escritura externa. Tests anteriores revisados en etapa previa; no se ejecutaron tools/validar.sh ni scripts package/lifecycle. No hubo instalaciones ni bypass.
+Ejecutable existente: .herramientas/bun/bun-windows-x64/bun.exe.
+Comando exacto: bun.exe --no-env-file --no-install test ./tests
+Resultado REAL:99 pass,0 fail,1054 expect() calls,7 archivos,exit0. PID8324 termino. Incluye30 tests nuevos del CONTRATO; no es prueba de ARMv7 ni runtime nativo ni render.
+Snapshot: hashes antes/despues de tests/src/perfil/dependencias upstream relevantes y ambos .pocket; cero diferencias. No se sobrescribieron fuentes.
+Evidencia ASUS Comparacion/Pruebas Claude iOS9 20261108 175617/: Comando.txt, Estado.json, Hashes antes.csv, Hashes despues.csv, Salida stdout.txt y Salida stderr.txt. Resumen final99/0 en stderr lineas115-118. No confundir con los69 de13:24.
+
+2. MAC Y SDK: NUEVA EVIDENCIA OFICIAL
+ListMachines tras tests: ASUS conectado, Mac6c105222-589e-43d8-a55d-e6beadc1a241 desconectado. Por ello no se inspeccionaron /Applications/Xcode*.app/cache ni se afirmo ausencia del SDK en su disco. Mac no fue usado ni modificado en este paso. No codigo de app nuevo generado por coordinador.
+CONFIRMADO directamente por notas Apple: Xcode7.3.1 incluye SDK iOS9.3. Esto deja de ser solo supuesto del informe Claude. Publicacion incluyeOS X10.11 como requisito historico; NO promete que la app antigua corra en Tahoe/M4.
+https://developer.apple.com/library/archive/documentation/Xcode/Conceptual/RN-Xcode-Archive/Chapters/xc7_release_notes.html
+Destino adecuado candidato: SDK de DISPOSITIVO iPhoneOS9.3.sdk, no iPhoneSimulator. ARMv7 historico es coherente con esa generacion, pero las arquitecturas concretas de cada TBD y el enlace con CLT moderno se verificaran sobre los archivos reales, no con una afirmacion general ni con foro comunitario.
+Ruta interna esperada a comprobar: Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS9.3.sdk.
+IMPORTANTE: el archivo oficial localizado es Xcode_7.3.1.dmg, NO .xip. Por tanto los comandos Xcode_7.3.1.xip, xip -x y pkgutil --check-signature XIP del informe Claude NO se deben ejecutar para este insumo.
+Archivo Apple:
+https://download.developer.apple.com/Developer_Tools/Xcode_7.3.1/Xcode_7.3.1.dmg
+Prueba solo HEAD sin cookies ni credenciales: HTTP302 a https://developer.apple.com/unauthorized/; no se siguio, no se descargo DMG ni login. Evidencia box /workspace/PocketJS/SDK Apple/Cabeceras descarga oficial.txt. Esto confirma barrera de autenticacion, no ausencia del archivo. No se intento otro host ni se extrajeron cookies. Tamano real del DMG no medido; prever descarga de variosGB y verificar tamano en portal antes de iniciar. Ninguna descarga grande ni proceso abierto.
+Portal oficial exacto para Joel/padre: https://developer.apple.com/download/all/?q=Xcode%207.3.1
+Apple confirma que descargas antiguas requieren Apple Account pero NO membresia Developer Program pagada:
+https://developer.apple.com/xcode/resources/
+No se creo cuenta ni se solicito contrasena en chat. Accion minima pendiente: autenticar Apple por via sancionada y descargar Xcode7.3.1 release (no beta/GM) desde ese portal. El padre debe gestionar sign-in si procede; este ejecutor se detuvo antes de login.
+
+3. EXTRACCION PLANIFICADA, NO EJECUTADA
+Tras disponer de DMG original de origen Apple y Mac conectado: registrar URL/procedencia/nombre/tamano/SHA256, verificar imagen y firma cuando corresponda sin omitir controles; consultar ayuda local hdiutil. Montar DMG solo lectura sin abrir Xcode, copiar SDK completo con symlinks preservados a cache de proyecto y desmontar. Comandos base a revisar con archivo real: hdiutil verify <DMG>; hdiutil attach -readonly -nobrowse -mountpoint <cache/montaje> <DMG>; ditto <montaje/Xcode.app/.../iPhoneOS9.3.sdk> <cache/SDK/iPhoneOS9.3.sdk>; hdiutil detach <cache/montaje>. NO ejecutados; punto de montaje y nombre bundle deben confirmarse. Si hay advertencia/fallo de firma/control, parar, no quitar cuarentena ni re-firmar ni desactivar Gatekeeper.
+No instalar/mover app en /Applications, no abrir IDE antiguo, no xcode-select -s ni sudo ni cambiar CLT global. No hace falta proponer ejecutar Xcode7 para leer su SDK. Pagina archivada hdiutil consultada devolvio404; ayuda concreta de herramienta local pendiente por Macoffline. Extraccion privada como insumo, no redistribuir software Apple.
+
+4. LO QUE EL SDK DEBE SATISFACER: NO BASTA TENER LA CARPETA
+El manifiesto Claude es todavia archivo REQUISITOS, con origen/build/hashes null; no hay sysroot9 verificado. Su validador exige siete stubs: UIKit,Foundation,CoreGraphics,OpenGLES,libSystem,libobjc y libgcc_s.1. Tambien exige version minima6.0 o9.0 y decision Csu/LC_MAIN. La lista incluye libgcc del perfil antiguo: su presencia/necesidad real enSDK9 NO esta verificada y no se puede inventar el septimo archivo para pasar el test. Si SDK no lo incluye y no hace falta al enlace, cambio de contrato corresponde al CLI con evidencia, no al coordinador.
+La ruta SDK NO requiere cache del iPad por definicion del validador, pero exige procedencia/archivo/hash SDK y hashes de stubs. El campo archivoXipSha256 esta nombrado para XIP erroneamente: adaptar con CLI a metadatos reales DMG conservando validacion antes de rellenar manifiesto. No llamar SDK9.3 "cache9.3.5"; separar version SDK de version objetivo/dispositivo. No relajar hashes iOS6 ni sustituirlos por hashes inventados.
+Stubs historicos pueden no tener formato TAPIv4 normalizado del generador local. Comprobar arquitecturas armv7, install-names, reexports, clases ObjC, simbolos y compatibilidad con ld-classic; funcion simbolosFaltantes solo reconoce el formato generado simple, no demuestra interpretar cualquier TBD Apple.
+Lista SIMBOLOS_HOST declarada parcial: simbolos completos de QuickJS/Rust/backend salen de objetos reales y nm-classic -u. Tambien quedan builtins/compiler-rt, Csu vsLC_MAIN, PIE, funciones obsoletas CGContext y posibles ajustes de headers/macros con clangmoderno. TenerSDK no prueba que host enlace ni arranque. No asumir Csu ni libgcc necesarios/innecesarios antes de prueba.
+El host C/instalador adaptado aun no esta completo. Paquete .pocket + contratos/tests no son host ARMv7/IPA. Instalacion sigue fuera de esta etapa. Ninguna lectura del cache iPad autorizada/realizada; no SSH nuevo, reinicio ni firmware.
+
+RESULTADO OPERATIVO
+99 pruebas ahora acreditadas; insumo exacto Apple identificado con notas oficiales; error .xip detectado; ruta DMG sin ejecutar IDE preparada. Bloqueo concreto siguiente: autenticacion Apple para obtener Xcode_7.3.1.dmg oficial y reconexion Mac para inspeccion/extraccion. No repetir investigacion iOS6 ni comprar iPod. Tras aporte, revisar SDK y preparar con CLI manifiesto/procedimiento nativo sin proclamar compatibilidad.

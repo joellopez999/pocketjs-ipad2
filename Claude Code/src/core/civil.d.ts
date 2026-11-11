@@ -1,0 +1,21 @@
+export declare const ZONA: string;
+export declare const MIN: number;
+export declare const HORA: number;
+export declare const DIA: number;
+export declare function offsetMinutos(ms: number): number;
+export declare function aCivil(ms: number): {
+  anio: number; mes: number; dia: number; hora: number; minuto: number; segundo: number; diaSemana: number; offsetMin: number;
+};
+export declare function numeroDia(anio: number, mes: number, dia: number): number;
+export declare function fechaDeNumero(n: number): { anio: number; mes: number; dia: number };
+export declare function diaSemanaDeNumero(n: number): number;
+export declare function clave(f: { anio: number; mes: number; dia: number }): string;
+export declare function claveDeNumero(n: number): string;
+export declare function numeroDeClave(c: string): number;
+export declare function claveCivilDe(ms: number): string;
+export declare function civilAInstante(anio: number, mes: number, dia: number, hora?: number, minuto?: number): number;
+export declare function inicioDiaCivil(n: number): number;
+export declare function msHastaCambioDeDia(ms: number): number;
+export declare function lunesDeSemana(n: number): number;
+export declare function semanaDe(c: string): string[];
+export declare function semanaISO(c: string): { anio: number; semana: number };

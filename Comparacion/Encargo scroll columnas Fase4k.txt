@@ -1,0 +1,26 @@
+Encargo scroll vertical en columnas (Fase 4k)
+Fecha: 2026-11-10 (America/Guayaquil)
+Origen: pregunta de Joel: si se puede hacer scroll cuando los eventos no caben en las columnas.
+
+Estado VERIFICADO (solo lectura, no implementar sobre supuestos):
+- Hoy NO hay desplazamiento vertical en la app. No hay overflow-y, ScrollView, gestos de arrastre ni inercia en app.tsx, tema.ts, escritorio.js ni navegacion.js.
+- Si hay más eventos de los que caben, el modelo RECORTA la lista y muestra «+N más» (texto no pulsable):
+  - 3 columnas centrales: máximo 6 tarjetas (DISENO_ESCRITORIO.maxItemsColumna); el resto no se pinta ni se puede abrir desde esa columna.
+  - 3 días siguientes del panel: máximo 2 filas de 33 px en un hueco de 94 px (maxItemsSiguiente); igual, «+N más» en el título, no es un botón.
+- El modal de detalle TAMPOCO desplaza: no tiene alto máximo ni overflow. El modelo limita el texto (título ≤ 3 líneas, notas ≤ 4, participantes ≤ 3) y lo recorta con «…». Si el bloque aún pasara de 768 px, se saldría de la pantalla.
+- Pruebas actuales cubren el recorte («+N más», tope de ítems y de líneas), no el scroll. modelo.js (vista semanal antigua) sigue la misma lógica de recorte.
+- Runtime PocketJS/GLES1 (upstream fddc5f38, docs/DESIGN.md y framework):
+  - NO existe overflow-y / overflow-scroll en el subset (el compilador solo acepta overflow-hidden = tijera nativa). DESIGN.md (v1) deja fuera un «kinetic scroll view» nativo.
+  - SÍ hay un contrato de invitado, ya usado en otras apps (IM, VirtualList): viewport overflow-hidden SIN transformar + lienzo interior con translateY (solo pintura, sin relayout) + createScroller (arrastre, fling tipo UIScrollView 0.998/ms, banda elástica) y gestos táctiles. Importaciones: @pocketjs/framework/virtual-list, /kinetics, /gesture. El iPad ya entrega toques (onPress funciona); no hace falta tocar el host.
+  - No hay barra de scroll nativa. Hay que dar una señal visible de que hay más contenido (p. ej. un pulgar simple o «queda más» sin opacity/animaciones CSS).
+
+Qué implementar:
+1) En cada una de las 3 columnas centrales y en cada uno de los 3 días siguientes del panel: si los eventos no caben en la altura útil, la lista se desplaza en vertical con arrastre táctil, inercia al soltar y tope en los extremos. Todos los eventos del día deben poder verse y pulsarse para abrir el mismo modal de detalle. Dejar de recortar con slice + «+N más» como único acceso (se puede conservar una pista visual, pero no sustituye al scroll ni escondas filas).
+2) El modal de detalle también se desplaza si el contenido supera un alto máximo que quepa en 1024×768 (cabecera del modal y botón cerrar fijos, cuerpo desplazable). No recortar notas/título/participantes solo para que quepan: envolver líneas y dejar que el usuario baje.
+3) Implementarlo con el contrato PocketJS (overflow-hidden + translateY + createScroller o VirtualList). PROHIBIDO overflow-y, overflow-scroll, overflow-auto y animaciones/opacity/blur/shadow CSS. El nodo con overflow-hidden no debe llevar translate (el clip sale de su caja). Llamar a scroller.step() desde onFrame.
+4) Medidas actuales a respetar salvo que el presupuesto no cierre (entonces enseña un esquema y espera): cabecera 80, cuerpo 656, pie 32, panel 328, columnas 3×232, días siguientes 3×94 en 298, tema cálido 4h, GLES1, densidad 1, distancia de escritorio. El hueco de 94 px es estrecho (~70 px útiles para filas de 33 px: se ven ~2 y el resto se alcanza bajando). No agrandes ese hueco a costa del mes fijo sin esquema previo.
+5) Presupuesto de nodos: la vista base ya anda por ~377–388 nodos (~440 con detalle). Monta solo las filas visibles más un overscan (VirtualList o equivalente). No dispares el recuento pintando decenas de tarjetas a la vez en las 6 listas.
+6) Pruebas: un día con más de 6 eventos (y un siguiente con más de 2), incluidos cruces de mes/año; el modelo expone todos los ítems (o el scroll los alcanza); un arrastre/simulación de offset muestra un ítem que antes quedaba en «+N más» y su onPress abre el detalle; detalle con notas largas desplaza y no pierde el cierre (× / velo); el tema no introduce overflow-y ni clases GLES1 prohibidas; validar.sh completo en verde.
+7) NO tocar host.c, firma.ts, empaquetar.ts, toolchain, fuente.js ni la red del host. Solo guest (UI/modelo/tema/pruebas/docs si hace falta). No compiles el IPA ni instales.
+
+Antes de escribir código: un esquema breve de alturas (viewport de cada lista, fila, overscan, alto máximo del detalle) y cómo se indica que hay más contenido. Si el presupuesto de altura o de nodos no cierra, espera revisión. Si cierra, implementa en el mismo entregable.

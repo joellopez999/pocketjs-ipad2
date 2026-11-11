@@ -1,0 +1,20 @@
+Estado N4k: Mac desconectada — America/Guayaquil 2026-11-11 06:28:32
+===============================================================
+Autorización: «compila» pt212u (06:27). Objetivo: compilar Fase4k (N4k)
+e instalar solo si la app está cerrada.
+ASUS 0f9cd78f (ASUSLOPEZ) responde. La Mac 6c105222-589e-43d8-a55d-e6beadc1a241
+(MacBook-Air-de-Cristina.local) está desconectada: no responde un comando mínimo.
+NO se empaquetó, no se compiló ni se instaló. El iPad no se tocó.
+
+Código (paso 2, verificado en ASUS, sin cambios desde la revisión de Fase4k)
+- pocket: b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717
+  (el esperado; mtime 2026-11-10 07:14:17, de validar.sh).
+- host.c: 97b9353284d830e6e1dacacd1afc7cdbf5d0edc29d55167ae2c657d2e4e2da37
+  (idéntico a N4i/N4j; mtime 2026-11-09 20:37:26).
+- firma.ts, empaquetar.ts, toolchain.json y fuente.js sin cambios.
+- Ningún archivo del árbol (fuera de caches) es posterior al 10 nov 07:30.
+
+Pendiente (cuando la Mac esté conectada y Joel lo autorice de nuevo)
+- Zip posix, transferencia, respaldo pre-parche-n4k, N1–N4, validar IPA,
+  traer a la ASUS e instalar solo si PocketJSiPad2 no está abierta
+  (respaldo bak-N4j-fecha).

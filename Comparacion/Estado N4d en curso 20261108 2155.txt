@@ -1,0 +1,7 @@
+﻿Estado N4d (America/Guayaquil) — 2026-11-08 21:55
+Pruebas ASUS: 201 pass / 0 fail (hashes Diff=0) en 'Pruebas Claude recursos 20261108 215339'
+Seguridad: --deep solo en comentarios/tests (assert not.toContain); firma-bundle = codesign --force --sign - --timestamp=none .app (sin --deep)
+ZIP parche: PocketJS-parche-recursos-posix.zip sha256=12122ebed6cd40cc2da7b639bd9001625cfdff043b547e8aa93579ed4e190453 (15 files, 230507 B)
+Mac: backup-pre-parche-firma-recursos-20261108-215430; N1d/N2d/N3d=0; SDK ALL_MATCH; revisadoPor=null; rustMin=10.0
+N4d: Mac PID=20740 shell=455678 wrapper logs/N4d-* ; N4c IPA preservada
+Runtime iPad: no probado

@@ -1,0 +1,5 @@
+﻿N4e en curso — America/Guayaquil 2026-11-08 22:44
+Pruebas ASUS VERIFICADAS: 211 pass / 0 fail (Diff hashes=0) en 'Pruebas Fase4e 20261108 224235'
+ZIP fase4e sha=ffd8998a8cb1f2acbab32b12e04ec7b461bebbac9b21eb795c78d5fcb1b9d881 (+ TRANSFERENCIA.json 5bf4bfa3… aparte)
+Mac backup: backup-pre-parche-fase4e-20261108-224341; N1e/N2e/N3e=0; SDK ALL_MATCH; revisadoPor=null; rustMin=10.0
+N4e wrapper Mac PID=22253; Claude PID8928 no tocado

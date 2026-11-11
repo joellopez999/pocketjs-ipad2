@@ -1,0 +1,29 @@
+N4k COMPILADO - America/Guayaquil 2026-11-11 06:35:03
+===============================================================
+Autorización: «go» pt213u. Compilado en la Mac 6c105222. IPA y tar
+traídos a la ASUS (SHA verificados). Instalación: solo si la app está cerrada.
+
+Transferencia
+- Zip ASUS: PocketJS-n4k-posix.zip SHA 62f1b7c296da6c18a948744a2067268f898ac08243036ac325796f656d174a10
+  (2 983 300 B, 105 entradas; verificado en Mac).
+- Backup Mac: backup-pre-parche-n4k-20261111-063326 (558M, upstream fddc5f38).
+- N1 lista --check: coincide. N2 toolchain --check: coincide.
+- N3 plan EXIT 0; pocket b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717 (el esperado).
+- N4 wrapper 06:33:48–06:33:56 -0500 EXIT 0. runtime-sintaxis primero. host.c idéntico a N4j.
+
+Validación (verificada)
+- file: Mach-O executable arm_v7. otool -hv: ARM V7, MH_MAGIC, EXECUTE.
+- LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3; Info.plist MinimumOSVersion=9.0, UIDeviceFamily=2.
+- codesign --verify --strict: exe suelto y .app = 0. Sin ._* en .app ni IPA.
+- nm: T _pocket_native_extension_v1 en 0x7dc0 (misma dirección que N4j).
+- strings: Bearer %.*s, gestionado-por-el-host, ruta de config; sin token real.
+
+SHAs (verificados en Mac y ASUS)
+- IPA     91b654cc3ed7e6eaa4705db9132ed33a64937734fb602cd0bc14bd95358567e1  6688525 B
+- exe IPA 667411b82abc605f361832db0b2b208721217eadce9739148e70ebd21645649f  4638464 B  arm_v7
+- exe suelto 3cf61cd4cea4b7cd8f0b6ddca3ff5a92a8bb1fda3379de33329ab6ba9bcd80e4
+- app.tar 191465d23fd244ee9a5fedccaeb90e632ba5c10d6dac0696b6b7eceeab59f1fc  6707200 B
+- pocket  b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717
+- buildId a7c6df2c188e90e2308fc351f20d3f46
+
+Entregas: Comparacion\N4k-entregas

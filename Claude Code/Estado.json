@@ -1,0 +1,8 @@
+﻿{
+    "Agent":  "Claude Code",
+    "PID":  28924,
+    "Directory":  "C:\\Users\\lopez\\OneDrive\\Desktop\\Temporal\\Calendario iPad\\Claude Code",
+    "Status":  "Terminado",
+    "Command":  "C:\\Users\\lopez\\.local\\bin\\claude.exe -p [Encargo comun.txt] --permission-mode acceptEdits --output-format json",
+    "ExitCode":  null
+}

@@ -1,0 +1,43 @@
+{
+  "buildId": "c9f3fca535382d6a5ee86eb864ebc144",
+  "ejecutableSueltoSha256": "88333700a6fe08d46141adb44c92f7c5e3d8e1d1093fa45851779149eeb90bb5",
+  "ejecutableEnBundleSha256": "d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df",
+  "codeResourcesSha256": "4afba32419d38e899aa3056cc0ac09434cf21676c62f05911293f339177ec328",
+  "ipa": "paquete/PocketJSiPad2.ipa",
+  "ipaSha256": "bd9c9c48406c17928d7634f695017960aa8e1d1187bb53b73d49a327287cc55c",
+  "entradasIpa": [
+    "Payload/",
+    "Payload/PocketJSiPad2.app/",
+    "Payload/PocketJSiPad2.app/Default-Portrait~ipad.png",
+    "Payload/PocketJSiPad2.app/Icon-72.png",
+    "Payload/PocketJSiPad2.app/Icon-76.png",
+    "Payload/PocketJSiPad2.app/Info.plist",
+    "Payload/PocketJSiPad2.app/PkgInfo",
+    "Payload/PocketJSiPad2.app/PocketJSiPad2",
+    "Payload/PocketJSiPad2.app/_CodeSignature/",
+    "Payload/PocketJSiPad2.app/_CodeSignature/CodeResources",
+    "Payload/PocketJSiPad2.app/app.pocket",
+    "Payload/PocketJSiPad2.app/build-receipt.json"
+  ],
+  "verificado": [
+    "codesign --verify --strict del ejecutable suelto",
+    "codesign --verify --strict del .app",
+    "codesign --verify --strict del .app extraído con ditto",
+    "firma.ts: páginas, Info.plist (slot 1) y CodeResources (slot 3) en .app e .ipa"
+  ],
+  "upstream": "fddc5f38696bfc835ec75f6a4d151d5dcf97783e",
+  "pendientes": [
+    "origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)",
+    "revision.revisadoPor: falta la revisión humana independiente"
+  ],
+  "compatibilidad": {
+    "minimoDelBinario": "9.0",
+    "objetosRust": {
+      "10.0": 80
+    },
+    "rustcInforma": "10.0",
+    "nota": "El binario declara iOS 9.0, pero rustc compiló el núcleo Rust para su propio mínimo (10.0). La compatibilidad con iOS 9.3.5 NO está demostrada: falta ejecutarlo en el iPad."
+  },
+  "ejecutadoEnDispositivo": false,
+  "instalacion": "NO soportada"
+}

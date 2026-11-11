@@ -1,0 +1,85 @@
+[
+  {
+    "path": "SDKSettings.plist",
+    "sha256": "3459dfaf7d284bae685adeff87f4d3639894926dbaa8b9e02b4a6ae94e2b40e3",
+    "bytes": 984,
+    "symlink": false
+  },
+  {
+    "path": "usr/lib/libSystem.tbd",
+    "sha256": "ceb0f748e1ebda73887f66ce77bb8ce8b13fe00b02aba2937f859a6b33f781d3",
+    "bytes": 263846,
+    "symlink": true,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s, arm64 ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  },
+  {
+    "path": "usr/lib/libobjc.tbd",
+    "sha256": "3c33845bafbb98be1740e975fbe2adae7ec4e34e5581ca5363b77f5ff583cbc8",
+    "bytes": 11118,
+    "symlink": true,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s, arm64 ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  },
+  {
+    "path": "usr/lib/libgcc_s.1.tbd",
+    "sha256": "170a8230ae1976bea0509dfa85a2a4f7e5515135de5db1ac86ab9b9dabf2d161",
+    "bytes": 2907,
+    "symlink": false,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  },
+  {
+    "path": "System/Library/Frameworks/UIKit.framework/UIKit.tbd",
+    "sha256": "fd178d03a8b862601bf7135e261e8fbdd9dd205de41e42ad7b1216ac01c5ebf9",
+    "bytes": 158502,
+    "symlink": false,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s, arm64 ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  },
+  {
+    "path": "System/Library/Frameworks/Foundation.framework/Foundation.tbd",
+    "sha256": "34974113f4d53b0052a836ec85094101d150b915fa12e40a202491075e8b5eca",
+    "bytes": 90286,
+    "symlink": false,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s, arm64 ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  },
+  {
+    "path": "System/Library/Frameworks/CoreGraphics.framework/CoreGraphics.tbd",
+    "sha256": "ac2bfd5294d264334b8dbd63b1367707e9e2e6ddb76045225505b7943de972ea",
+    "bytes": 66602,
+    "symlink": false,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s, arm64 ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  },
+  {
+    "path": "System/Library/Frameworks/OpenGLES.framework/OpenGLES.tbd",
+    "sha256": "712d0592488b4fa2c4885719b5f26f7c82c7401059bec3a2ff7e301d4a0eff70",
+    "bytes": 14396,
+    "symlink": false,
+    "architecture_declarations": [
+      "archs:           [ armv7, armv7s, arm64 ]"
+    ],
+    "contains_armv7": true,
+    "format_header": "---"
+  }
+]

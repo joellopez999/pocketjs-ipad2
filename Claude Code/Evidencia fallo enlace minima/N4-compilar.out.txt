@@ -1,0 +1,14 @@
+== quickjs-quickjs
+== quickjs-cutils
+== quickjs-dtoa
+== quickjs-libregexp
+== quickjs-libunicode
+== rust-core
+== offload
+== qjs-program
+== guest-adapter
+== libc
+== runtime
+== nm-indefinidos
+== nm-definidos
+== enlace

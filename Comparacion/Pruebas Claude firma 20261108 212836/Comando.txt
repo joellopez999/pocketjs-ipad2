@@ -1,0 +1,2 @@
+﻿cwd=C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code
+C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.herramientas\bun\bun-windows-x64\bun.exe --no-env-file --no-install test ./tests

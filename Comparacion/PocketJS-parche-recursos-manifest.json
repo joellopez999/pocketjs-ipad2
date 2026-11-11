@@ -1,0 +1,79 @@
+{
+  "archivos": [
+    {
+      "ruta": "nativo/herramientas/firma.ts",
+      "sha256": "d61217e6a774d7ad4bca199b7f7ca6fabd16dc4185c7f9f5f52a26941227f296",
+      "bytes": 17452
+    },
+    {
+      "ruta": "nativo/herramientas/empaquetar.ts",
+      "sha256": "c36a48f6ee269339078189abd9d3d16f4fde628957afc756d1822bbb95e49971",
+      "bytes": 17563
+    },
+    {
+      "ruta": "nativo/herramientas/ipad2-ios9.ts",
+      "sha256": "91db1284dc89244e9ee3f6019698e5cc071a1db9432751e7560f6d2ee10bd9ac",
+      "bytes": 39511
+    },
+    {
+      "ruta": "nativo/herramientas/lista_transferencia.ts",
+      "sha256": "356cca27d4b5c5c24c2335cc753bad6672b02cc0c5bb0e2d47ad004d3bcbbd88",
+      "bytes": 5763
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/contrato.ts",
+      "sha256": "1b0d6f3949975879f567e11b657f7c198798b4e7b709f5eab2728c0f35b8776e",
+      "bytes": 9036
+    },
+    {
+      "ruta": "tests/nativo-ipad2-ios9.test.ts",
+      "sha256": "44dd5b57defab8795f1bb5ce998e3e90e821728350c3b5fbb3c2b3d1c7c7853a",
+      "bytes": 51790
+    },
+    {
+      "ruta": "tests/perfil-ipad2-ios9.test.ts",
+      "sha256": "ae807f8ded2611fb91e69be883a1dc8951a33ba0d36731237633605c43353388",
+      "bytes": 11768
+    },
+    {
+      "ruta": "tests/ayudas/firma-sintetica.ts",
+      "sha256": "5eab56f7aafdd1f0f492bfef076202344568241ed22425dbb9a575788f1e0465",
+      "bytes": 5782
+    },
+    {
+      "ruta": "docs/NATIVO_IPAD2_IOS9.md",
+      "sha256": "826be91435a19adc1c0405d39f46d627717c0865c4080d8223f6b3393fc579b9",
+      "bytes": 27801
+    },
+    {
+      "ruta": "nativo/TRANSFERENCIA.json",
+      "sha256": "4e24ee776682b1736954fd8e5dab2221b35debc364a2e11515bfa4a6b025018e",
+      "bytes": 12316
+    },
+    {
+      "ruta": "Resultado.md",
+      "sha256": "499fb08e423968220dee00208365615b40be77c13476206ce2e47d991cde2fb6",
+      "bytes": 27745
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/00-hashes-intactos.txt",
+      "sha256": "fdbfc095433619873ded48a8b5aaf3d9158f76f2c41a9c5e44a3f4c2fa64a65e",
+      "bytes": 248
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/03-codesign-app-strict.txt",
+      "sha256": "06814edd93a6c112faab46d6e3a34cf48012ec594801c370afb4fa176b7e133e",
+      "bytes": 219
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/11-codesign-app-from-ipa-strict.txt",
+      "sha256": "1b7b78385b52940ac688f18ac6ebd0ae682fd396de8af7862d416bb36acbfac6",
+      "bytes": 170
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/12-codesign-app-from-ipa-dv.txt",
+      "sha256": "7e61a320fd4a57c06950402c9d455fe45256e5dcbdf81596ea33d0dde7a6eb97",
+      "bytes": 1069
+    }
+  ]
+}

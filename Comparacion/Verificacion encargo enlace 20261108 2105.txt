@@ -1,0 +1,32 @@
+﻿Verificación solo lectura — Encargo corregir enlace iOS 9 (America/Guayaquil 21:05)
+====================================================================================
+Máquinas: ASUS + Mac connected. Pixel offline.
+Sesión Claude PID 8928 ALIVE (resume ffe758df… permission-mode manual desde 12:34). No reanudada ni duplicada.
+
+Leyó encargo: SÍ (Resultado.md Fase 4b + docs §7 citan el encargo y Evidencia fallo enlace minima).
+
+Causa VERIFICADA (Claude, coherente con logs):
+  El mensaje armv7k/libSystem.B.dylib vino del lector TBD propio (tbd.ts) ANTES de ld;
+  ld-classic NO llegó a ejecutarse en N4. No es prueba de fallo de enlace real.
+
+Hipótesis rutas host (-L/usr/lib -F/System…): sigue como hipótesis/riesgo documentado;
+  Claude cambió el plan a -Z -syslibroot $SDK -L$SDK/usr/lib -F$SDK/System/Library/Frameworks.
+  Eso no estaba verificado como causa del error N4 (ld no corrió).
+
+Cambios post-20:33 (ASUS, mtimes 20:45–21:02):
+  tbd.ts, ipad2-ios9.ts, generar_toolchain.ts, empaquetar.ts, lista_transferencia.ts,
+  toolchain.json (+ rustDeploymentTarget minimoRustc 10.0 documentado, no oculto),
+  tests/nativo-ipad2-ios9.test.ts, docs/NATIVO_IPAD2_IOS9.md, Resultado.md, TRANSFERENCIA.json
+  Parches host/runtime: SIN cambio (apply --check EXIT 0). Manifest SDK hashes intactos.
+
+Rust 10 vs 9: documentado en toolchain/Resultado; LC/MinimumOSVersion se mantienen 9.0;
+  runtime 9.3.5 del código Rust 10.0: explícitamente NO demostrado (solo TBD/link symbols).
+
+Pruebas: Resultado declara 174 pass (160+14) — NO reejecutadas en esta verificación; son
+  estáticas/sintéticas (Mach-O/TBD/rutas), no compilación ni runtime. No dar por aprobadas aquí.
+
+Mac: sin artefactos nuevos tras 20:33; sign/ vacío; sin IPA/binario. Coherente con «yo no accedí al Mac».
+
+Estado: LISTO PARA REVISIÓN HUMANA / transferencia de parche pequeño según TRANSFERENCIA.json
+  y recompilar N4 en Mac cuando Joel autorice. BLOQUEO actual: no hay binario aún; falta
+  recompilar Mac + revisión humana revisadoPor=null. No autoaprobar.

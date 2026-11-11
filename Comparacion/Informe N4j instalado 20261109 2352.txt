@@ -1,0 +1,20 @@
+N4j INSTALADO - America/Guayaquil 2026-11-09 23:52:08
+=================================================
+Nuevo diseño Fase4j (guest). App estaba cerrada. No se lanzó, no se reinició,
+no se creó archivo de token. Temporales SSH borrados.
+host.c idéntico a N4i. pocket el esperado.
+
+buildId 9171f8df11f47a1f399a162cdca33a11
+IPA     45bb93dde3091d88f275cfe352c25f69ec439d88566d9930fd8d09fede5316ff  6663949 B
+exe     0da6998e75cdedca24b18e1ecbda91508cb217a8d1e6712b445fc70796e9dad5  (openssl dgst en el iPad, coincide)
+pocket  ac29c29896a08f6dc644b47651b69441c881a1d127976e4f9eb9747337fe596a  (openssl dgst en el iPad, coincide)
+exe suelto (Mac) 7d752cf355b58a8401de10c7db8571ff6d83aa575513b3817f03f466d8aac3a5
+
+Respaldo Mac: backup-pre-parche-n4j-20261109-234404 (555M, upstream fddc5f38)
+Respaldo iPad: /var/mobile/Documents/PocketJSiPad2.app.bak-N4i-20261109-235009
+  (N4i, exe d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df)
+No había pocketjs.status actual en Documents (sí el pre-N4i de 21:56).
+uicache OK. Avisos LIBARCHIVE.xattr en tar ignorados (SHA coincidió).
+
+Entregas: Comparacion\N4j-entregas
+Informe de compile: Comparacion\Informe N4j compilado 20261109 2348.txt

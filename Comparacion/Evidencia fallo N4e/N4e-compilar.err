@@ -1,0 +1,32 @@
+[pendiente] origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)
+[pendiente] revision.revisadoPor: falta la revisión humana independiente
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+
+warning: 1 warning emitted
+warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+
+warning: `pocket-spec` (lib) generated 1 warning
+warning: `pocket-drivers` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-media` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-render` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-package` (lib) generated 1 warning (1 duplicate)
+warning: `pocketjs-core` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-runtime` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles1` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles2` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-physics` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-archive` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-native-program` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 0.22s
+In file included from /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/runtime.c:23:
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/host.c:1302:49: error: use of undeclared identifier 'g_package_error'
+ 1302 |   if (g_error_view != NULL || g_view == NULL || g_package_error[0] != '\0') return; /* un paquete rechazado ya usa CALayer */
+      |                                                 ^~~~~~~~~~~~~~~
+1 error generated.
+falló (1): /Library/Developer/CommandLineTools/usr/bin/clang -target armv7-apple-ios9.0 -miphoneos-version-min=9.0 -march=armv7 -Os -fno-stack-protector -fno-builtin -fno-common -fwrapv -funsigned-char -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Werror -Wno-incompatible-sysroot -include /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/pocket_host_profile.h -DPOCKETJS_TARGET_ID="ipad2-ios9-dev" -DPOCKETJS_HOST_ABI=12 -DPOCKET_BUILD_ID="a8640137ce162e3a6d0f3c05e0f672b4" -DPOCKET_KEEP_AWAKE -DPOCKET_LOGICAL_WIDTH=1024 -DPOCKET_LOGICAL_HEIGHT=768 -DPOCKET_RASTER_DENSITY=1 -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/ipodtouch4 -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/native/quickjs -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/native/runtime/include -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/contracts/generated -Wno-cast-function-type-mismatch -c /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/runtime.c -o /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/runtime.o

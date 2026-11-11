@@ -1,0 +1,52 @@
+﻿Encargo: firma de recursos del .app / IPA (N4c) — 2026-11-08 ~21:34 America/Guayaquil
+================================================================================
+Autor: coordinador (Joel t156u). Ejecuta TÚ (Claude Code, sesión ffe758df-c17b-4225-8a99-3b8d51ca8578).
+El coordinador NO implementa ni resigna: solo evidencia de lectura. Artefactos N4c intactos.
+
+Hechos N4c (hashes verificados antes y después de la sonda)
+----------------------------------------------------------
+BIN …/native/sign/PocketJSiPad2
+  sha256 40276db86944eea4e3e7d2741722da5bac6ba505a1cbcdfe4b85f9ff70e7dd25  size 4587184
+  codesign --verify --strict EXIT 0
+
+IPA …/paquete/PocketJSiPad2.ipa
+  sha256 67284ebbfb570999a6a7d6591439c55e40f1164c8ca26a418d7128017ef4ed22  size 6597855
+
+.app (en disco y extraído del IPA):
+  codesign --verify --strict EXIT 1:
+    «code has no resources but signature indicates they must be present»
+  codesign -dv: Format=app bundle with Mach-O thin (armv7); Signature=adhoc;
+    Info.plist=not bound; Sealed Resources=none
+  NO hay directorio _CodeSignature / CodeResources dentro del Payload/.app
+  El Mach-O interno sí lleva LC_CODE_SIGNATURE (firma del ejecutable suelto)
+
+Orden actual (lectura de código)
+--------------------------------
+1) ipad2-ios9.ts firma ad hoc el EJECUTABLE suelto (sin Info.plist alrededor) y verifica otool post-firma.
+2) empaquetar.ts copia ese binario YA firmado + Info.plist + iconos + app.pocket + receipt al .app
+   y arma el ZIP IPA. NO hay paso codesign del bundle .app ni generación de CodeResources.
+Hipótesis (NO causa impuesta; demuéstrala o refútala): el sello es de Mach-O suelto; al
+presentarlo como app bundle, codesign exige recursos sellados / Info.plist bound y falla.
+
+Evidencia adjunta
+-----------------
+Evidencia firma recursos N4c.zip / carpeta:
+  hashes intactos, listings .app, codesign bin/app/ipa-extract, Info.plist,
+  ausencia CodeResources, snippet empaquetar.ts, N4c-ipa-validacion / resultado.
+
+Qué debes hacer
+---------------
+1) Corregir el flujo para que el .app final (y el mismo .app dentro del IPA extraído)
+   pase `codesign --verify --strict` sin quitar controles ni usar --deep a ciegas.
+2) Distinguir firma del ejecutable vs firma del bundle; sellar recursos/plist de forma
+   correcta y comprobable; tests de regresión (incl. caso N4c).
+3) Preservar: aviso Rust mínimo 10.0 / runtime 9.3.5 no demostrado; hashes SDK;
+   revisadoPor=null (no inventar); no iPad/install; no saltar validaciones.
+4) Actualizar Resultado.md/docs; lista exacta de archivos a transferir al Mac.
+5) No rebuild Mac desde aquí; el coordinador recompilará tras revisión.
+
+Límites: carpeta Claude Code; no rival; no secretos/SDK fuera; no bypass.
+Sesión PID 8928 ya resume ffe758df… permission-mode manual: trabaja ahí.
+
+Criterio de listo: .app y .app-from-IPA con --strict EXIT 0; exe sigue ARMv7; IPA
+estructuralmente válido; tests verdes declarados con evidencia.

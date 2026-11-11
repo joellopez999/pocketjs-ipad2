@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "estado": "REQUISITOS — sin insumo real; NO es un manifiesto válido",
+  "toolchainVersion": "iphoneos-9.3.5-tapi-v1",
+  "origen": {
+    "tipo": null,
+    "tiposAdmitidos": ["apple-xcode-sdk", "cache-propio-ipad"],
+    "apple-xcode-sdk": {
+      "xcode": null,
+      "descargaOficial": "https://developer.apple.com/download/all/",
+      "archivoXip": null,
+      "archivoXipSha256": null,
+      "sdkRelativo": "Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS9.3.sdk"
+    },
+    "cache-propio-ipad": {
+      "rutaEnDispositivo": "/System/Library/Caches/com.apple.dyld/dyld_shared_cache_armv7",
+      "systemVersionPlist": "/System/Library/CoreServices/SystemVersion.plist",
+      "copiaAportadaPor": null
+    }
+  },
+  "firmware": {
+    "productType": null,
+    "productVersion": "9.3.5",
+    "buildVersion": null,
+    "systemVersionPlistSha256": null,
+    "sharedCacheLinkIdentitySha256": null
+  },
+  "extractor": {
+    "repository": "https://github.com/apple-oss-distributions/dyld.git",
+    "tag": "dyld-360.22",
+    "revision": "880808ed2e950921bbd6a81bdb5a44ff5c850a99",
+    "estado": "candidato: tag y SHA leídos de la API de GitHub el 2026-11-08; no compilado ni probado contra un cache iOS 9"
+  },
+  "compiler": {
+    "target": "armv7-apple-ios",
+    "minimumVersion": null,
+    "linker": "ld-classic",
+    "sysrootFiles": {
+      "usr/lib/libSystem.tbd": null,
+      "usr/lib/libobjc.tbd": null,
+      "usr/lib/libgcc_s.1.tbd": null,
+      "System/Library/Frameworks/UIKit.framework/UIKit.tbd": null,
+      "System/Library/Frameworks/Foundation.framework/Foundation.tbd": null,
+      "System/Library/Frameworks/CoreGraphics.framework/CoreGraphics.tbd": null,
+      "System/Library/Frameworks/OpenGLES.framework/OpenGLES.tbd": null
+    },
+    "csu": {
+      "necesario": null,
+      "repository": "https://github.com/apple-oss-distributions/Csu.git",
+      "tag": "Csu-76",
+      "revision": "a02bd5830f6fbe841d5b0bd54b90ee5f35b99a4e",
+      "nota": "mismos valores que el manifiesto iOS 6 del upstream; su uso en iOS 9 está por decidir (LC_MAIN frente a start)"
+    },
+    "quickJsRepository": "https://github.com/pocket-nexus/quickjs-rs.git",
+    "quickJsRevision": "ba5bdd0dc013518768e76cd9e05cd30ed53dd35b"
+  },
+  "revision": {
+    "generadoPor": null,
+    "revisadoPor": null,
+    "fecha": null
+  }
+}

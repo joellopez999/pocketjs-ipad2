@@ -1,0 +1,4 @@
+﻿PREPARADO Fase4h — America/Guayaquil 2026-11-09 ~07:25
+Encargo: Claude Code\Encargo diseño vivo Fase4h.txt (+ Comparacion)
+LINEA (170):
+Lee Encargo diseño vivo Fase4h.txt; rediseña UI cálida (píldoras, categorías, hoy resaltado) solo con Tailwind-subset GLES1; mantén 228 tests + tests tema; sin host/iPad.

@@ -1,0 +1,44 @@
+{
+  "archivos": [
+    {
+      "ruta": "nativo/herramientas/macho.ts",
+      "sha256": "22e3478f2533603c3cbd76726169c102d1fc0c01a6b3f1fdcac7dfa7df4d7254",
+      "bytes": 16800
+    },
+    {
+      "ruta": "nativo/herramientas/ipad2-ios9.ts",
+      "sha256": "443a708a9fddb83a4b40c390506257286c2366fe508b53493800ef1c2b665ef8",
+      "bytes": 35364
+    },
+    {
+      "ruta": "nativo/herramientas/lista_transferencia.ts",
+      "sha256": "1c3b556f29848013a097d93ce1f52b5a1a6dc564c976d3ee3601076d60c5f4f1",
+      "bytes": 5356
+    },
+    {
+      "ruta": "tests/nativo-ipad2-ios9.test.ts",
+      "sha256": "751d93c4d09935a75f722d59437fba8e88cc40994208359a742e6378a22d7ba4",
+      "bytes": 40724
+    },
+    {
+      "ruta": "tests/ayudas/macho-sintetico.ts",
+      "sha256": "8e59a1025cc3e85ce630d5afa2551940419ac630a3be539124801e89428d5665",
+      "bytes": 3998
+    },
+    {
+      "ruta": "docs/NATIVO_IPAD2_IOS9.md",
+      "sha256": "54ea6f0db48fcdda1e3f4172c0f3304e6efc6acb33aa8dfc4f4d3ce69f741357",
+      "bytes": 21664
+    },
+    {
+      "ruta": "nativo/TRANSFERENCIA.json",
+      "sha256": "c88d3cb5720be79e4f880a1cd0d695dd95d8305684f38b1eb1bc3ca2ea7022ee",
+      "bytes": 11036
+    },
+    {
+      "ruta": "Resultado.md",
+      "sha256": "26a8191cbce6fabe478a72b66a3831faf23471e4f57d65dfc90c787be14af410",
+      "bytes": 25459
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+﻿N4g INSTALADO - America/Guayaquil 2026-11-09 10:36
+Claude 4i OK; tests 265/0 verificado; N4g EXIT=0
+IPA b965835daad32920d829e4ec12ceedbea38b274e9dd05c47bbce46a6799eb22a
+exe 523316208421da41c34f58b8a849f9b6bfe3378098dd20cacef3615f55ca05f6 arm_v7 MinOS 9.0 codesign strict 0
+Backup bak-N4g-20261109 1036; no lanzada
+Logs: Comparacion\iPad reinstalar N4g\; Mac logs/N4g-*; Pruebas Fase4i *

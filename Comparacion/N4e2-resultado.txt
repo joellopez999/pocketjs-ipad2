@@ -1,0 +1,29 @@
+{
+  "exit": 0,
+  "bin_sha": "d1a46cabe5f3e31130c04dc9d56df4937a7033afaa135f8f36441cae20b42039",
+  "bin_size": 4587440,
+  "bin_strict": 0,
+  "bin_file": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: Mach-O executable arm_v7",
+  "app_strict": 0,
+  "ipa": {
+    "sha256": "30fea0e81628a2a6224d3541f4971e9ef71fc077c4f5f7b2bfbde5a79a35bf58",
+    "size": 6601917,
+    "plist": {
+      "CFBundleExecutable": "PocketJSiPad2",
+      "CFBundleIdentifier": "dev.local.calendario-ipad2",
+      "MinimumOSVersion": "9.0",
+      "UIDeviceFamily": [
+        2
+      ],
+      "CFBundleVersion": "0.1.0"
+    },
+    "has_CodeResources": true,
+    "zip_slip": false,
+    "exe_sha256": "16f871de9cd0fe827fb2ba83eee74dd23aa01d8f29470569f0f7438300fd5c1c",
+    "exe_file": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e2-ipa-jpf6vu4y/Payload/PocketJSiPad2.app/PocketJSiPad2: Mach-O executable arm_v7",
+    "mtime": 1794198186.1375499
+  },
+  "app_from_ipa_strict": 0,
+  "exe_from_ipa_strict": 0,
+  "first": []
+}

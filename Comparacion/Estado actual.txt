@@ -1,0 +1,7 @@
+﻿ESTADO VERIFICADO - 8 noviembre 2026 19:40 America/Guayaquil
+PocketJS NATIVO exclusivamente.
+ASUS conectado. Mac desconectado: no se inspecciono cache SDK ni artefactos compilados nuevos en Mac.
+Claude PID8928, sesion ffe758df-c17b-4225-8a99-3b8d51ca8578: agents --json = interactive idle. SI leyo Encargo SDK iOS9.3 y avanzo (Resultado Fase4 19:24). No veo el contenido de la ventana; evidencia por archivos/mtimes/estado oficial. Hay otra sesion Claude PID12868 "Instalar Claude en terminal" idle, ajena a este proyecto, no usada.
+AVANCE NUEVO desde19:03 (no material antiguo): fork nativo nativo/ipad2-ios9/host.c + runtime.c y parches; toolchain.json con hashes medidos del SDK; herramientas build/tbd/macho/empaquetar/plan; TRANSFERENCIA.json; tests nativo-ipad2-ios9.test.ts; docs NATIVO_IPAD2_IOS9.md; README/Resultado actualizados. Parches host/runtime: git apply --check exit0 sobre upstream fddc5f3 (solo lectura, no aplicados). Paquete .pocket sigue SHA256 9EBEB13E...22805A. Sin .ipa ni ejecutable ARMv7 propios. Resultado declara N1-N4 no ejecutados y empaquetado solo con Mach-O sintetico; 160pass es afirmacion del informe, no reejecutada en esta revision.
+Antigravity: 0 archivos nuevos desde19:03.
+Bloqueo siguiente: Mac offline; revisar toolchain.json (revision humana pendiente) y transferir selectivamente segun TRANSFERENCIA.json para compilar en Mac. Instalacion iPad sigue fuera. No secretos, no SDK en ASUS.

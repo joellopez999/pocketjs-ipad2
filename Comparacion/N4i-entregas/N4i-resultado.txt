@@ -1,0 +1,61 @@
+{
+  "exit": 0,
+  "bin_sha": "88333700a6fe08d46141adb44c92f7c5e3d8e1d1093fa45851779149eeb90bb5",
+  "bin_size": 4721424,
+  "bin_file": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: Mach-O executable arm_v7",
+  "bin_otool_hv": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\n   MH_MAGIC      ARM         V7  0x00     EXECUTE    19       1784   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+  "bin_otool_l_excerpt": "",
+  "minos": null,
+  "sdk": null,
+  "arm_v7": true,
+  "bin_strict": 0,
+  "otool_L": "/Users/cristinachancay/Library/Caches/PocketJS setup/integraci\u00f3n PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2:\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 3512.60.7)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 1280.25.0)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 1033.1.0)\n\t/System/Library/Frameworks/OpenGLES.framework/OpenGLES (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1226.10.1)\n\t/usr/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 8.0.0)",
+  "links_Foundation": true,
+  "links_CFNetwork": false,
+  "sym_NSURLSession": false,
+  "sym_CFNetwork_undef": false,
+  "pocket_native_extension_v1_defined": 0,
+  "nm_definidos_files": [
+    "nm-definidos.txt",
+    "nm-definidos.txt"
+  ],
+  "pocket_native_extension_v1_in_nm_files": 0,
+  "strings_suspicious": {
+    "mac_home": [
+      "/Users/cristinachancay",
+      "/Users/cristinachancay",
+      "/Users/cristinachancay",
+      "/Users/cristinachancay",
+      "/Users/cristinachancay"
+    ]
+  },
+  "strings_has_config_path": true,
+  "strings_has_guest_marker": true,
+  "app_strict": 0,
+  "app_appledouble": [],
+  "ipa": {
+    "sha256": "bd9c9c48406c17928d7634f695017960aa8e1d1187bb53b73d49a327287cc55c",
+    "size": 6859469,
+    "zip_slip": false,
+    "appledouble_entries": [],
+    "plist": {
+      "CFBundleExecutable": "PocketJSiPad2",
+      "CFBundleIdentifier": "dev.local.calendario-ipad2",
+      "MinimumOSVersion": "9.0",
+      "UIDeviceFamily": [
+        2
+      ],
+      "CFBundleVersion": "0.1.0"
+    },
+    "has_CodeResources": true,
+    "exe_sha256": "d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df",
+    "exe_file": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4i-ipa-jyj862qm/Payload/PocketJSiPad2.app/PocketJSiPad2: Mach-O executable arm_v7"
+  },
+  "app_from_ipa_strict": 0,
+  "exe_from_ipa_strict": 0,
+  "ipa_appledouble": [],
+  "pocket_sha256": "9e3bbc4a6bffa03be0f0e7453a7858eb69f428139a3becc4b5a0e5d74bafe1bd",
+  "pocket_size": 2124216,
+  "app_tar_sha": "6b646a757d9cc186a5d27ae810bccb8fa8d4ce430ae5b0778258f1c9a8ea028e",
+  "app_tar_size": 6877696
+}

@@ -1,0 +1,69 @@
+Encargo detalle evento + escritorio Fase4i
+==========================================
+Fecha: 2026-11-09 (America/Guayaquil). Solo app/datos/tests/docs/TRANSFERENCIA.
+NO tocar: host.c, runtime.c, arranque.h, firma.ts, empaquetar.ts, toolchain.json, iPad, Mac, secretos, red.
+NO compilar nativo ni instalar. Al terminar: Resultado.md Fase 4i + docs breve + TRANSFERENCIA.json + informe final.
+Mantener estilo cálido Fase 4h y ~60 fps en iPad 2 GLES1.
+
+Contexto verificado (N4f, no reabrir):
+- App instalada; pocketjs.status schema=3 state=running renderer=gles1 ~60 fps; action_sequence>=2 (botones semana OK).
+- Tarjetas de evento AÚN SIN onPress (solo píldoras de navegación).
+- Modelo actual: id, titulo, categoria, todoElDia, inicio/fin; SIN ubicacion/descripcion/participantes/calendarId.
+- Subset tema (tests/tema.test.ts): sin shadow/opacity-/animate-/transition; un solo degradado (cabecera); absolute/z-N/inset SÍ existen en PocketJS (styling.md); fondo atenuado = color sólido opaco (p.ej. bg-[#3B2A20] o similar), NO opacity sobre subárboles.
+- Fuentes baked Inter: text-2xs..text-5xl = 10/12/14/16/18/20/24/36/54 px (regular+bold). Hoy el reloj usa text-2xl (24). Máximo disponible sin hornear: text-5xl (54). InterDisplay existe en assets/fonts/ vía --font-* del build pocket; preferir text-5xl/4xl primero; solo hornear slot mayor si 54px no basta y el pak sigue razonable (documentar bytes).
+- POCKET_KEEP_AWAKE YA está en flags de compilación (ipad2-ios9.ts + host.c setIdleTimerDisabled:). NO tocar host. Si en dispositivo aún se apagara, anotar hallazgo; no proponer cambio de host en este encargo.
+
+────────────────────────────────────────
+A) Detalle de evento (modal flotante)
+────────────────────────────────────────
+1. Toda tarjeta de evento (panel Hoy y columnas) focusable + onPress con active: visible (pressed).
+2. Abre panel flotante modal centrado (preferido) o lateral derecho: título, fecha completa ES, hora inicio–fin (o "Todo el día"), duración, lugar, categoría con su color/muestra, descripción/notas, participantes si hay.
+3. Fondo atenuado a pantalla completa (View absolute inset-0 z-alto + color sólido opaco, sin opacity-/animaciones). Cerrar: botón × y toque fuera (scrim focusable). reportAppAction p.ej. evento.abrir / evento.cerrar.
+4. Funciona en vista de 3 días y en el panel Hoy. Estado en señal Solid; un solo modal a la vez.
+
+Ampliar modelo + ficticios (sin red):
+- Campos opcionales preparados para Google: id, calendarId?, ubicacion?, descripcion?, participantes?: string[], colorId?/categoria.
+- Ampliar ficticios.js con esos campos en varios eventos; validarLista en eventos.js debe aceptarlos sin exigirlos.
+- modeloVista expone al modal el evento completo (no solo lineas truncadas).
+
+────────────────────────────────────────
+B) Reloj grande de escritorio
+────────────────────────────────────────
+5. Hora:minutos dominante (text-5xl font-bold Inter; si el layout lo permite text-4xl mínimo en cabecera/panel). Fecha completa en español debajo (p.ej. "lunes 9 de noviembre de 2026") legible a distancia (text-xl/2xl).
+6. Sustituir/ampliar el chip "Ahora" actual: el reloj es el ancla visual permanente del escritorio. Sin parpadeos ni animaciones.
+
+────────────────────────────────────────
+C) Vista principal de 3 días
+────────────────────────────────────────
+7. Dejar de mostrar 7 (o 5) columnas: mostrar HOY + 2 días siguientes (3 columnas anchas). Recalcular DISENO (panel + 3*columna ≈ 1024); texto de eventos más grande (p.ej. text-base/lg en columna).
+8. Navegación: Anterior/Siguiente avanzan ±3 días (no ±1 semana). Hoy vuelve a desplazamiento 0. Renombrar acciones reportAppAction a algo como dias.anterior / dias.siguiente / dias.hoy (actualizar tests de navegacion). Textos relativos: "Estos 3 días", "Próximos 3 días", etc.
+9. agenda/ventana: función nueva o adaptar agendaSemana → agendaTresDias(claveInicio); el panel izquierdo sigue siendo HOY del reloj de pared.
+
+────────────────────────────────────────
+D) Selector mensual flotante
+────────────────────────────────────────
+10. Botón/píldora "Mes" (o icono de calendario hecho con Views/Text del subset, sin imagen) en cabecera.
+11. Abre selector mensual flotante pequeño: cuadrícula L–D en español, flechas mes ant/sig, hoy resaltado (círculo terracota), días con ≥1 evento marcados con punto del color de categoría dominante (o punto neutro si varios).
+12. Tocar un día: cierra el selector y la vista de 3 días EMPIEZA en ese día (desplazamiento en días respecto de hoy). Cerrar con × o toque fuera. reportAppAction calendario.abrir/cerrar/elegir.
+
+────────────────────────────────────────
+E) Uso continuo / no quemado
+────────────────────────────────────────
+13. Evitar elementos fijos brillantes de alto contraste permanente (no blanco puro a pantalla completa; reloj sobre papel/terracota suave). Mantener presupuesto GLES1 del tema.
+14. idleTimerDisabled: YA cubierto por POCKET_KEEP_AWAKE en el build actual → no incluir trabajo de host. Solo verificar/documentar en Resultado si el status en dispositivo implica pantalla encendida.
+
+────────────────────────────────────────
+F) Tests y entrega
+────────────────────────────────────────
+15. Mantener los 243 tests actuales en verde + nuevos:
+    - abrir/cerrar detalle (× y scrim); datos mostrados (titulo, horas, lugar, categoria, descripcion, participantes);
+    - hit-test/onPress en tarjeta de panel y de columna;
+    - reloj: formato HH:MM + fecha ES;
+    - vista 3 días: exactamente 3 columnas; Anterior/Siguiente ±3; Hoy reset;
+    - selector mes: abre/cierra; elegir día mueve inicio; hoy resaltado; punto en día con eventos;
+    - tema: sin opacity-/shadow/animate; literales solo en tema.ts; pocket compile acepta todos.
+16. Actualizar tests de navegacion (ya no son semanas). Presupuesto de nodos: ajustar si el modal+mes lo exigen, documentar el nuevo tope.
+17. Entregar: Resultado.md Fase 4i, docs/NATIVO_IPAD2_IOS9.md § breve, TRANSFERENCIA.json, calendario.pocket nuevo sha, informe final de Claude.
+18. Sin captura obligatoria si no hay wasm; si puedes, OK.
+
+Fuera de alcance 4i: Google/red/OAuth, host.c, firma, toolchain, instalar iPad.

@@ -1,0 +1,11 @@
+PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+/usr/bin/openssl
+EXE_SHA=a1ab3ceac1eb5959867511feccba6188c2e011830274fb2fd273e3490c6fe5fd
+/tmp/n4f-hash.sh: line 16: awk: command not found
+SIZE=
+/tmp/n4f-hash.sh: line 17: awk: command not found
+MODE=
+/tmp/n4f-hash.sh: line 18: plutil: command not found
+/tmp/n4f-hash.sh: line 19: plutil: command not found
+/tmp/n4f-hash.sh: line 20: plutil: command not found
+HASH_DONE

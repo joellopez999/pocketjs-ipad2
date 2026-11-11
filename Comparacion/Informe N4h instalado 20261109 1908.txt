@@ -1,0 +1,6 @@
+﻿N4h INSTALADO - America/Guayaquil 2026-11-09 19:08
+Parche host lifecycle (CADisplayLink pause + glFinish). Tests 295/0.
+IPA ee48dcc498ea7335362a2c6c3c4bdd1f2283a81b91b41f2188c0935c5c5facb9
+exe 73c519828c8c69ff7c8c99b8955a89ca6a26603bd45cce508579774a4548092b arm_v7 MinOS 9.0
+Backup bak-N4h-20261109 1908; no lanzada
+Probar: abrir, Inicio, bloquear, volver; status lifecycle_pauses; sin .ips nuevo

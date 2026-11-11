@@ -1,0 +1,35 @@
+N4j COMPILADO - America/Guayaquil 2026-11-09 23:48:42
+===============================================================
+Autorización: «procede» pt205u. Compilado en la Mac 6c105222. IPA y tar
+traídos a la ASUS (SHA verificados). Instalación en el iPad: siguiente paso
+(si la app está abierta, no se instala).
+
+Transferencia
+- Zip ASUS: PocketJS-n4j-posix.zip SHA 0a6c728eb9d70f00ebde60304cd1f666e55d1d2c0377e6de9327ac76650571fa (verificado en Mac).
+- Backup Mac: backup-pre-parche-n4j-20261109-234404 (555M, incluye build y upstream fddc5f38).
+- N1 lista --check: coincide. N2 toolchain --check: coincide.
+- N3 plan EXIT 0; pocket ac29c29896a08f6dc644b47651b69441c881a1d127976e4f9eb9747337fe596a (el esperado).
+- N4 wrapper 23:45:28–23:45:34 -0500 EXIT 0. runtime-sintaxis primero.
+
+Validación (verificada)
+- file: Mach-O executable arm_v7. otool -hv: ARM V7, MH_MAGIC, EXECUTE.
+- LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3; LC_MAIN; LC_CODE_SIGNATURE; Info.plist MinimumOSVersion=9.0, UIDeviceFamily=2.
+- codesign --verify --strict: exe suelto, .app y .app del IPA = 0. Sin ._* en .app ni IPA.
+- Enlace: UIKit, Foundation, CoreGraphics, OpenGLES, libobjc, libSystem, libgcc_s.1. CFNetwork no es LC_LOAD_DYLIB.
+  NSURLSession, NSURLSessionConfiguration, NSMutableURLRequest en strings (objc_getClass), igual que N4i.
+- nm: una sola definición T _pocket_native_extension_v1 (0x7dc0), misma dirección que N4i (host.c idéntico).
+- host.c SHA 97b9353284d830e6e1dacacd1afc7cdbf5d0edc29d55167ae2c657d2e4e2da37 (idéntico a N4i).
+- El exe suelto/IPA es más liviano que N4i (~100 KiB) porque cambió el guest (pocket 2 028 248 B vs 2 124 216 B), no el host.
+- strings: sin token real. Hay «Bearer %.*s», marcador «gestionado-por-el-host» y la ruta de config esperada.
+  Rutas /Users/cristinachancay: rustlib/panic de build, misma clase que N4i; no hay secretos.
+- Compatibilidad ya conocida: el binario declara iOS 9.0; rustc informa mínimo 10.0 en 80 objetos.
+
+SHAs (verificados en Mac y ASUS)
+- IPA     45bb93dde3091d88f275cfe352c25f69ec439d88566d9930fd8d09fede5316ff  6663949 B
+- exe IPA 0da6998e75cdedca24b18e1ecbda91508cb217a8d1e6712b445fc70796e9dad5  4621872 B  arm_v7
+- exe suelto 7d752cf355b58a8401de10c7db8571ff6d83aa575513b3817f03f466d8aac3a5  (misma talla, firma distinta al del bundle)
+- app.tar b4e87d9bbd9855f9cde9e747054244aaa01c23b1cdb531ce3d9c352f65f0fe01  6682624 B
+- pocket  ac29c29896a08f6dc644b47651b69441c881a1d127976e4f9eb9747337fe596a
+- buildId 9171f8df11f47a1f399a162cdca33a11
+
+Entregas: Comparacion\N4j-entregas

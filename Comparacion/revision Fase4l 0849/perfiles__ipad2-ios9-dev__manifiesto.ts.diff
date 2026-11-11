@@ -1,0 +1,13 @@
+--- N4k/perfiles/ipad2-ios9-dev/manifiesto.ts
++++ N4l/perfiles/ipad2-ios9-dev/manifiesto.ts
+@@ -114,8 +114,9 @@
+   },
+   // UIViewController: la añade el fork nativo/ipad2-ios9 (controlador raíz que iOS 9 exige al terminar el arranque).
+   // Fase 5 (puente HTTP): NSURLSession y afines, todas de Foundation desde iOS 7; se resuelven en tiempo de ejecución.
++  // Fase 4l (giro de 180° en horizontal): UIDevice (UIKit desde iOS 2), para leer la orientación física.
+   clasesObjC: ["UIWindow", "UIView", "UIViewController", "CAEAGLLayer", "CALayer", "EAGLContext", "CADisplayLink", "NSRunLoop", "NSObject", "NSString", "NSAutoreleasePool",
+-    "NSURLSessionConfiguration", "NSURLSession", "NSOperationQueue", "NSURL", "NSMutableURLRequest"],
++    "NSURLSessionConfiguration", "NSURLSession", "NSOperationQueue", "NSURL", "NSMutableURLRequest", "UIDevice"],
+ } as const;
+ 
+ /** Comprueba que un stub contiene los símbolos que el host necesita; devuelve los que faltan. */

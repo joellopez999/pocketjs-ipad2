@@ -1,0 +1,18 @@
+﻿N4b resultado (America/Guayaquil ~21:11)
+=======================================
+Tests ASUS: 174 pass / 0 fail / Diff hashes 0
+Parche transferido SHA 54216adf…c1ce; backup Mac OK; N1b/N2b/N3b EXIT 0
+revisadoPor=null (pendiente humana, no inventado). SDK stubs ALL_MATCH.
+
+N4b shellID=455676 PID=19408 EXIT=1
+Error script: "otool-classic no muestra LC_CODE_SIGNATURE" (tras == firma)
+BINARIO SÍ generado (no IPA):
+  …/build/ipad2-ios9/native/sign/PocketJSiPad2
+  Mach-O arm_v7 PIE; size 4587184
+  sha256 273d119f65be1d8cbc025c29d43a7597e07c907a6f1e1c0861601ce297e77bf6
+  codesign --verify EXIT 0 (adhoc)
+  VersionMin~9.0.0 VersionSDK~9.3.0 (codesign decode)
+Progreso: TBD armv7k OK; ld corrió; 0 libs del Mac; 0 TBD unresolved.
+Rust 10 vs link 9: warnings ld (honestos). Runtime 9.3.5 no demostrado.
+Encargo Claude: fallo check otool LC_CODE_SIGNATURE vs codesign OK — no corregido aquí.
+Logs: Mac …/logs/N4b-compilar.{out,err} N4b-status.json N4b-resultado.txt; N4a preservado.

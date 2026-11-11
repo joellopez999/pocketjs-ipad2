@@ -1,0 +1,8 @@
+Default-Portrait~ipad.png
+Icon-72.png
+Icon-76.png
+Info.plist
+PkgInfo
+PocketJSiPad2
+app.pocket
+build-receipt.json

@@ -1,0 +1,15 @@
+Estado N4i: Mac desconectada - 2026-11-09 21:29:53 America/Guayaquil
+=====================================================
+Autorizacion: solo compilar (pt196u / «compila»), SIN instalar en el iPad.
+Arbol ASUS empaquetado (lista_transferencia --check OK; 0 missing/mismatch):
+  Comparacion\PocketJS-n4i-posix.zip
+  SHA256 ae4899c56c95e5805491dabec45e923015755b8409ee6aa99cebcecab01dd07e
+  3069225 bytes, 101 archivos (TRANSFERENCIA.json + Resultado.md incluidos)
+  Manifest: Comparacion\PocketJS-n4i-manifest.json
+  Nota: arbol verificado 315/315 (puente HTTP host Fase5).
+
+NO transferido. NO backup en el Mac. NO compilado. NO IPA. Sin editar codigo.
+Mac 6c105222 (MacBook-Air-de-Cristina.local) no aparece conectada (ListMachines, varias comprobaciones 21:24-21:29).
+Historico: Mac 192.168.10.103; ASUS 192.168.100.35 (otra subred). Compile solo via el agente del Mac.
+
+Siguiente: abrir la app de Grok en el Mac y repetir «compila».

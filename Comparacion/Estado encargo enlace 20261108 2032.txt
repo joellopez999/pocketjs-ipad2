@@ -1,0 +1,12 @@
+﻿Estado encargo enlace iOS 9 — 2026-11-08 20:32 America/Guayaquil
+===============================================================
+Estado: PREPARADO (NO enviado automáticamente a Claude).
+Sesión Claude: ACTIVA/idle — PID 8928
+  claude.exe --resume ffe758df-c17b-4225-8a99-3b8d51ca8578 --permission-mode manual
+No se lanzó proceso nuevo ni se tecleó en la sesión (sin canal send oficial).
+Archivos:
+  Claude Code\Encargo corregir enlace iOS 9.txt
+  Claude Code\Evidencia fallo enlace minima.zip (+ carpeta)
+  Comparacion\Encargo corregir enlace iOS 9.txt
+  Comparacion\Evidencia fallo enlace minima.zip
+Acción Joel: pegar en la ventana Claude (sesión ffe758df) la línea mínima abajo.

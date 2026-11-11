@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "zona": "America/Guayaquil",
+  "desde": "2026-11-02",
+  "hasta": "2026-12-12",
+  "generadoMs": 1794236100000,
+  "eventos": [
+    {
+      "id": "fx001",
+      "calendarId": "utm-ficticio@ejemplo.invalid",
+      "titulo": "Clase de Derecho Procesal (ficticia)",
+      "todoElDia": false,
+      "inicioMs": 1794229200000,
+      "finMs": 1794236400000,
+      "categoria": "clases",
+      "colorId": "2",
+      "ubicacion": "Aula 204, campus imaginario",
+      "descripcion": "Tema: recursos & plazos. Llevar el código.",
+      "participantes": [
+        "Docente Ficticio",
+        "estudiante.inventada"
+      ]
+    },
+    {
+      "id": "fx002",
+      "calendarId": "utm-ficticio@ejemplo.invalid",
+      "titulo": "Consejo de Facultad “ordinario” 🎓",
+      "todoElDia": false,
+      "inicioMs": 1794238200000,
+      "finMs": 1794243600000,
+      "categoria": "trabajo"
+    },
+    {
+      "id": "fx004",
+      "calendarId": "utm-ficticio@ejemplo.invalid",
+      "titulo": "Semana de exámenes (ficticia)",
+      "todoElDia": true,
+      "inicio": "2026-11-10",
+      "finExclusivo": "2026-11-13",
+      "categoria": "audiencias",
+      "colorId": "11"
+    },
+    {
+      "id": "fx005",
+      "calendarId": "utm-ficticio@ejemplo.invalid",
+      "titulo": "(Sin título)",
+      "todoElDia": false,
+      "inicioMs": 1794452400000,
+      "finMs": 1794463200000,
+      "categoria": "trabajo"
+    },
+    {
+      "id": "fx006",
+      "calendarId": "utm-ficticio@ejemplo.invalid",
+      "titulo": "Tutoría Łukasz (ficticia)",
+      "todoElDia": false,
+      "inicioMs": 1794499200000,
+      "finMs": 1794501000000,
+      "categoria": "trabajo"
+    }
+  ]
+}

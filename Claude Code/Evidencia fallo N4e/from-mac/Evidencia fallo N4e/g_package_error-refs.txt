@@ -1,0 +1,32 @@
+83:#ifdef POCKET_PACKAGE_RUNTIME
+198:static id g_error_view;
+335:    g_error_view != NULL ? "shown" : "none",
+548:static void show_error_view(void);
+564:    show_error_view();
+705:#ifdef POCKET_PACKAGE_RUNTIME
+708:static char g_package_error[192] = "app.pocket was not read";
+714: * Every failure leaves one line in g_package_error for the screen and the
+725:    snprintf(g_package_error, sizeof g_package_error, "the app bundle could not be located");
+731:    snprintf(g_package_error, sizeof g_package_error, "this app carries no game: app.pocket is missing");
+737:    snprintf(g_package_error, sizeof g_package_error, "app.pocket has an unusable size (%ld bytes)", size);
+743:    snprintf(g_package_error, sizeof g_package_error, "app.pocket could not be read (%ld bytes)", size);
+757:      g_package_error,
+758:      sizeof g_package_error,
+769:      g_package_error,
+770:      sizeof g_package_error,
+779:    snprintf(g_package_error, sizeof g_package_error, "the game needs companion services, which this runtime does not carry");
+785:  g_package_error[0] = '\0';
+792:#ifdef POCKET_PACKAGE_RUNTIME
+794:  if (g_package_error[0]) return objc_getClass("CALayer");
+1090:#ifndef POCKET_PACKAGE_RUNTIME
+1099:#ifdef POCKET_PACKAGE_RUNTIME
+1102:    if (g_package_error[0] != '\0') {
+1103:      fail_runtime(g_package_error);
+1138:#ifdef POCKET_PACKAGE_RUNTIME
+1300:static void show_error_view(void) {
+1302:  if (g_error_view != NULL || g_view == NULL || g_package_error[0] != '\0') return; /* un paquete rechazado ya usa CALayer */
+1304:  g_error_view = send_id_rect(send_id(objc_getClass("PocketJSErrorView"), "alloc"), "initWithFrame:", bounds);
+1305:  if (g_error_view == NULL) return;
+1306:  send_void_object(g_view, "addSubview:", g_error_view);
+1307:  send_void(g_error_view, "setNeedsDisplay");
+1802:#ifdef POCKET_PACKAGE_RUNTIME

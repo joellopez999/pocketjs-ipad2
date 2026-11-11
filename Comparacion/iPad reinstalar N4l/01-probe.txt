@@ -1,0 +1,17 @@
+=== DATE ===
+Wed Nov 11 08:58:16 ECT 2026
+=== PS ===
+root             424   5.9  0.2   545172   1008   ??  Ss    8:58AM   0:00.02 sh -c set +e^Jecho '=== DATE ==='^Jdate^Jecho '=== PS ==='^Jps aux | grep -i '[P]ocketJSiPad2' || echo 'PS_NONE'^Jecho '=== STATUS ==='^Jif [ -f /var/tmp/pocketjs.status ]; then echo STATUS_MTIME=$(ls -l /var/tmp/pocketjs.status); grep -E '^(schema|build_id|state|pid|written_at|lifecycle|error)=' /var/tmp/pocketjs.status; else echo STATUS_ABSENT; fi^Jecho '=== CURRENT SHA ==='^Jopenssl dgst -sha256 /Applications/PocketJSiPad2.app/PocketJSiPad2^Jopenssl dgst -sha256 /Applications/PocketJSiPad2.app/app.pocket^Jecho '=== PROBE DONE ==='
+=== STATUS ===
+STATUS_MTIME=-rw-r--r-- 1 mobile wheel 803 Nov 11 07:47 /var/tmp/pocketjs.status
+schema=3
+build_id=a7c6df2c188e90e2308fc351f20d3f46
+state=running
+pid=401
+written_at=1794401273
+lifecycle=paused
+error=
+=== CURRENT SHA ===
+SHA256(/Applications/PocketJSiPad2.app/PocketJSiPad2)= 667411b82abc605f361832db0b2b208721217eadce9739148e70ebd21645649f
+SHA256(/Applications/PocketJSiPad2.app/app.pocket)= b48c9a633f4747690d047459e3869d80fa2c6b83f8586456c74dddf57a194717
+=== PROBE DONE ===

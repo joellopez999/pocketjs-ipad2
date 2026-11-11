@@ -1,0 +1,48 @@
+VALIDACION OPERATIVA DEL EXTRACTOR - 8 noviembre 2026, America/Guayaquil
+
+REALIZADO EN MAC M4, SIN SUDO NI CAMBIAR SEGURIDAD
+Descargado asset oficial blacktop/ipsw v3.1.743 macOS ARM64 (28 738 658 bytes) y checksums.txt de su misma release. Checksum del archivo coincide: e463a5d2ab984b4bb7eb072f69875498ba6ab3e67d1741d09c10adc4ab865a50.
+Origen: https://github.com/blacktop/ipsw/releases/tag/v3.1.743
+Extraidos solo ipsw, LICENSE y README.md dentro de cache, sin instalacion global ni Homebrew, sin scripts de instalacion. Licencia MIT.
+Ruta: ~/Library/Caches/PocketJS setup/ipsw 3.1.743/portable/ipsw
+Hash del ejecutable: 8a6db88c1ba49d64a9ede1fbe16be7059c914c31b4f5ac3da5ba77e4f3e13512.
+file: Mach-O ARM64. codesign --verify --verbose=2: valid on disk; satisfies its Designated Requirement. La firma de distribucion es adhoc,linker-signed, sin TeamIdentifier: esto NO certifica identidad Developer ID/notarizacion. No se creo/reemplazo firma, no se retiro cuarentena ni se cambio Gatekeeper. Procedencia contrastada con repositorio del proyecto y checksum de release; no es verificacion independiente de firma del archivo checksums.txt.sig.
+Ejecucion version exit0: Version3.1.743 BuildCommit b2c156960c79b0eefe0885dbb32cce7eef77cf2d.
+Ayuda disk dmg exit0: soporta --decrypt y requiere --key o --password para DMG cifrada. Esto documenta capacidad general, NO confirma compatibilidad con la rootfs exacta 058-2543-001.dmg.
+
+DIAGNOSTICO REAL, NO SOLO PROPUESTA
+Comando ejecutado sin consultar claves, desactivar TLS ni extraer imagen:
+./portable/ipsw info --remote --json https://secure-appldnld.apple.com/iOS6.1/031-3211.20140221.Placef/iPod4,1_6.1.6_10B500_Restore.ipsw
+Resultado: exit2, JSON vacio. Registro: failed to parse Img3 DeviceTree ... unexpected EOF, seguido de panic nil pointer / SIGSEGV en pkg/info.(*Info).ToJSON.
+No demuestra que TODO el extractor sea incompatible, pero esta ruta de diagnostico de firmware antiguo falla realmente en esta version. No se continuo con extraccion ni se repitio mediante mecanismos de menor nivel para eludir el fallo.
+
+BLOQUEO CONCRETO
+Rootfs cifrada antigua necesita material criptografico y un camino soportado/verificado para este formato. No se dispone de insumo proporcionado legitimamente por Joel ni se ha establecido el alcance legal de usar claves publicadas por terceros; no se obtuvieron/mostraron claves ni se intento descifrar. No hay cache recuperada y no se ha pasado la identidad estricta PocketJS ni los siete hashes TAPI. Checksum del extractor NO equivale a autenticidad del firmware o aceptacion cache.
+No se descargaron los 888 894 104 bytes del IPSW completo porque la condicion previa de extraccion confirmada sigue sin cumplirse. El acceso remoto de metadatos usa rangos, no descarga/instala/restaura el firmware completo. No hay procesos de descarga abiertos.
+
+ARCHIVOS EN MAC
+Cache ipsw 3.1.743: checksums.txt, Checksum seleccionado.txt, archivo tar.gz, portable/ipsw y licencia, Firma de distribucion.txt, Ayuda DMG.txt, Ayuda extract.txt, Metadatos firmware Apple.json (vacio), Diagnostico metadatos.log.
+No se toco iPad, firmware, sysroot, cuentas, permisos ni fuentes proyecto. No se lanzaron nuevas sesiones CLI.
+
+SIGUIENTE PASO PRECISO
+No instalar mas versiones a ciegas ni descargar aun 848MiB. Continuacion existente de Claude debe documentar una ruta soportada para este firmware/imagen cifrada o una fuente legitima de cache que satisfaga el manifiesto; separar este problema de implementar host ipad2-dev. La alternativa de cache existente no exige dispositivo fisico; no afirmar que hay que comprar iPod. Cualquier via de cifrado/legalidad pendiente requiere resolver ese insumo, no cambiar hashes.
+Fuentes: https://github.com/blacktop/ipsw/blob/master/www/docs/cli/ipsw/disk/dmg.md
+https://blacktop.github.io/ipsw/docs/guides/extract/
+https://api.ipsw.me/v4/ipsw/iPod4,1/10B500
+https://www.apple.com/legal/sla/
+
+CIERRE FINAL ACOTADO — sustituye el diagnostico preliminar y siguiente paso anteriores
+Fecha de registro local America/Guayaquil: 2026-11-08 13:56 -05
+1. El fallo DeviceTree no bloquea extraer ficheros ZIP. Prueba real Mac exit0:
+./portable/ipsw extract --remote --pattern '^BuildManifest.plist$' --output 'Metadatos ZIP' https://secure-appldnld.apple.com/iOS6.1/031-3211.20140221.Placef/iPod4,1_6.1.6_10B500_Restore.ipsw
+Persiste aviso IMG3, pero crea BuildManifest.plist sin descifrar ni descargar rootfs. plutil confirma iPod4,1 / 6.1.6 / 10B500 / OS 058-2543-001.dmg. SHA256 manifiesto 650dc7445516fe829b0f1931f81fb9d3bf8e87b8e67968848524a08a2929d3f1. Evidencias Mac: Extraccion manifiesto.log, Identidad del manifiesto.txt, Metadatos ZIP/10B500__iPod4,1/BuildManifest.plist.
+2. Se investigo alternativa SIN CLAVES: OTA completa, no delta. Catalogo publico IPSW.me identifica paquete sin prerequisite de 875353799 bytes (834.8MiB):
+https://api.ipsw.me/v4/device/iPod4,1?type=ota
+Enlace catalogado HTTP; se comprobo exclusivamente HTTPS con TLS validado:
+https://appldnld.apple.com/iOS6.1/031-3209.20140221.VbP9o/com_apple_MobileAsset_SoftwareUpdate/0f3e181913166c8e828d946a545d02cfc08c8e02.zip
+Resultado real curl HEAD HTTP404, exit22. No se rebajo a HTTP, no se descargo OTA ni se ejecuto extractor sobre ella. No afirmar que el paquete sigue disponible ni que ipsw3.1.743 puede procesar ESTE OTA concreto.
+3. Ruta publicada general OTA: ipsw ota extract OTA.zip --dyld --output ./out (ayuda incluye --dyld-arch). Documentacion oficial: https://blacktop.github.io/ipsw/docs/cli/ipsw/ota/extract/ . Jonathan Levin documenta OTA filesystem sin cifrar y extraccion de shared caches: https://newosxbook.com/articles/OTA.html . Esto NO valida identidad binaria con manifest PocketJS.
+4. Investigacion final: tres busquedas totales (una X publica Grok Bot/@bot, sin resultados relevantes, y dos web); cuatro paginas leidas. Issue389 oficial https://github.com/blacktop/ipsw/issues/389 describe otro EOF Img4/iOS9, NO prueba arreglo de IMG3 iOS6 ni compatibilidad completa. No inventar una version que lo corrija.
+CONCLUSION OPERATIVA: resuelto el error de diagnostico para metadatos, NO la obtencion del cache. Insumo que realmente falta: dyld_shared_cache_armv7 de iPod4,1/10B500 obtenido legitimamente y aceptado por identidad normalizada e70b020bc82c1823c551e9359c446dc072940d26e889742db652c4eae3dfa5de; o acceso HTTPS funcional a OTA completa sin cifrar, seguida de extraccion y comprobacion estricta. El IPSW Apple accesible contiene rootfs cifrada y no se ha establecido ruta sin material criptografico autorizado. No se obtuvieron claves ni se intento descifrar. No hace falta comprar iPod demostrablemente; tampoco hay camino completo ejecutable confirmado con insumos actuales. Por ello NO descargar 848MiB IPSW, NO compilar ni instalar aun.
+Cache iPad iOS9 no es sustituto del manifiesto iPod iOS6: requeriria nuevo perfil sysroot, extractor validado, stubs/TAPI e identidad nuevos y adaptacion host iPad/ABI/pantalla, sin relajar los existentes. No se accedio al iPad ni se implemento esa alternativa. Incluso consiguiendo cache iPod, compatibilidad real iPad2/iOS9 sigue pendiente de compilacion y prueba.
+No trabajos/descargas abiertos; no nuevos clones, sesiones CLI, instalaciones, seguridad, Mac toolchain global ni iPad modificados en esta comprobacion. Extractor portable oficial ya existente solamente. Mantener base Claude (69 tests), parche Antigravity corrupto no aplicado. La etapa nativa queda detenida especificamente por insumo Apple verificable, no por falta de Mac o por presunto requisito de iPod fisico.

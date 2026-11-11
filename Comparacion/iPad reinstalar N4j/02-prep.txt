@@ -1,0 +1,10 @@
+STATUS_ABSENT
+-rw-r--r-- 1 root mobile 532 Nov  8 23:29 /var/mobile/Documents/pocketjs.status.pre-N4e2-20261108-232951
+-rw-r--r-- 1 root mobile 621 Nov  9 09:32 /var/mobile/Documents/pocketjs.status.pre-N4f-20261109-093208
+-rw-r--r-- 1 root mobile 623 Nov  9 10:36 /var/mobile/Documents/pocketjs.status.pre-N4g-20261109-103558
+-rw-r--r-- 1 root mobile 632 Nov  9 19:07 /var/mobile/Documents/pocketjs.status.pre-N4h-20261109-190721
+-rw-r--r-- 1 root mobile 670 Nov  9 21:56 /var/mobile/Documents/pocketjs.status.pre-N4i-20261109-215623
+BACKUP_OK
+-rwxr-xr-x 1 root admin 4721424 Nov  9 21:36 /var/mobile/Documents/PocketJSiPad2.app.bak-N4i-20261109-235009/PocketJSiPad2
+BACKUP_EXE=SHA256(/var/mobile/Documents/PocketJSiPad2.app.bak-N4i-20261109-235009/PocketJSiPad2)= d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df
+PREP_DONE

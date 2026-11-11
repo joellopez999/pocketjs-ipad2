@@ -1,0 +1,67 @@
+﻿Encargo: corregir enlace nativo ipad2-ios9 (iOS 9.3.5 / iPad2) — 2026-11-08 ~20:32 America/Guayaquil
+================================================================================
+Autor: coordinador (Joel t148u autorizó). Ejecuta TÚ (Claude Code, sesión ffe758df-c17b-4225-8a99-3b8d51ca8578).
+NO ejecuta el coordinador código de app/toolchain: solo tú modificas en esta carpeta Claude Code.
+
+Contexto
+--------
+N4 en Mac terminó (PID 18034). Compilaron QuickJS + Rust (libpocket_native_program.a) y objetos C.
+FALLÓ en etapa «enlace». No hay PocketJSiPad2 ni IPA. Logs de fallo PRESERVAR (no borrar).
+
+Error exacto (stderr):
+  /usr/lib/libSystem.B.dylib: exports para armv7k, que no está en archs
+
+Warning Rust (NO ocultar; NO subir metadata a iOS 10 sin verificar APIs reales de 9.3.5):
+  deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+
+Hipótesis del coordinador (investigar SIN imponer rootcause): el comando ld-classic mezcla
+-syslibroot del SDK 9.3 con -L/usr/lib y -F/System/Library/Frameworks del HOST macOS.
+Puede haber otras causas (TBD armv7k, orden de búsqueda, stubs). Demuestra con evidencia.
+
+Evidencia adjunta (mínima, sin SDK ni secretos)
+----------------------------------------------
+- Evidencia fallo enlace minima.zip (y carpeta homónima)
+  · N4-compilar.out.txt / N4-compilar.err.txt
+  · comando-enlace-extraido.txt (bloque # enlace de comandos-ejecutados.sh)
+  · warnings-y-error-clave.txt
+  · N4-fallo-enlace.txt
+
+Rutas Mac (solo referencia; no asumas escritura fuera de tu carpeta sin permiso Joel)
+------------------------------------------------------------------------------------
+Integración:
+  ~/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto
+SDK (NO copiar fuera del Mac; NO a box):
+  ~/Library/Caches/PocketJS setup/SDK iOS 9.3/iPhoneOS9.3.sdk
+Logs fallo:
+  …/integración PocketJS 2026-11-08/logs/N4-compilar.{out,err}
+Build parcial:
+  …/proyecto/build/ipad2-ios9/  (objetos .o + rust-target; native/sign vacío)
+
+Pins / revisiones
+-----------------
+- pocketjs upstream: fddc5f38696bfc835ec75f6a4d151d5dcf97783e
+- quickjs-rs: ba5bdd0dc013518768e76cd9e05cd30ed53dd35b (VERSION 2026-06-04)
+- toolchainVersion: iphoneos-sdk-9.3-xcode-7.3.1-ldclassic-v1
+- Rust: nightly-2026-07-02 ; target JSON tools/build/toolchains/ios/armv7-apple-ios.json
+- Objetivo runtime: iPad2 / iOS 9.3.5 ; SDK de enlace: 9.3 ; LC: -platform_version ios 9.0 9.3
+- Perfil: perfiles/ipad2-ios9-dev ; script: nativo/herramientas/ipad2-ios9.ts
+
+Qué debes hacer
+---------------
+1) Investigar el fallo de enlace de forma real (linker + ABI/runtime 9.3.5). No relajar hashes ni inventar símbolos.
+2) Corregir SOLO en esta carpeta (herramientas/parches/tests del fork). Si tocas algo del checkout upstream/pocketjs, hazlo con parches documentados (como host.c.patch / runtime.c.patch), no ediciones silenciosas.
+3) Añadir o ajustar pruebas que fallen si vuelven rutas host (-L/usr/lib, -F/System/Library/Frameworks del Mac) o si el plan de enlace no usa el syslibroot del SDK 9.3.
+4) Tratar el warning Rust 10 vs objetivo 9: documentar impacto real; no fingir compatibilidad 9.0 en metadata si rustc emite 10.0; no cambiar APIs a 10 sin verificación.
+5) Actualizar Resultado.md / docs honestamente. No IPA/iPad/install. No compras ni cloud.
+6) Cuando el parche esté listo y las pruebas pasen en ASUS, indica archivos exactos a transferir al Mac (parche pequeño). El coordinador recompilará en Mac tras revisión; TÚ no lances build Mac ni firmes.
+
+Límites
+-------
+- Carpeta propia Claude Code; no leer rival Antigravity.
+- No sudo/Gatekeeper/xcode-select/bypass.
+- No secretos/.env; no subir SDK Apple.
+- Sesión actual ya resume ffe758df… en PID 8928 permission-mode manual: trabaja ahí; no abras otra sesión concurrente.
+
+Criterio de listo
+-----------------
+Pruebas nuevas/ajustadas en verde; comando de enlace propuesto sin rutas host indebidas (demostrado); explicación del warning Rust; lista de archivos a copiar a Mac.

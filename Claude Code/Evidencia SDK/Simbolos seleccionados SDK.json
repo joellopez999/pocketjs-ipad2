@@ -1,0 +1,17 @@
+{
+  "UIKit": {
+    "_UIApplicationMain": true
+  },
+  "Foundation": {
+    "_NSTemporaryDirectory": true
+  },
+  "CoreGraphics": {
+    "_CGContextSelectFont": true,
+    "_CGContextShowTextAtPoint": true
+  },
+  "OpenGLES": {
+    "_glFinish": true,
+    "_glReadPixels": true,
+    "_glGenFramebuffersOES": true
+  }
+}

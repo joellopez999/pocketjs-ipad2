@@ -1,0 +1,6 @@
+﻿Fase 4g VERIFICADA — America/Guayaquil 2026-11-09 ~07:23
+Claude PID8928: vivo, permission-mode manual; sin escrituras desde ~06:45 → terminó (no se ve UI de permiso sin interactuar).
+Cambios verificados: app.tsx onPress Anterior/Hoy/Siguiente + reportAppAction; navegacion.js nuevo; host.c intacto (23:00); firma/empaquetar/toolchain intactos; .env en test = falso positivo de texto.
+Pruebas VERIFICADAS: 228 pass / 0 fail (=declarado). pocket sha=5fb3daaf…eb0b6
+Mac: OFFLINE. Status iPad: no leído esta pasada.
+Listo para N4f (transfer+compilar+instalar): SÍ en código/tests; pendiente Mac online.

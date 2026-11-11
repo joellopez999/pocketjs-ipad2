@@ -1,0 +1,6 @@
+﻿Estado: PREPARADO (NO enviado a Claude).
+Sesión: ACTIVA/idle PID 8928 resume ffe758df… permission-mode manual.
+Acción Joel: pegar en esa ventana la línea mínima del informe del coordinador.
+Archivos: Claude Code\Encargo verificar firma iOS 9.txt + Evidencia firma N4b(.zip)
+          Comparacion\ iguales.
+Binario Mac intacto; sin resign/rebuild.

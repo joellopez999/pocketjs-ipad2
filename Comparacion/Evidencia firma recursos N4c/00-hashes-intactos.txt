@@ -1,0 +1,2 @@
+native/sign/PocketJSiPad2: size=4587184 sha256=40276db86944eea4e3e7d2741722da5bac6ba505a1cbcdfe4b85f9ff70e7dd25 intact=True
+paquete/PocketJSiPad2.ipa: size=6597855 sha256=67284ebbfb570999a6a7d6591439c55e40f1164c8ca26a418d7128017ef4ed22 intact=True

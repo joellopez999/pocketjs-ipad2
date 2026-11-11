@@ -1,0 +1,20 @@
+﻿VERIFICACION REAL DE PRUEBAS - 8 noviembre 2026, 13:23 America/Guayaquil
+Runtime ya existente: Claude Code\.herramientas\bun\bun-windows-x64\bun.exe (Bun 1.4.2).
+Revision previa: imports de tests y modulos locales, package.json y runner validar.sh. Las pruebas elegidas importan logica entregada y usan assertions; no se detectaron acciones de red, procesos secundarios, borrado, escritura externa ni secretos. Se ejecutaron directamente, sin scripts de package.json, sin instalaciones, sin auto-install ni carga automatica .env. No se ejecuto validar.sh completo porque recompila/sobrescribe entregables; no se ejecuto el script npm test de Antigravity porque usa ExecutionPolicy Bypass.
+
+CLAUDE CODE
+Comando desde su carpeta: bun.exe --no-env-file --no-install test ./tests
+Salida real: 69 pass, 0 fail, 989 expect(), 6 archivos. Codigo de salida 0.
+Prueba la logica JS entregada, eventos, reloj civil, textos, escena/modelo. No prueba render PocketJS ni iOS.
+El paquete dist/web-app/calendario.pocket existe (2 000 824 bytes), SHA256 f49d44ed96d7736471484c7d51c4aeb423ec15b5f00111159cc01e90f622b4cd, coincide con el informe. Solo integridad verificada, no ejecucion del runtime ni IPA. No se repitio compilacion ni oraculo/barrido Python.
+
+ANTIGRAVITY
+Comando desde su carpeta: bun.exe --no-env-file --no-install ./tests/calendar.test.ts
+Salida real: 7/7 casos superados. Codigo de salida 0. Ejecuta TypeScript REAL importado desde src/calendar, no la implementacion espejo PowerShell. Incluye algunas comprobaciones de contrato leidas desde JSON, no compilacion PocketJS.
+Las 8/8 de su informe corresponden al runner PowerShell espejo/estatico; no se equiparan a estas 7 pruebas TS ni a las 69 de Claude.
+
+ESTABILIDAD Y LIMITES
+Hashes SHA256 antes y despues de todos los archivos tests/src de ambos: 0 cambios durante la ejecucion. No se sobrescribio trabajo de agentes. Evidencias en Pruebas 20261108 132351: stdout, stderr, comandos y codigos, hashes antes/despues y hash de paquete/runtime.
+El stderr de Bun contiene resultados normales de tests. PowerShell agrega encabezado NativeCommandError al capturarlo; no significa fallo del test (codigo real 0).
+Ambos superan sus suites propias, que no tienen cobertura equivalente. Claude tiene paquete web-app comprobable; Antigravity tiene propuesta de adaptacion/patch no validada. No hay ganador definitivo. Recomiendo usar provisionalmente Claude como base por su artefacto compilado, revisando por separado la propuesta de host Antigravity antes de cualquier compilacion Mac.
+Falta host iPad validado, sysroot legitimo fijado, build Mac, render y prueba fisica autorizada. Ninguna demo web ni suite de logica demuestra compatibilidad iPad 2/iOS 9. No se toco Mac/iPad, sesiones CLI ni permisos humanos.

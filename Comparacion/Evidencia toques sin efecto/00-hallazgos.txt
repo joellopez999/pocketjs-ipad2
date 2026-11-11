@@ -1,0 +1,8 @@
+﻿HECHOS (código ASUS, 2026-11-09)
+- app/calendario/app.tsx: cero onPress/on:press. Solo createSignal(ms) actualizado en onFrame si cambia minuto/día.
+- main.tsx: mount(<Calendario />) sin handlers.
+- Host nativo SÍ cablea toques: touchesBegan/Moved/Ended → logical_touch_point → contact_latch → pocket_qjs_program_advance; last_touch_hit desde guest.
+- Status 05:36: touch_sequences=19 completed=19 last_touch_hit=147 action_sequence=0 → toques llegan y hacen hit-test; ninguna app action.
+- Mac offline a las ~06:33: no se pudo releer status post-toques de Joel.
+
+HIPÓTESIS PRINCIPAL (no causa impuesta de fallo de pipeline): la UI no implementa interacción; toques no producen cambio de estado visible.

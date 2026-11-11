@@ -1,0 +1,4 @@
+﻿Nota America/Guayaquil 2026-11-09 19:04
+Pass=295 Fail=0 Todo= Exit=0 AppControlEnv=0
+Parche host VERIFICADO: WillResign/DidEnterBackground/DidBecomeActive, setPaused, glFinish, guarda pocket_tick, lifecycle status.
+firma/toolchain/runtime.c intactos. Fase5 en arbol (pocket 9e3bbc4a); sin red en iPad = ficticios.

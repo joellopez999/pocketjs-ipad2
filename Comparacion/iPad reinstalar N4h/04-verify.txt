@@ -1,0 +1,9 @@
+EXE_SHA=73c519828c8c69ff7c8c99b8955a89ca6a26603bd45cce508579774a4548092b
+-rwxr-xr-x 1 root admin 4703824 Nov  9 19:06 /Applications/PocketJSiPad2.app/PocketJSiPad2
+total 4
+drwxr-xr-x 2 root admin  102 Nov  9 19:07 .
+drwxr-xr-x 3 root admin  374 Nov  9 19:06 ..
+-rw-r--r-- 1 root admin 3317 Nov  9 19:06 CodeResources
+NO_RUNNING
+-rwxr-xr-x 1 root admin 4686992 Nov  9 10:34 /var/mobile/Documents/PocketJSiPad2.app.bak-N4h-20261109-190721/PocketJSiPad2
+VERIFY_DONE

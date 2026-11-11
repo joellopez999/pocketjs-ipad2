@@ -1,0 +1,31 @@
+Informe N4j status — America/Guayaquil 2026-11-10 00:03:24
+================================================
+Autorización: «sigue» pt206u. Solo lectura por SSH. No se abrió, cerró ni
+reinició la app; no se instaló nada. Temporales SSH borrados.
+
+1) App en ejecución (verificado)
+- ps: mobile pid 718, /Applications/PocketJSiPad2.app/PocketJSiPad2, desde 23:59
+  (iPad ECT). En la segunda lectura, CPU ~47 %, tiempo ~1:07.
+- status (/var/tmp/pocketjs.status, mismo inodo que /tmp/pocketjs.status),
+  schema=3, written_at 2026-11-10 00:01:49 America/Guayaquil.
+- build_id=9171f8df11f47a1f399a162cdca33a11  (coincide con el declarado/esperado)
+- state=running, pid=718 (coincide con ps), boot_stage=running, error_view=none, error vacío
+- fps: window_frames=60 en window_us=1000227 → ~60 fps. renderer=gles1, 1024x768, densidad 1, clock=displaylink
+- lifecycle=active, lifecycle_pauses=0 (arranque fresco, sin pases a segundo plano)
+- http=sin-config (esperado: no hay archivo de token). http_ok=0, http_fallos=0, http_rechazadas=0
+- svc=absent (USB svcwire; coherente)
+
+2) Cierres inesperados (.ips) desde 23:52
+- No hay .ips nuevos de PocketJSiPad2 desde las 23:52.
+- Los únicos de PocketJSiPad2 siguen siendo los ya conocidos de N4g:
+  2026-11-09 06:31:27 y 2026-11-09 12:23:30.
+- El directorio CrashReporter se tocó a las 23:42 por .ips de CalendarWidget
+  y RemindersWidget (no de esta app), anteriores al corte de 23:52.
+
+3) Toques y acciones
+- 15 secuencias de toque, 15 completadas, 1 contacto máx., 65 eventos UIKit.
+- action_sequence=11; última acción: dias.hoy (valor 0).
+- Último toque: x=651 y=39 (cabecera), hit=19, touch_down=0.
+
+Logs/status: sin error declarado ni verificado. Copia del status en
+Comparacion\iPad status N4j 0000

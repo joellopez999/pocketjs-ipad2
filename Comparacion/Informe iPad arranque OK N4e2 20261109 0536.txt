@@ -1,0 +1,12 @@
+﻿iPad arranque OK N4e2 — SOLO LECTURA — America/Guayaquil 2026-11-09 ~05:36
+Mac online. SSH fingerprint OK. Proceso NO matado.
+pocketjs.status schema=3 state=running boot_stage=running pid=945
+guest_frames=5428 heartbeat=104 renderer=gles1 clock=displaylink
+drawable=1024x768 dens=1 error= vacío error_view=none
+slide=0x33000 js=199495 pak=1799152
+perf: window_frames=60 / window_us=999633 → ~60.02 fps; frame_us=817 submit_us=7235 present_us=7441
+ps: mobile 945 Rs ~29.6%CPU RSS~19MB etime~0:27 (arranque ~05:35)
+touches: sequences=19 completed=19 events=61
+crashes Pocket: ninguno hallado; syslog: no existe
+exe sha instalado=16f871de…fd5c1c (coincide N4e2)
+Evidencia: Mac logs/iPad arranque OK N4e2/ + zip sha=53b1d872…19395 box+Comparacion

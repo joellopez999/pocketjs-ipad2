@@ -1,0 +1,8 @@
+﻿{
+    "Agent":  "Antigravity",
+    "PID":  6960,
+    "Directory":  "C:\\Users\\lopez\\OneDrive\\Desktop\\Temporal\\Calendario iPad\\Antigravity",
+    "Status":  "Terminado",
+    "Command":  "C:\\Users\\lopez\\AppData\\Local\\agy\\bin\\agy.exe -p [Encargo comun.txt] --mode accept-edits --output-format json --log-file Registro CLI.log",
+    "ExitCode":  null
+}

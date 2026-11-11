@@ -1,0 +1,6 @@
+﻿Nota verificacion America/Guayaquil 2026-11-09 13:06
+Declarado Claude: 291 pass, 1 todo, 0 fail (tools/validar.sh).
+Verificado esta corrida: 275 pass, 1 todo, 5 fail.
+Los 5 fail son el mismo entorno: pocket compile no carga compiler-rs.win32-x64-msvc.node (Control de aplicaciones / LoadLibrary). No son aserciones de logica del cierre.
+Las 4 pruebas de evidencia cierre-n4g PASARON; el test.todo del parche host queda pendiente; los e2e de paneles no pudieron compilar el bundle en esta corrida por el bloqueo nativo.
+host.c/firma/toolchain SIN cambios (mtime host 2026-11-08 23:00:52).

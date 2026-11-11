@@ -1,0 +1,29 @@
+CONTINUACION AUTORIZADA POR JOEL — 8 noviembre2026 19:02 America/Guayaquil
+MISMA SESION ffe758df-c17b-4225-8a99-3b8d51ca8578, propia carpeta Claude Code. PocketJS NATIVO iPad2/iOS9.3.5 exclusivamente. No alternativa web. Conserva todos los archivos previos,99 tests,fuentes y paquete verificado. Lee tus informes y evidencia local adjunta. No arrancar otra sesion ni leer rival.
+
+CAMBIO REAL: SDK YA OBTENIDO Y VERIFICADO, no seguir bloqueado pidiendoSDK ni investigando iOS6.
+MacM4:/Users/cristinachancay/Library/Caches/PocketJS setup/SDK iOS 9.3/iPhoneOS9.3.sdk -> iPhoneOS.sdk. SDKSettings Version9.3,CanonicalNameiphoneos9.3,MaximumDeploymentTarget9.3.99. No es firmware/cache9.3.5.
+Archivo originalApple Xcode_7.3.1.dmg,5050193754bytes,SHA256local cef9a8458a5879e02663068d28190730f3d38d8dea5a7c3da22c03e0d39d0354. hdiutil verify exit0. DMG sin firma de contenedor; Xcode.app original dentro contiene cadena Software Signing/Apple Code Signing Certification Authority/Apple Root CA y codesign --verify exit0 valid on disk. No SHA oficial externo contrastado. No IDE ejecutado,SDKcopiado privado con symlinks,DMG desmontado.
+EVIDENCIA EN TU CARPETA:
+Resultado SDK iOS 9.3.txt — informe del coordinador.
+Evidencia SDK/Hashes stubs SDK.json —7 hashes medidos y arquitecturas reales, NO placeholders.
+Evidencia SDK/Simbolos seleccionados SDK.json —solo inventario textual parcial.
+Evidencia SDK/Enlace plataforma explicita.txt —comando/salida real diagnostico aislado.
+No SDK Apple ni .tbd propietarios transferidos a ASUS/box.
+
+HECHO: Clang actual CLT en M4 compilo minimo.m con UIKit y OpenGLES/ES1/gl.h,targetarmv7-apple-ios9.0,isysrootSDK9.3,exit0. ld-classic directo enlazo MachOARMv7PIE,LC_MAIN,versionmin9.0/sdk9.3 con:
+xcrun ld-classic -arch armv7 -platform_version ios 9.0 9.3 -syslibroot "$SDK" -pie -o minimo-armv7-platform93 minimo.o -framework UIKit -framework Foundation -framework CoreGraphics -framework OpenGLES -lobjc -lSystem
+Sin Csu/libgcc explicitamente para ESTA minima prueba, no extrapolar a todoQuickJS/Rust. Ningun binario se ejecuto.
+Advertencia real: driverclang inicial infirio LC_VERSION_MINsdk9.0 aun usandoSDK9.3; agregar -sdk_version9.3 fue ignorado porque driver emite-platform_version. EnlaceDIRECTO citado arriba resolvio metadata. Conserva evidencia y verifica comando final; no ocultar warnings.
+
+OBJETIVO ACTUAL: implementa en tu carpeta la adaptacion NATIVA completa independiente ipad2-ios9-dev (hostUIKit/GLES1.1,coreRust/QuickJS,1024x768@1,pantalla fisica768x1024,rotacion/touch/contrato coherentes) y flujocompilacion/packaging para Mac con insumo real. No llamarle host a solo un contratoTS o mock. Decide y prueba dentro alcance real; si no puedes probarMac no afirmar que compilaste.
+Integra manifiesto de origen AppleSDK9.3 con hashes adjuntos y metadatosDMG reales; corrige supuesto archivoXip a contenedorDMG correctamente y distingue SDK9.3 de objetivo9.3.5. No rellenar cache/build inexistentes; no generar hashes inventados, no relajar validacioniOS6. Revisa validadores/revision independiente: coordinador midio insumos y puedes contrastarlos, no inventar firmas/revisores.
+Los7 stubs EXISTEN incluido libgcc_s.1 y todosdeclaranarmv7. Son TBDhistoricosmultiarquitectura, no formato4simple de tu generador; enlace actual ya los consume en diagnostico. No usar parserregex de stubs generados como si interpretara todoslosTBDApple. Verifica simbolos requeridos reales del host/Rust/QuickJS y transicionesCsu/LC_MAIN/PIE/builtins, no asumir que prueba minima cubre eso.
+Mantener instalacion NO soportada hasta validacion/fase expresamente aprobada. No IPA falsa ni afirmar runtime/render/compatibilidad. Si empaquetado produce artefacto nativo debe exigir binarioARMv7 real de build, no textoplaceholder.
+
+OPERACION: codigo solo TU carpetaASUS, con permisos puntuales en ventana existentes. No acceder ni cambiar Mac/iPad ahora; coordinador hara compilacion tras revisar host/plan y transferir lo necesario. No nuevosclones/installs/servicios/cloud/compras/modelos/cuentas/secretos/Google/deploy/push. No bypass ni autoaprobacion. Denegaciones previas no se reintentan sin permiso humano.
+Usar herramientas ya disponibles. Pruebas directas Bun seguras --no-env-file --no-install sin lifecycle; no scripts desconocidos ni ExecutionPolicyBypass. No tocar codigo rival. No introducir red a calendario,datosficticios America/Guayaquil.
+
+ENTREGA: fuenteshost/config/build dentro area aislada; pruebasnuevas reproducibles sobrecodigo real y regresion99; informe de cambios,comandosMac revisables y pendientes exactos. Reproducibilidad requiere versiones/basecommit fddc5f38696bfc835ec75f6a4d151d5dcf97783e y hashes de paquete. Si de verdad falta otra fuente concreta (QuickJS/Csu) listar commit y razon, no nuevo cloneautomatico.
+Preparar lista para transferencia sancionada posterior: SOLO fuentes/config/assets/patches/lockfiles necesarios desarrollados y manifiesto de archivos/hash/basecommit; excluir credenciales,.env,auth,.claude,node_modules,.herramientas,SDK,cache/sistema. No copiar todo upstream a ciegas: si build requiere upstream, describir dependencia exacta y forma reproducible de aplicar patches al commit ya existente antes de transferir selectivamente. Coordinador revisara lista y usara CopyToBox/CopyFromBox, no transferir por servicios externos ni iniciar buildMac tu mismo.
+Actualizar Resultado.md y README con lo realmente ejecutado; no repetir cifra99 como prueba de hostnativo. No prometer compatibilidad iPad antes de prueba real autorizada.

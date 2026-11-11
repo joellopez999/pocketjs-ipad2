@@ -1,0 +1,81 @@
+# Repositorio local del Calendario iPad (N4l). Sin remoto.
+# Excluye binarios, transferencias, respaldos, cachés, crashes y secretos.
+
+# Artefactos de compilación y paquetes
+*.ipa
+*.ipa.part*
+*.app/
+*.tar
+*.pocket
+*.exe
+*.dll
+*.dylib
+*.so
+*.o
+*.obj
+*.a
+*.lib
+
+# Zips de transferencia y evidencias empaquetadas
+*.zip
+
+# Respaldos
+backup-pre-parche*/
+**/*bak-N4*/
+**/*.bak-*/
+**/PocketJSiPad2.app.bak*/
+
+# Dependencias, herramientas empaquetadas y cachés
+node_modules/
+.herramientas/
+.pocket-build/
+.pocket/
+.cache/
+.claude/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+
+# Árboles upstream con su propio .git (no pisarlos, no anidarlos)
+/Claude Code/upstream/
+/Antigravity/upstream-pocketjs/
+
+# Directorios de build
+**/build/
+**/dist/
+
+# Registros de crash
+*.ips
+
+# Secretos y credenciales
+*askpass*
+known_hosts
+*known_hosts*
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.keystore
+*.mobileprovision
+
+# Incrusta la contraseña por defecto del iPad (no versionar)
+/Comparacion/N4h-entregas/Instalar-N4f-cuando-app-cerrada.ps1
+
+# Ejecutable suelto en carpetas de entrega
+**/N4*-entregas/PocketJSiPad2
+
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.tmp
+*.temp
+*.lnk

@@ -1,0 +1,8 @@
+﻿N4f INSTALADO - America/Guayaquil 2026-11-09 09:34
+App estaba CERRADA (NO_RUNNING). No matada.
+Backup: /var/mobile/Documents/PocketJSiPad2.app.bak-N4f-20261109 0934
+Instalado: /Applications/PocketJSiPad2.app
+exe SHA verificado: a1ab3ceac1eb5959867511feccba6188c2e011830274fb2fd273e3490c6fe5fd (= esperado a1ab3cea...)
+UICACHE=0; app NO lanzada; sin reinicio
+HostKey OK; scp -O; askpass temporal borrado
+Logs: Comparacion\iPad reinstalar N4f\

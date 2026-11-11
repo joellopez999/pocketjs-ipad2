@@ -1,0 +1,63 @@
+{
+  "ipa_sha256": "67284ebbfb570999a6a7d6591439c55e40f1164c8ca26a418d7128017ef4ed22",
+  "ipa_size": 6597855,
+  "bin_sha256": "40276db86944eea4e3e7d2741722da5bac6ba505a1cbcdfe4b85f9ff70e7dd25",
+  "bin_size": 4587184,
+  "bin_codesign_strict": {
+    "exit": 0,
+    "out": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: valid on disk\n/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: satisfies its Designated Requirement\n"
+  },
+  "bin_otool_hv": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\n   MH_MAGIC      ARM         V7  0x00     EXECUTE    19       1784   NOUNDEFS DYLDLINK TWOLEVEL PIE\n",
+  "entries": [
+    "Payload/",
+    "Payload/PocketJSiPad2.app/",
+    "Payload/PocketJSiPad2.app/Default-Portrait~ipad.png",
+    "Payload/PocketJSiPad2.app/Icon-72.png",
+    "Payload/PocketJSiPad2.app/Icon-76.png",
+    "Payload/PocketJSiPad2.app/Info.plist",
+    "Payload/PocketJSiPad2.app/PkgInfo",
+    "Payload/PocketJSiPad2.app/PocketJSiPad2",
+    "Payload/PocketJSiPad2.app/app.pocket",
+    "Payload/PocketJSiPad2.app/build-receipt.json"
+  ],
+  "zip_slip": false,
+  "plist_paths": [
+    "Payload/PocketJSiPad2.app/Info.plist"
+  ],
+  "plist": {
+    "CFBundleExecutable": "PocketJSiPad2",
+    "CFBundleIdentifier": "dev.local.calendario-ipad2",
+    "CFBundleVersion": "0.1.0",
+    "MinimumOSVersion": "9.0",
+    "UIDeviceFamily": [
+      2
+    ],
+    "CFBundleName": "Calendario (ficticio)",
+    "DTSDKName": null,
+    "DTPlatformVersion": null
+  },
+  "exe_candidates": [
+    "Payload/PocketJSiPad2.app/PocketJSiPad2"
+  ],
+  "exe_in_ipa_sha256": "40276db86944eea4e3e7d2741722da5bac6ba505a1cbcdfe4b85f9ff70e7dd25",
+  "exe_in_ipa_size": 4587184,
+  "exe_matches_sign_bin": true,
+  "exe_file": "/tmp/pj-ipa-exe: Mach-O executable arm_v7",
+  "exe_has_LC_CODE_SIGNATURE": true,
+  "exe_has_LC_MAIN": true,
+  "version_block": [
+    "      cmd LC_VERSION_MIN_IPHONEOS",
+    "  cmdsize 16",
+    "  version 9.0",
+    "      sdk 9.3",
+    "Load command 10",
+    "       cmd LC_MAIN"
+  ],
+  "apps": [
+    "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/pjipa-f4xqb4q0/Payload/PocketJSiPad2.app"
+  ],
+  "app_codesign_strict": {
+    "exit": 1,
+    "out": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/pjipa-f4xqb4q0/Payload/PocketJSiPad2.app: code has no resources but signature indicates they must be present\n"
+  }
+}

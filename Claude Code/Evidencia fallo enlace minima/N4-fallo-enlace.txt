@@ -1,0 +1,8 @@
+N4 FALLO (America/Guayaquil 2026-11-08 ~20:30)
+PID 18034 terminado. Sin PocketJSiPad2 ni IPA.
+Etapa última OUT: enlace (tras rust-core Finished 53.26s).
+Error concreto relevante (stderr):
+  /usr/lib/libSystem.B.dylib: exports para armv7k, que no está en archs
+Watcher kqueue NO armado: SyntaxError en script (elif tras except); shellID 455675 falló al inicio.
+No se recompiló ni corrigió código.
+Encargo Claude: enlace ld-classic armv7 vs stub/libSystem; mensaje armv7k.

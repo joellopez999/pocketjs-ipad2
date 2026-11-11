@@ -1,0 +1,71 @@
+[pendiente] origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)
+[pendiente] revision.revisadoPor: falta la revisión humana independiente
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+    Updating crates.io index
+    Updating git repository `https://github.com/pocket-nexus/rust-psp.git`
+    Skipping git submodule `https://github.com/rust-lang/rust` due to update strategy in .gitmodules
+    Updating git repository `https://github.com/pocket-nexus/quickjs-rs.git`
+    Updating git repository `https://github.com/simmsb/inkview-rs`
+    Updating git submodule `https://github.com/flxzt/pocketbook-sdks`
+ Downloading crates ...
+  Downloaded version_check v0.9.5
+  Downloaded quote v1.0.46
+  Downloaded unicode-ident v1.0.24
+  Downloaded serde_derive v1.0.228
+  Downloaded serde_core v1.0.228
+  Downloaded slotmap v1.1.1
+  Downloaded arrayvec v0.7.8
+  Downloaded proc-macro2 v1.0.106
+  Downloaded serde v1.0.228
+  Downloaded taffy v0.11.0
+  Downloaded syn v2.0.118
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded foldhash v0.2.0
+  Downloaded cfg-if v1.0.4
+  Downloaded hashbrown v0.17.1
+  Downloaded getopts v0.2.24
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded rustc-demangle v0.1.27
+  Downloaded libc v0.2.185
+   Compiling compiler_builtins v0.1.160 (/Users/cristinachancay/.rustup/toolchains/nightly-2026-07-02-aarch64-apple-darwin/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/Users/cristinachancay/.rustup/toolchains/nightly-2026-07-02-aarch64-apple-darwin/lib/rustlib/src/rust/library/core)
+   Compiling version_check v0.9.5
+   Compiling slotmap v1.1.1
+   Compiling alloc v0.0.0 (/Users/cristinachancay/.rustup/toolchains/nightly-2026-07-02-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc)
+   Compiling pocket-spec v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/spec)
+   Compiling arrayvec v0.7.8
+warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+
+   Compiling pocket-drivers v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/drivers)
+   Compiling pocket-media v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/modules/media)
+warning: `pocket-spec` (lib) generated 1 warning
+warning: `pocket-media` (lib) generated 1 warning (1 duplicate)
+   Compiling taffy v0.11.0
+   Compiling pocket-render v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/render)
+   Compiling pocket-package v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/package)
+warning: `pocket-drivers` (lib) generated 1 warning (1 duplicate)
+   Compiling pocketjs-core v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/core)
+   Compiling pocket-gles v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/devices/gles/pocket-gles)
+   Compiling pocket-gles2 v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/devices/gles/pocket-gles2)
+   Compiling pocket-gles1 v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/devices/gles/pocket-gles1)
+warning: `pocket-gles1` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles2` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-render` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-package` (lib) generated 1 warning (1 duplicate)
+   Compiling pocket-runtime v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/runtime)
+   Compiling pocket-physics v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/engine/physics)
+   Compiling pocket-archive v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/sdk/archive)
+warning: `pocket-physics` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-archive` (lib) generated 1 warning (1 duplicate)
+warning: `pocketjs-core` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-runtime` (lib) generated 1 warning (1 duplicate)
+   Compiling pocket-native-program v0.16.0 (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/native/runtime)
+warning: `pocket-native-program` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 53.26s
+/usr/lib/libSystem.B.dylib: exports para armv7k, que no está en archs

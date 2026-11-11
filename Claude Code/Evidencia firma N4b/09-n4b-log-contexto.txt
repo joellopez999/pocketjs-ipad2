@@ -1,0 +1,3 @@
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/logs/N4b-compilar.err:1:[pendiente] origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/logs/N4b-compilar.err:114:otool-classic no muestra LC_CODE_SIGNATURE
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/logs/N4b-compilar.out:24:== firma

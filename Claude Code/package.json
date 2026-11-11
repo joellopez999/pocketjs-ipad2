@@ -1,0 +1,13 @@
+{
+  "name": "calendario-ipad2-pocketjs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Calendario semanal PocketJS (Solid) para iPad 2 / iOS 9.3.5: lógica America/Guayaquil, datos ficticios. Compila con el compilador PocketJS upstream para web-app; el host iPad sigue pendiente.",
+  "scripts": {
+    "test": "bun test ./tests",
+    "validar": "bash tools/validar.sh"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

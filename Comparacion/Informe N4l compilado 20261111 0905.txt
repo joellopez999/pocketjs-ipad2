@@ -1,0 +1,55 @@
+Informe N4l compilado - America/Guayaquil 2026-11-11 09:05:10
+===============================================================
+Autorización: «compila» pt217u. Compilado en la Mac 6c105222.
+Solo lectura de seguridad y pruebas en la ASUS antes de compilar.
+
+Pruebas verificadas (ASUS, 08:50:51-08:52:29)
+- Comando: PYTHONPATH=.herramientas/py bash tools/validar.sh
+- Verificado: EXIT 0, TODO OK. 350 pass, 0 fail (5914 expect).
+- Oráculo: 38 pasan, 0 fallan. Barrido civil 1970-2100: 330960 muestras, 0 discrepancias.
+- plist, toolchain, TRANSFERENCIA y alcance de #ifdef: OK.
+- Salida: Comparacion\Pruebas verificadas Fase4l.txt
+
+Revisión de seguridad del diff (verificado frente al zip N4k)
+- host.c 97b93532… → eed2aeefbd84dc48d8c59457cf8c8636fa28e7afa21e1af0e980e393d2b4b0fc (86829→90361).
+  El cambio se limita al giro entre LandscapeLeft/Right (apply_landscape_turn / follow_landscape_orientation,
+  beginGeneratingDeviceOrientationNotifications, campos orientation/orientation_turns en el status).
+  logical_touch_point y visit_touches no cambian: los toques siguen por locationInView: de la vista girada.
+  Sin I/O, red, tokens ni APIs nuevas ajenas a UIDevice.
+- host.c.patch regenerado (parche frente a upstream). runtime.c.patch idéntico (893e7f16…).
+- manifiesto.ts: solo añade la clase UIDevice al inventario.
+- Intactos respecto a N4k: firma.ts, empaquetar.ts, toolchain.json, fuente.js, contrato.ts, verificar_plist.py,
+  ipad2-ios9.ts, lista_transferencia.ts, runtime.c, arranque.h. Info.plist sigue solo Portrait (opción A).
+
+Transferencia y backup Mac
+- Zip ASUS: PocketJS-n4l-posix.zip SHA 6116715949eeffa939211a7a6c8de70991fd9e928ec3e9a86fd6763ed71da57d
+  (3 015 522 B, 106 entradas, verificado en box y en la Mac). Incluye tests/dia actual y mes.test.ts.
+- Backup Mac pre-N4l (flujo paralelo, verificado host.c 97b93532…): backup-pre-parche-n4l-20261111-085509.
+  Backup de este flujo (ya con árbol N4l, host.c eed2aeef…): backup-pre-parche-n4l-20261111-090145 (566M, upstream fddc5f38).
+  El respaldo N4k intacto sigue en backup-pre-parche-n4k-20261111-063326.
+- N1 lista --check: coincide. N2 toolchain --check: coincide.
+- N3 plan EXIT 0; pocket b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754 (el esperado).
+- N4 wrapper 09:02:21-09:02:27 -0500 EXIT 0. host.c eed2aeef… (nuevo, no idéntico a N4k).
+
+Validación (verificada en la Mac)
+- file: Mach-O executable arm_v7. otool -hv: ARM V7, MH_MAGIC, EXECUTE.
+- LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3; Info.plist MinimumOSVersion=9.0, UIDeviceFamily=2,
+  UISupportedInterfaceOrientations=Portrait (el giro lo hace el host).
+- codesign --verify --strict: exe suelto, .app, .app de la IPA y exe de la IPA = 0. Sin ._* en .app ni IPA.
+- nm: T _pocket_native_extension_v1 en 0x7b90; también t _follow_landscape_orientation.
+- strings: beginGeneratingDeviceOrientationNotifications, ruta de config, gestionado-por-el-host; sin token real.
+  (aparece la ruta de la Mac /Users/cristinachancay, igual que en N4k).
+
+SHAs (verificados en Mac, box y ASUS)
+- IPA     e47fdfb1fc8862790218df46f8c0cdd3bbc3c114f5a71327828d819cb1f87120  6687933 B
+- exe IPA b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79  4638608 B  arm_v7
+- exe suelto 89271d4e61a82b7648bbeef04b0263cc9bae8892af1236262cbf9ee43e40163d
+- app.tar (este flujo) 58726f9f573e339f91bbd6a1d47b9311010435e7489f4f8ad5e7bfd91bed60b6  6706176 B
+- pocket  b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754
+- host.c  eed2aeefbd84dc48d8c59457cf8c8636fa28e7afa21e1af0e980e393d2b4b0fc
+- buildId 3a55a953099fae2edabe109fb46f505c
+
+Hubo una compilación paralela ~08:55-08:57 con los mismos SHA de IPA/exe/pocket/host/buildId;
+su tar fue 841b32ba… (mismo tamaño; metadatos distintos). Esa fue la que se instaló.
+
+Entregas: Comparacion\N4l-entregas

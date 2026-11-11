@@ -1,0 +1,2 @@
+EXIT=1
+/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/pj-ipa-res-42w97i3g/Payload/PocketJSiPad2.app: code has no resources but signature indicates they must be present

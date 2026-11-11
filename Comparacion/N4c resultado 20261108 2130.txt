@@ -1,0 +1,17 @@
+﻿N4c EXIT 0 (America/Guayaquil ~21:30) shellID=455677 PID=20026 Mac
+Tests ASUS: 185 pass / 0 fail Diff0 — Comparacion\Pruebas Claude firma 20261108 212836
+Parche Fase4c SHA 67a64bf6…ba36; backup-pre-parche-firma-…; N1c/N2c/N3c=0; revisadoPor=null
+
+BIN: …/native/sign/PocketJSiPad2
+  sha256 40276db86944eea4e3e7d2741722da5bac6ba505a1cbcdfe4b85f9ff70e7dd25 size 4587184
+  Mach-O arm_v7 PIE; LC_CODE_SIGNATURE sí; codesign --verify --strict EXIT 0
+  version 9.0 / sdk 9.3
+
+IPA: …/paquete/PocketJSiPad2.ipa (+ Comparacion\N4c-entregas.zip / box)
+  sha256 67284ebbfb570999a6a7d6591439c55e40f1164c8ca26a418d7128017ef4ed22 size 6597855
+  Payload/PocketJSiPad2.app Info.plist MinimumOSVersion=9.0 UIDeviceFamily=[2]
+  exe dentro IPA = mismo hash que BIN; zip_slip=false
+  codesign --strict sobre .app: EXIT 1 «code has no resources but signature indicates they must be present»
+  (el ZIP IPA como contenedor no va firmado; el exe adhoc sí verifica)
+
+NO instalado en iPad. Runtime 9.3.5 NO demostrado. Rust objetos 10.0 vs mínimo 9.0: aviso en resumen.

@@ -1,0 +1,38 @@
+Simbolizacion parcial desde los .ips (America/Guayaquil 2026-11-09 ~12:40)
+Mac offline al preparar el encargo: no se pudo correr atos/nm contra el Mach-O N4g aqui.
+Claude puede simbolizar en el Mac con:
+  atos -o build/ipad2-ios9/paquete/PocketJSiPad2.app/PocketJSiPad2 -arch armv7 -l 0xc8000 <addrs>
+o nm -n del mismo binario (UUID crash 12:23 = 6110d6955fb130899fd1116e0edc376b).
+
+Crash 12:23:30 (PID 232, N4g instalado 10:34)
+  Exception: EXC_BAD_ACCESS (SIGSEGV) KERN_INVALID_ADDRESS at 0x00000001
+  Thread: 0 (main / UIKit)
+  Image: 0xc8000-0x26ffff armv7 UUID 6110d6955fb130899fd1116e0edc376b
+  status image_slide=0xc4000 (ASLR); load en crash = 0xc8000
+
+  Backtrace PocketJSiPad2 (file offset = addr - 0xc8000):
+    #4  0x000de690  +91792   (0x16690)
+    #5  0x000d23f4  +41972   (0xa3f4)
+    #6  0x000e18a4  +104612  (0x198a4)
+    #7  0x000f7ce0  +195808  (0x2fce0)
+    #8  0x000f7580  +193920  (0x2f580)
+    #9  0x000fd660  +218720  (0x35660)
+    #10 0x000d1fb0  +40880   (0x9fb0)
+    #11 0x000d534c  +54092   (0xd34c)
+    #12 0x000e4840  +116800  (0x1c840)
+    #13 0x000e46c8  +116424  (0x1c6c8)
+    #14 0x000ccd2a  +19754   (0x4d2a)
+    #15 0x000ca93c  +10556   (0x293c)
+    #28 0x000c9ede  +7902    (0x1ede)
+  (frames #0-#3 suelen ser libsystem/UIKit; ver .ips completo)
+
+Crash 06:31:27 (PID 945, build ANTERIOR a N4g; UUID 6a4496603af13f8dbefebaa9b4fe120b, load 0x37000)
+  MISMA Exception y MISMOS file offsets (+91792, +41972, ...).
+  => misma ruta de codigo relativa (muy probablemente host C compartido / pipeline de toque), no un fallo solo del JS de 4i.
+
+Correlacion status (escrito 12:23:27, ~2s antes del crash):
+  state=running error= vacio renderer=gles1 ~60fps
+  action_name=calendario.cerrar action_sequence=6
+  last_touch_x=970 last_touch_y=29 last_touch_hit=3145883
+  touch_sequences=10 completed=10
+  Hipotesis: cierre del selector mensual (calendario.cerrar) / toque arriba-derecha precipita uso-despues-de-libre o puntero NULL+1 en host al desmontar nodos focusables.

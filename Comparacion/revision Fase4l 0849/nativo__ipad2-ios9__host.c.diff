@@ -1,0 +1,118 @@
+--- N4k/nativo/ipad2-ios9/host.c
++++ N4l/nativo/ipad2-ios9/host.c
+@@ -37,8 +37,12 @@
+  *   - the package runtime admits only 1024x768 logical at density 1;
+  *   - the window gets a portrait-only root view controller, which iOS 9
+  *     requires of an app linked against SDK 9.x at the end of launch;
+- *   - status texts name this device and surface.
+- * Rotation, touch mapping, GL ES 1.1 setup and the guest tick are unchanged.
++ *   - status texts name this device and surface;
++ *   - FORK ipad2-ios9 (Fase 4l): the content follows the device between the
++ *     TWO landscape orientations (180-degree turn), never portrait. UIKit
++ *     still never rotates the interface; the host swaps the content view's
++ *     quarter-turn transform (follow_landscape_orientation).
++ * Touch mapping, GL ES 1.1 setup and the guest tick are unchanged.
+  *
+  * This translation unit intentionally contains no Objective-C metadata.  The
+  * delegate and view classes are registered at runtime so ld-classic never has
+@@ -268,6 +272,10 @@
+  * CADisplayLink, se termina el trabajo GL y pocket_tick no hace nada hasta volver. */
+ static int g_foreground = 1;
+ static unsigned long g_lifecycle_pauses;
++/* FORK ipad2-ios9 (Fase 4l): giro de 180 grados entre las dos orientaciones horizontales. */
++static id g_orientation_device;
++static int g_device_orientation = 3; /* UIDeviceOrientationLandscapeLeft: el transform de arranque */
++static unsigned long g_orientation_turns;
+ /* FORK ipad2-ios9 (Fase 5): estado y contadores del puente HTTP para el status. Sin URL, cuerpo ni token. */
+ static const char *g_http_state = "absent";
+ static unsigned long g_http_ok;
+@@ -343,6 +351,7 @@
+     "lifecycle=%s\nlifecycle_pauses=%lu\n"
+     "http=%s\nhttp_ok=%lu\nhttp_fallos=%lu\nhttp_rechazadas=%lu\nhttp_ultimo_status=%d\n"
+     "http_ultimo_bytes=%lu\nhttp_ultimo_intento=%ld\nhttp_ultimo_exito=%ld\n"
++    "orientation=%d\norientation_turns=%lu\n"
+     "svc=%s\nerror=%s\n",
+     POCKET_BUILD_ID,
+     state,
+@@ -385,6 +394,8 @@
+     g_http_last_bytes,
+     g_http_last_attempt,
+     g_http_last_success,
++    g_device_orientation,
++    g_orientation_turns,
+     POCKET_SVC_STATE_NAME(),
+     g_state == POCKET_STATE_FAILED ? g_status_message : ""
+   );
+@@ -1810,6 +1821,47 @@
+   set_foreground(1);
+ }
+ 
++/*
++ * FORK ipad2-ios9 (Fase 4l): giro de 180 grados en horizontal.
++ * UIDeviceOrientation (NSInteger, 32 bits en armv7): 3 = LandscapeLeft (botón de inicio a la DERECHA),
++ * 4 = LandscapeRight (botón a la IZQUIERDA). El controlador sigue siendo solo vertical y sin
++ * autorrotación (Info.plist Portrait): UIKit no gira la interfaz, no cambian los bounds de la ventana ni
++ * el drawable GL. El host cambia el transform de la vista de contenido entre +pi/2 (3) y -pi/2 (4) alrededor
++ * de su centro. locationInView: de la vista invierte ese transform, así que los toques siguen llegando en
++ * las coordenadas lógicas 1024x768 (logical_touch_point no cambia) y el invitado no se entera.
++ * Vertical, boca arriba/abajo o desconocida: se mantiene la última horizontal (nunca vertical).
++ */
++#define POCKET_DEVICE_LANDSCAPE_LEFT 3
++#define POCKET_DEVICE_LANDSCAPE_RIGHT 4
++#define POCKET_ORIENTATION_POLL_FRAMES 15UL
++
++static void apply_landscape_turn(int device_orientation) {
++  /* CGAffineTransformMakeRotation(+pi/2) = {0, 1, -1, 0}; (-pi/2) = {0, -1, 1, 0}. */
++  CGAffineTransform left_turn = {0.0f, 1.0f, -1.0f, 0.0f, 0.0f, 0.0f};
++  CGAffineTransform right_turn = {0.0f, -1.0f, 1.0f, 0.0f, 0.0f, 0.0f};
++  if (g_view == NULL) return;
++  ((void (*)(id, SEL, CGAffineTransform))objc_msgSend)(
++    g_view,
++    sel_registerName("setTransform:"),
++    device_orientation == POCKET_DEVICE_LANDSCAPE_RIGHT ? right_turn : left_turn
++  );
++}
++
++/* force = 1 en el arranque; si no, cada POCKET_ORIENTATION_POLL_FRAMES fotogramas y solo sin dedos en
++ * pantalla (girar a mitad de un arrastre partiría el gesto). */
++static void follow_landscape_orientation(int force) {
++  int orientation;
++  if (g_orientation_device == NULL) return;
++  if (!force && (g_guest_frames % POCKET_ORIENTATION_POLL_FRAMES) != 0) return;
++  if (!force && (touch_live_count() > 0 || g_touch_awaiting_completion)) return;
++  orientation = (int)((long (*)(id, SEL))objc_msgSend)(g_orientation_device, sel_registerName("orientation"));
++  if (orientation != POCKET_DEVICE_LANDSCAPE_LEFT && orientation != POCKET_DEVICE_LANDSCAPE_RIGHT) return;
++  if (orientation == g_device_orientation) return;
++  g_device_orientation = orientation;
++  apply_landscape_turn(orientation);
++  g_orientation_turns += 1;
++}
++
+ static void pocket_tick(id self, SEL command, id timer) {
+   PocketContactSnapshot snapshot;
+   int completed_touch;
+@@ -1835,6 +1887,7 @@
+   if (g_state != POCKET_STATE_RUNNING) {
+     return;
+   }
++  follow_landscape_orientation(0); /* FORK ipad2-ios9 (Fase 4l) */
+ 
+   pocket_contacts_sample(&g_contacts, &snapshot, POCKET_LOGICAL_WIDTH, POCKET_LOGICAL_HEIGHT,
+     POCKET_LOGICAL_WIDTH, POCKET_LOGICAL_HEIGHT);
+@@ -2227,6 +2280,16 @@
+       quarter_turn
+     );
+     ((void (*)(id, SEL, CGPoint))objc_msgSend)(g_view, sel_registerName("setCenter:"), window_centre);
++    /* FORK ipad2-ios9 (Fase 4l): seguir al iPad entre las dos horizontales (ver apply_landscape_turn). */
++    g_orientation_device = send_id((id)objc_getClass("UIDevice"), "currentDevice");
++    if (g_orientation_device != NULL &&
++        responds_to(g_orientation_device, "beginGeneratingDeviceOrientationNotifications") &&
++        responds_to(g_orientation_device, "orientation")) {
++      send_void(g_orientation_device, "beginGeneratingDeviceOrientationNotifications");
++      follow_landscape_orientation(1);
++    } else {
++      g_orientation_device = NULL;
++    }
+   }
+ 
+   if (POCKET_RASTER_DENSITY > 1) {

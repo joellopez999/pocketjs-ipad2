@@ -1,0 +1,10 @@
+==== nativo/herramientas/macho.ts
+22:  CODE_SIGNATURE: 0x1d,
+91:    else if (cmd === LC.CODE_SIGNATURE) r.firma = true;
+149:  if (m.firma !== x.firmado) e.push(x.firmado ? "falta LC_CODE_SIGNATURE" : "lleva LC_CODE_SIGNATURE y no se pidió firma");
+==== nativo/herramientas/ipad2-ios9.ts
+165:  pasos.push({ id: "firma", nota: "Firma ad hoc con codesign de Apple, en un directorio sin Info.plist. No hace instalable el binario.", cmd: ["codesign", "--fo
+299:  if (!delSdk.some((p) => /\/usr\/lib\/libSystem(\.B)?\.(tbd|dylib)$/.test(p))) errores.push("la traza de ld no muestra libSystem cargado desde el SDK");
+416:  for (const marca of ["LC_VERSION_MIN_IPHONEOS", `version ${tc.compiler.minimumVersion}`, `sdk ${tc.compiler.sdkVersion}`, "LC_MAIN", "sectname __pocket_js", "LC_CODE_SIGNATURE"]) {
+417:    if (!salidas.otool!.includes(marca)) throw new Error(`otool-classic no muestra ${marca}`);
+==== nativo/herramientas/empaquetar.ts

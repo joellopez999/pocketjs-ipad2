@@ -1,0 +1,12 @@
+HTTP/1.1 302 Redirect
+Date: Sun, 08 Nov 2026 22:57:07 GMT
+Connection: keep-alive
+Via: http/1.1 ussea4-edge-fx-014.ts.apple.com (acdn/26.17695)
+Cache-Control: no-store
+Location: https://developer.apple.com/unauthorized/
+Content-Type: text/html
+Content-Language: en
+X-Cache: none
+CDNUUID: 6c683983-056a-4990-8c33-5340a87e0840-23556774467
+Content-Length: 257
+

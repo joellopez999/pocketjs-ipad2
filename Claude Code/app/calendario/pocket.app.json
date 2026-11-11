@@ -1,0 +1,23 @@
+{
+  "$schema": "https://pocketjs.dev/schema/pocket-2.json",
+  "pocket": 2,
+  "id": "dev.local.calendario-ipad2",
+  "title": "Calendario iPad (ficticio)",
+  "version": "0.1.0",
+  "engine": {
+    "capabilities": {
+      "requires": ["text.glyphs.baked"]
+    }
+  },
+  "app": {
+    "entry": "app/calendario/main.tsx",
+    "output": "calendario-ipad2-main",
+    "framework": "solid",
+    "viewport": {
+      "fixed": {
+        "logical": [1024, 768],
+        "presentation": "native"
+      }
+    }
+  }
+}

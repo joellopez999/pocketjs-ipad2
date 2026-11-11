@@ -1,0 +1,25 @@
+Executable=/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app/PocketJSiPad2
+Identifier=PocketJSiPad2-5555494408a68bb931be31a7ba5d186b0e0b802e
+Format=app bundle with Mach-O thin (armv7)
+CodeDirectory v=20400 size=35471 flags=0x2(adhoc) hashes=1102+2 location=embedded
+VersionPlatform=2
+VersionMin=589824
+VersionSDK=590592
+Hash type=sha256 size=32
+CandidateCDHash sha1=36953b237110bcd4b83d57a7a92f3c1e49e0ab4a
+CandidateCDHashFull sha1=36953b237110bcd4b83d57a7a92f3c1e49e0ab4a
+CandidateCDHash sha256=e316eee1f7707b59c8cea15e6b9fd3e8cc01d2a1
+CandidateCDHashFull sha256=e316eee1f7707b59c8cea15e6b9fd3e8cc01d2a1984cf8b4f4dd99e5b0a81458
+Hash choices=sha1,sha256
+CMSDigest=fc98b0038e1cd33b2835bdf3272ba64955942c0ddae99ce9137acee8c6c52477
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=1736704
+Executable Segment flags=0x1
+Page size=4096
+CDHash=e316eee1f7707b59c8cea15e6b9fd3e8cc01d2a1
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements count=0 size=12

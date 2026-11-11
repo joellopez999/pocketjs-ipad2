@@ -1,0 +1,170 @@
+[pendiente] origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)
+[pendiente] revision.revisadoPor: falta la revisión humana independiente
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+
+warning: 1 warning emitted
+warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+
+warning: `pocket-spec` (lib) generated 1 warning
+warning: `pocket-drivers` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-media` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-render` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-package` (lib) generated 1 warning (1 duplicate)
+warning: `pocketjs-core` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-runtime` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles1` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-gles2` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-physics` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-archive` (lib) generated 1 warning (1 duplicate)
+warning: `pocket-native-program` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 0.23s
+@(#)PROGRAM:ld-classic  PROJECT:ld64-957.1
+BUILD 16:36:49 Jun  8 2026
+configured to support archs:  armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+Library search paths:
+	/Users/cristinachancay/Library/Caches/PocketJS setup/SDK iOS 9.3/iPhoneOS9.3.sdk/usr/lib
+Framework search paths:
+	/Users/cristinachancay/Library/Caches/PocketJS setup/SDK iOS 9.3/iPhoneOS9.3.sdk/System/Library/Frameworks
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_native_program-287916ec3eee8e27.pocket_native_program.dc8bbc19e558a595-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_native_program-287916ec3eee8e27.cugx03qu3ofgcqcagoeh25188.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_gles1-504b6569bc20dba8.pocket_gles1.cc76638ebcffabef-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_physics-bafd3fce6a18cf41.pocket_physics.469aea475c4cc932-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_physics-bafd3fce6a18cf41.pocket_physics.469aea475c4cc932-cgu.1.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_physics-bafd3fce6a18cf41.pocket_physics.469aea475c4cc932-cgu.2.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_archive-5d15ef9333cb658f.pocket_archive.e61f801d3a984ae0-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_gles-a658aeba355446bd.pocket_gles.4717b73347f0bc69-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.00.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.01.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.02.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.03.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.04.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.05.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.06.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.07.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.08.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.09.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_runtime-effdfcea27ab05da.pocket_runtime.9834f624751f7abb-cgu.10.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.00.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.01.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.02.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.03.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.04.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.05.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.06.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.07.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.08.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.09.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.10.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.11.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.12.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.13.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.14.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocketjs_core-53e297ee2687001d.pocketjs_core.387b5ef006e6d1af-cgu.15.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_media-d1a015889f5b56e7.pocket_media.c62fcd421b4ff392-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(taffy-45c346167ba75d92.taffy.601018fddbe26a5c-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(slotmap-5ee79eb249166ff1.slotmap.4facdc8a803e997c-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_render-d951ff57c412ff33.pocket_render.e0255d46f5a5a449-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_render-d951ff57c412ff33.pocket_render.e0255d46f5a5a449-cgu.1.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_render-d951ff57c412ff33.pocket_render.e0255d46f5a5a449-cgu.2.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_render-d951ff57c412ff33.pocket_render.e0255d46f5a5a449-cgu.3.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_package-022f9b0bce82980b.pocket_package.6e4dc12e94876b55-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_package-022f9b0bce82980b.pocket_package.6e4dc12e94876b55-cgu.1.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_package-022f9b0bce82980b.pocket_package.6e4dc12e94876b55-cgu.2.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_package-022f9b0bce82980b.pocket_package.6e4dc12e94876b55-cgu.3.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_package-022f9b0bce82980b.pocket_package.6e4dc12e94876b55-cgu.4.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_drivers-4aeb7a18fdc657f8.pocket_drivers.a458b9ec331447d0-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_drivers-4aeb7a18fdc657f8.pocket_drivers.a458b9ec331447d0-cgu.1.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_drivers-4aeb7a18fdc657f8.pocket_drivers.a458b9ec331447d0-cgu.2.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_drivers-4aeb7a18fdc657f8.pocket_drivers.a458b9ec331447d0-cgu.3.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_drivers-4aeb7a18fdc657f8.pocket_drivers.a458b9ec331447d0-cgu.4.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(pocket_spec-43f7b308a85d201c.pocket_spec.db67b8102a2a7121-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(alloc-d0daa750d39a2811.alloc.2bffb0c41dd342c9-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(alloc-d0daa750d39a2811.alloc.2bffb0c41dd342c9-cgu.1.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(alloc-d0daa750d39a2811.alloc.2bffb0c41dd342c9-cgu.2.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.00.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.01.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.02.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.03.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.04.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.05.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.06.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.07.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.08.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.09.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.10.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.11.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.12.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.13.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.14.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(core-c5a3556b40c1914e.core.baf82a4f5dfa2fdc-cgu.15.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.0.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.1.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.2.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.3.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.4.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.5.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.6.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+ld: warning: object file (/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/rust-target/armv7-apple-ios/release/libpocket_native_program.a(compiler_builtins-2753dc37f1d2cab2.compiler_builtins.9071e06289dc12b-cgu.7.rcgu.o)) was built for newer iOS version (10.0) than being linked (9.0)
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: valid on disk
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2: satisfies its Designated Requirement
+Executable=/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/sign/PocketJSiPad2
+Identifier=PocketJSiPad2-555549441207c7c9a9bf39858df0ca850e0938d1
+Format=Mach-O thin (armv7)
+CodeDirectory v=20400 size=35855 flags=0x2(adhoc) hashes=1114+2 location=embedded
+VersionPlatform=2
+VersionMin=589824
+VersionSDK=590592
+Hash type=sha256 size=32
+CandidateCDHash sha1=2caa2c48ef3ab91d9b9c7b0127f25ad153a40c3d
+CandidateCDHashFull sha1=2caa2c48ef3ab91d9b9c7b0127f25ad153a40c3d
+CandidateCDHash sha256=c1af752711a29e7794cd1b24ab8938b16ec27457
+CandidateCDHashFull sha256=c1af752711a29e7794cd1b24ab8938b16ec274578b3cc4934bf98f67c25359b5
+Hash choices=sha1,sha256
+CMSDigest=052ff27e99cd2e5fdf02cf9966a81022fd54b60a0585f9fbe9e50a3317e9f0f1
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=1753088
+Executable Segment flags=0x1
+Page size=4096
+CDHash=c1af752711a29e7794cd1b24ab8938b16ec27457
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements count=0 size=12
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app: replacing existing signature
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app: valid on disk
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app: satisfies its Designated Requirement
+Executable=/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app/PocketJSiPad2
+Identifier=dev.local.calendario-ipad2
+Format=app bundle with Mach-O thin (armv7)
+CodeDirectory v=20400 size=35859 flags=0x2(adhoc) hashes=1114+3 location=embedded
+VersionPlatform=2
+VersionMin=589824
+VersionSDK=590592
+Hash type=sha256 size=32
+CandidateCDHash sha1=28e92aab64dae97c706ab0ae9c8cd86be0e76091
+CandidateCDHashFull sha1=28e92aab64dae97c706ab0ae9c8cd86be0e76091
+CandidateCDHash sha256=723f5ba0d985a989106675b886c3c1a5d51797e6
+CandidateCDHashFull sha256=723f5ba0d985a989106675b886c3c1a5d51797e6e32f023a4efdf2d2edeec459
+Hash choices=sha1,sha256
+CMSDigest=11a8770e0cd5cb55584e78b01e2287c5648dbc6d684df5cb53bf12e7b9967e1a
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=1753088
+Executable Segment flags=0x1
+Page size=4096
+CDHash=723f5ba0d985a989106675b886c3c1a5d51797e6
+Signature=adhoc
+Info.plist entries=21
+TeamIdentifier=not set
+Sealed Resources version=2 rules=10 files=5
+Internal requirements count=0 size=12
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app: valid on disk
+/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app: satisfies its Designated Requirement

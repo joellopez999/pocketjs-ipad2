@@ -1,0 +1,5 @@
+﻿Verificación solo lectura Encargo firma recursos IPA (~21:45 America/Guayaquil)
+ASUS connected; Mac offline en ListMachines.
+PID8928 ALIVE idle (CPU delta ~0). Encargo leído: SÍ (Resultado Fase nueva + docs; mtimes 21:38–21:44).
+Cambios: firma.ts (nuevo), empaquetar.ts, ipad2-ios9.ts, contrato.ts, tests(+firma-sintetica), lista_transferencia, TRANSFERENCIA, Resultado, docs, .pocket regen.
+Detalle en informe del coordinador. Pruebas DECLARADAS no reejecutadas. Listo revisión→transfer/recompilar Mac cuando online+autorizado.

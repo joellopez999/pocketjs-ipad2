@@ -1,0 +1,3 @@
+-rw-r--r-- 1 root mobile 6706176 Nov 11 09:00 /var/mobile/Documents/PocketJSiPad2-n4l.app.tar
+TAR_SHA=SHA256(/var/mobile/Documents/PocketJSiPad2-n4l.app.tar)= 841b32ba8e77ec715d14dff7e5451bf3efda1bf044935b5cb3482d882c08c6c4
+SCP_CHECK

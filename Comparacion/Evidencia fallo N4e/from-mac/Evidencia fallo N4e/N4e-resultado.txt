@@ -1,0 +1,30 @@
+{
+  "exit": 1,
+  "bin_sha": "ddd45518705dfc6b3bbec69d035dde6f8100c75df0dd38b75b933e0016c2c0c9",
+  "bin_strict": 0,
+  "app_strict": 0,
+  "ipa": {
+    "sha256": "02f0b2b6666c4d8bff034a23905bb91bf607b81250d22c0b71f2b89d66534b22",
+    "size": 6601661,
+    "plist": {
+      "CFBundleExecutable": "PocketJSiPad2",
+      "CFBundleIdentifier": "dev.local.calendario-ipad2",
+      "MinimumOSVersion": "9.0",
+      "UIDeviceFamily": [
+        2
+      ],
+      "CFBundleVersion": "0.1.0"
+    },
+    "has_CodeResources": true,
+    "zip_slip": false,
+    "exe_sha256": "ddd45518705dfc6b3bbec69d035dde6f8100c75df0dd38b75b933e0016c2c0c9"
+  },
+  "app_from_ipa_strict": 0,
+  "exe_from_ipa_strict": 0,
+  "first": [
+    {
+      "src": "ERR",
+      "line": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/host.c:1302:49: error: use of undeclared identifier 'g_package_error'"
+    }
+  ]
+}

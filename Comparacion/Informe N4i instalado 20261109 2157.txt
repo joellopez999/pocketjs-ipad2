@@ -1,0 +1,8 @@
+N4i INSTALADO - America/Guayaquil 2026-11-09 21:57
+=================================================
+Puente HTTP host Fase5. App estaba cerrada. No se lanzo, no se reinicio, no se creo archivo de token.
+IPA bd9c9c48406c17928d7634f695017960aa8e1d1187bb53b73d49a327287cc55c
+exe d3dee58ceaf31f4548513b9c4182ff87275d51bbcd3a01e966b1c6985a5a18df (openssl dgst, coincide)
+Backup /var/mobile/Documents/PocketJSiPad2.app.bak-N4h-20261109-215623 (N4h, exe 4703824)
+uicache OK. Temporales SSH borrados.
+Probar: abrir (debe mostrar ficticios, sin backend); Inicio/bloqueo; luego «verifica» para http=sin-config sin crash.

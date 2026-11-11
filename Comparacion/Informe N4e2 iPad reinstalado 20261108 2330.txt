@@ -1,0 +1,8 @@
+﻿N4e2 OK + iPad reinstalado — America/Guayaquil 2026-11-08 ~23:23–23:30
+N4e2 EXIT=0 (ya terminado 23:23; no relanzado)
+IPA sha=30fea0e81628a2a6224d3541f4971e9ef71fc077c4f5f7b2bfbde5a79a35bf58 (6601917) ≠ N4d
+exe instalado sha=16f871de9cd0fe827fb2ba83eee74dd23aa01d8f29470569f0f7438300fd5c1c (4587440) Mach-O arm_v7
+MinOS=9.0; codesign --strict .app e IPA=0; CodeResources sí; uicache=0; NO_RUNNING; app no lanzada
+Backup: /var/mobile/Documents/PocketJSiPad2.app.bak-N4e2-20261108-232951 + pocketjs.status.pre-N4e2-…; status viejo borrado tras copia
+Logs: Mac …/logs/N4e2-* e iPad reinstalar N4e2/; box+Comparacion iPad-reinstalar-N4e2.zip
+Nota: tar trajo AppleDouble ._* en el .app (cosmético)

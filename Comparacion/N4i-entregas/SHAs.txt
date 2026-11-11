@@ -1,0 +1,3 @@
+bd9c9c48406c17928d7634f695017960aa8e1d1187bb53b73d49a327287cc55c  N4i-entregas/PocketJSiPad2.ipa
+6b646a757d9cc186a5d27ae810bccb8fa8d4ce430ae5b0778258f1c9a8ea028e  N4i-entregas/PocketJSiPad2.app.tar
+91c9cb43db8b5df44bd617a488b6aaaf5ebed2d5be814516f4d1bdd9c12b091c  N4i-resultado.txt

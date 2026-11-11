@@ -1,0 +1,22 @@
+﻿Avance N1–N4 Mac (America/Guayaquil 2026-11-08 ~20:29)
+=====================================================
+Mac 6c105222… + ASUS 0f9cd78f… connected.
+
+Transferido/verificado Mac:
+- Proyecto ZIP55 extraído en
+  ~/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto
+  hash zip 8cfb268b…d54f OK; 55 archivos; ZIP safe (sin traversal/symlinks)
+- TRANSFERENCIA.json copiado aparte (no venía en el zip de 55)
+- Upstream: fetch mínimo GitHub pocket-nexus/pocketjs @ fddc5f38… (evitó zip 42MB+git 55MB)
+- QuickJS: fetch mínimo pocket-nexus/quickjs-rs @ ba5bdd0d… VERSION 2026-06-04
+- bun install --frozen-lockfile --ignore-scripts EXIT 0 (258 pkgs)
+
+Etapas:
+N1 lista --check EXIT 0 (coincide)
+N2 generar_toolchain --check EXIT 0 (coincide evidencia)
+N3 plan EXIT 0 (17 pasos); .pocket sha 9ebeb13e…22805a; NO es IPA
+N4 compilar EN MARCHA PID 18034 (Mac); logs N4-compilar.out/err
+  Artefacto esperado bajo build/ipad2-ios9 (Mach-O/IPA si termina OK)
+  Pendientes manifiestos (no bloquean): archivoSha256 Apple digest; revisadoPor null
+
+Sin tocar iPad/Google. Sin sudo/Gatekeeper. Sin corregir código app.

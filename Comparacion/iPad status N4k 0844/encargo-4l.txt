@@ -1,0 +1,26 @@
+ENCARGO FASE 4L: panel inferior con el dia actual y deslizamiento de mes
+
+Contexto: la N4k (Fase4k) esta instalada en el iPad 2 (iOS 9.3.5, ARMv7, PocketJS, GLES1, 1024x768 horizontal, UI en espanol, datos ficticios). Joel la probo y pide dos cambios.
+
+1. Panel debajo del calendario del mes
+   - Quitar la seccion de los 3 dias siguientes a los 3 centrales.
+   - En su lugar mostrar el DIA ACTUAL (hoy, segun la fecha del dispositivo): titulo con el dia de la semana y la fecha, y la lista de eventos de hoy.
+   - Mantener el desplazamiento vertical de la Fase4k (viewport overflow-hidden + translateY con createScroller/createGesture, fling y rebote) si los eventos no caben, con la pista "Desliza: N mas abajo".
+   - Sin eventos: texto "Sin eventos hoy".
+   - Tocar un evento abre el detalle igual que en las columnas.
+
+2. Deslizamiento horizontal en el calendario del mes
+   - Arrastrar a la izquierda sobre la cuadricula del mes pasa al mes siguiente; a la derecha, al anterior.
+   - Umbral de arrastre horizontal claro (por ejemplo mas de 40 px y mayor que el movimiento vertical); un arrastre de mas de 6 px cancela el toque, como en la Fase4k.
+   - Solo cambia el mes mostrado en la cuadricula; no mueve los 3 dias centrales salvo que Joel toque un dia (el toque en un dia sigue funcionando como hoy).
+   - Actualizar el nombre de mes y anio que corresponda. El boton Hoy vuelve al mes actual y al dia actual.
+   - Sin animaciones (GLES1): cambio directo.
+
+Restricciones: GLES1 sin opacidad, blur, animaciones ni overflow-y; no tocar host.c salvo necesidad justificada; nombres de archivo con espacios y sin guiones bajos.
+
+Proceso: PRIMERO presenta en Resultado.md el esquema de cambios y ESPERA aprobacion de Joel antes de implementar (en 4j y 4k se salto esta pausa; esta vez respetala). Despues de aprobado: implementa, agrega pruebas (cambio de mes por arrastre, limites diciembre-enero, panel de hoy con 0, pocos y muchos eventos), corre toda la suite y guarda la salida en "Comparacion\Pruebas dia actual y mes Fase4l.txt". Informa en Resultado.md.
+
+3. Giro de pantalla 180 grados en horizontal
+   - Revisa primero si hoy la app gira al voltear el iPad (Info.plist UISupportedInterfaceOrientations y el host UIKit/GLES1) y dilo en el esquema.
+   - Debe soportar las DOS orientaciones horizontales (LandscapeLeft y LandscapeRight) y girar el contenido 180 grados al voltear el iPad; nunca vertical.
+   - Los toques deben quedar bien mapeados en ambas orientaciones. Si exige tocar host.c, justificalo en el esquema.

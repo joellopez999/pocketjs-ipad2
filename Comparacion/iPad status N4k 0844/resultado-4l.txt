@@ -1,0 +1,154 @@
+# Resultado
+
+## Día actual, mes deslizable y giro 180° Fase 4l, 2026-11-11 («Encargo dia actual y mes Fase4l.txt»): esquema APROBADO e implementado
+
+Estado: Joel aprobó el esquema (2026-11-11): opción A para el giro, sin quitar los botones « ». Implementado; ver «Qué se aplicó (Fase 4l)» al final de esta sección.
+
+### 1. Panel de hoy (sustituye a los 3 días siguientes)
+
+Panel izquierdo: 328 × 656, con p-4 queda 296 × 624. El mes (292), la zona (15) y los huecos no cambian. El panel de hoy ocupa los mismos **298 px** que dejan los días siguientes:
+
+| Parte | Alto | Contenido |
+|---|---|---|
+| Título | 22 | «Hoy, miércoles 11 de noviembre» (text-lg, negrita, terracota) |
+| hueco | 4 | |
+| Lista desplazable | **250** | filas de 33 px (hora + título en 1 línea, como las de 4k), paso 37: se ven 6 filas y media |
+| hueco | 4 | |
+| Pista | 18 | «Desliza: N más abajo» (text-sm), solo si N > 0 |
+
+- **Qué día es «hoy»:** la fecha del dispositivo (`claveCivilDe(ms())`), sin importar a qué día haya navegado Joel con Anterior / Siguiente.
+- **Desplazamiento:** el mismo componente `Desplazable` de la 4k (viewport `overflow-hidden` + lienzo con `translateY`, `createScroller` + `createGesture` `axis: "y"`, fling y rebote, pulgar de 4 px). El offset vuelve a 0 al cambiar de día (medianoche).
+- **Sin eventos:** «Sin eventos hoy».
+- **Toque:** abre el mismo detalle que en las columnas (`abrirEvento`).
+- **Caso borde:** si Joel navega tan lejos que la ventana de consulta ya no incluye hoy (tope de 120 días), no se muestra un falso «Sin eventos hoy», sino «Toca Hoy para ver los eventos de hoy».
+- **Se elimina:** `diasSiguientes`, `DiaSiguienteLista` y sus clases (`siguientes`, `diaSiguiente*`, `siguienteLista`). La prueba 4k «Jueves 05» se rehace sobre el panel de hoy.
+- **Nodos:** se pasa de 3 listas (3 títulos y hasta 6 filas montadas) a 1 lista con hasta unas 8 filas montadas (250 + overscan 37). Queda parecido: base ≈ 400, tope 420.
+
+### 2. Deslizar el mes en horizontal
+
+- **Zona:** todo el bloque del mes (cabecera « Mes » y la cuadrícula, 296 × 292), con un `createGesture` de `axis: "x"` (el eje bloqueado rechaza el movimiento vertical).
+- **Regla:** al soltar, si |dx| > **40 px** y |dx| > |dy|:
+  - izquierda → mes siguiente;
+  - derecha → mes anterior.
+
+  Un arrastre cambia como máximo un mes.
+- **Toque:** sin `onTap` (igual que en la 4k). Al pasar de 6 px el gesto reclama el contacto y el toque del día se cancela. Un toque sin arrastre sigue eligiendo el día como hoy.
+- **Qué cambia:** usa el mismo `hojearMes(±1)` que los botones « »:
+  - cambia solo el mes mostrado, con el nombre de mes y año actualizado;
+  - no mueve los 3 días centrales;
+  - respeta el límite `LIMITE_MESES`;
+  - el cambio es directo, sin animación.
+- **Botones:** se mantienen « » y Hoy. Hoy ya pone `dias = 0` y `desfase = 0`, así que vuelve al mes y al día actuales.
+- **Dic → ene:** `moverMes` ya cruza de año. Se prueba nov → dic → ene 2027 → dic → nov.
+
+### 3. Giro de 180° en horizontal
+
+**Cómo está hoy** (revisado en el árbol):
+- El `Info.plist` (generado por `perfiles/ipad2-ios9-dev/contrato.ts` y comprobado por `tools/verificar_plist.py`) declara solo `UIInterfaceOrientationPortrait`.
+- En `host.c`, el controlador raíz devuelve la máscara Portrait y `shouldAutorotate = NO`. La vista GL se gira +90° a mano dentro de la ventana vertical de 768 × 1024, con el botón de inicio a la derecha (`UIDeviceOrientationLandscapeLeft`).
+- **Resultado: la app NO gira hoy.** Si volteas el iPad (botón a la izquierda), todo queda cabeza abajo.
+
+**Propuesta (A, recomendada): el host gira la vista él mismo.**
+- El plist y el controlador quedan como están (vertical, sin autorrotación). Así UIKit no redimensiona nada y el framebuffer GL no se recrea.
+- En `launch_application`, una llamada a `[[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications]`.
+- En `pocket_tick`, cada 15 fotogramas se lee `[[UIDevice currentDevice] orientation]`:
+  - **3 = LandscapeLeft** (botón a la derecha): transform +90°, el actual `{0, 1, −1, 0}`;
+  - **4 = LandscapeRight** (botón a la izquierda): transform −90°, `{0, −1, 1, 0}`;
+  - vertical, boca arriba, boca abajo o desconocida: se mantiene la última horizontal. **Nunca vertical.**
+  - El cambio se aplica solo cuando no hay ningún dedo en pantalla, para no partir un arrastre.
+- **Toques:** `visit_touches` usa `locationInView:` de la propia vista girada, y UIKit invierte su transform. Los toques llegan en coordenadas lógicas 1024 × 768 en ambas orientaciones; `logical_touch_point` y el invitado no cambian.
+- **Invitado:** no se entera del giro; el `.pocket` no cambia por este punto.
+
+**Por qué hay que tocar host.c:**
+- El giro lo bloquean el propio host (máscara Portrait + `shouldAutorotate = NO`) y su transform fijo. El plist solo no basta.
+- Declarar Landscape en el plist mientras el controlador devuelve Portrait hace que iOS lance `UIApplicationInvalidInterfaceOrientation` al arrancar.
+- El cambio son unas 40 líneas en C puro con `objc_msgSend`, sin metadatos Objective-C (la regla del archivo). Se regenera `host.c.patch`.
+
+**Alternativa B, descartada:** autorrotación de UIKit (plist con LandscapeLeft y LandscapeRight, controlador con máscara horizontal y `shouldAutorotate = YES`, sin transform manual). Exigiría:
+- una imagen de arranque horizontal;
+- cambiar `contrato.ts` y `verificar_plist.py`;
+- que la `CAEAGLLayer` rehaga el renderbuffer en cada giro, con la semántica de bounds de la ventana de iOS 9.
+
+Más piezas y más riesgo en el iPad 2.
+
+**Consecuencias:**
+- Hay que **recompilar el ejecutable en el Mac** (cambia el host, no solo el `.pocket`).
+- No toco la firma, el empaquetado ni la red.
+- En Windows solo puedo probar el texto de `host.c`: dos transforms, solo las orientaciones 3 y 4, máscara y plist sin cambios, `locationInView:` sobre la vista girada.
+- **Lo que solo se verifica en el iPad:** que voltearlo gire la imagen, que los toques acierten en las dos posiciones y que la imagen de arranque no moleste.
+
+### Pruebas que añadiré
+
+- **Mes por arrastre:**
+  - izquierda → mes siguiente, derecha → anterior;
+  - 30 px o un arrastre vertical no cambian el mes;
+  - un toque sigue eligiendo el día;
+  - cruces nov → dic → ene 2027 y vuelta;
+  - Hoy restablece el mes y el día actuales.
+- **Panel de hoy:**
+  - 0 eventos → «Sin eventos hoy»;
+  - pocos eventos, sin pista;
+  - 14 eventos: pista, arrastre que revela el último y su toque abre el detalle;
+  - navegar con Siguiente no cambia el panel.
+- **Host:** las comprobaciones estáticas del punto 3.
+- **Ejecución:** `tools/validar.sh` completo, con la salida en `Comparacion\Pruebas dia actual y mes Fase4l.txt`.
+
+### Qué se aplicó (Fase 4l)
+
+Todo según el esquema, con dos ajustes y una corrección que se explican abajo. `tools/validar.sh` da **TODO OK**: 350 pass, 0 fail. La salida completa está en `Comparacion/Pruebas dia actual y mes Fase4l.txt`.
+
+**1. Panel del día actual:**
+- `escritorio.js`:
+  - `panelHoy(eventos, hoy, cubierto)` y `tituloHoy`;
+  - `modeloEscritorio(…, eventosHoy, hoyCubierto)` expone `hoyPanel`;
+  - se eliminan `diasSiguientes` y `tituloDiaCorto`.
+- `app.tsx`: el componente `PanelDelDia` (el `Desplazable` de la 4k) sustituye a `DiaSiguienteLista`.
+- **Ajuste 1, de dónde salen los eventos de hoy:** la app pide hoy aparte (`listaHoy`) **desde ayer, 2 días**. Así sale también lo que empezó anoche y sigue hoy (p. ej. «… Película de trasnoche»).
+- **Detalle:** busca el evento en la lista de la vista y, si no está, en la de hoy. Así una fila del panel abre aunque la vista esté en otro mes.
+- **Ajuste 2, presupuesto de nodos:** el título y la pista son un solo nodo de texto cada uno, y el margen de montaje del panel es de 4 px en lugar de una fila entera. Con la primera versión, el peor caso medía 426 nodos, por encima del tope de 420.
+- **Nodos medidos con el arnés:**
+
+  | Caso | Vista base | Con detalle |
+  |---|---|---|
+  | Datos ficticios | 379 | 424 |
+  | Día de 14 eventos en el panel y en la columna | **418** | 496 (con el detalle de notas largas) |
+
+**2. Mes deslizable:**
+- `deslizarMes(dx, dy)` es puro. `createGesture` usa `axis: "x"` sobre el bloque del mes, sin `onTap`.
+- Los botones « » siguen. Hoy ya restablecía el mes y el día.
+
+**Corrección de la 4k, encontrada al probar:**
+- `scrollerDeLista` devolvía la lista arriba con CADA recálculo de la vista, aunque el día no cambiara: al pasar el minuto, al llegar una sincronización o al navegar.
+- La clave ahora pasa por `createMemo` y solo un cambio real de día vuelve arriba.
+- Lo cubre la prueba «muchos»: el panel conserva su posición tras Siguiente / Anterior.
+
+**3. Giro de 180° (opción A):**
+- **`host.c`:**
+  - `apply_landscape_turn` y `follow_landscape_orientation`;
+  - activación en `launch_application` y consulta en `pocket_tick`;
+  - status con `orientation` y `orientation_turns`;
+  - `host.c.patch` regenerado (+976/−28; `runtime.c.patch` idéntico).
+- **`manifiesto.ts`:** `UIDevice` entra en el inventario de clases.
+- **Sin cambios:** `Info.plist` y `contrato.ts` siguen solo Portrait, `verificar_plist` no cambia, y tampoco la firma, el empaquetado, `toolchain.json` ni la red.
+
+**Pruebas:**
+- **Nuevas:** `tests/dia actual y mes.test.ts` (14):
+  - mes por arrastre: izquierda/derecha, bajo el umbral, vertical, diagonal dominada por y, un toque tras deslizar, Hoy, límites dic–ene con hoy = 30 dic;
+  - panel de hoy con 0, pocos y muchos eventos;
+  - 5 comprobaciones estáticas del host.
+- **Adaptadas:** escritorio, desplazamiento, navegación, fuente y cierre N4g. Lo de los días siguientes pasa al panel de hoy.
+- **Arnés:** `«↔etiqueta:dx[:dy]»` y `«~^etiqueta:dy»`.
+
+**Hashes:**
+- `.pocket` del iPad: `b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754` (antes `b48c9a63…`).
+- `host.c`: `eed2aeef…`.
+- `nativo/TRANSFERENCIA.json`: regenerado y coincide.
+
+**Pendiente de Joel en el Mac / iPad** (no compilé, no firmé ni instalé):
+1. Recompilar el ejecutable (cambia `host.c`) y el `.pocket`.
+2. Instalar tras verificar.
+3. En el iPad, comprobar:
+   - que al voltearlo (botón de inicio a la izquierda) la imagen gira 180° y `pocketjs.status` dice `orientation=4`;
+   - que los toques aciertan en las dos posiciones;
+   - que en vertical o plano no cambia nada;
+   - la sensación del deslizamiento del mes y del panel.

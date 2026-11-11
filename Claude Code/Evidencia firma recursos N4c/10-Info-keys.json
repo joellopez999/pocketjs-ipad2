@@ -1,0 +1,10 @@
+{
+  "CFBundleExecutable": "PocketJSiPad2",
+  "CFBundleIdentifier": "dev.local.calendario-ipad2",
+  "MinimumOSVersion": "9.0",
+  "UIDeviceFamily": [
+    2
+  ],
+  "CFBundleVersion": "0.1.0",
+  "CFBundleName": "Calendario (ficticio)"
+}

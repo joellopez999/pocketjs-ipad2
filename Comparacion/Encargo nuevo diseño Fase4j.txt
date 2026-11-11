@@ -1,0 +1,49 @@
+Encargo nuevo diseño Fase4j
+===========================
+Fecha: 2026-11-09 (America/Guayaquil). Autorizado por Joel para PREPARAR e IMPLEMENTAR el rediseño de escritorio.
+Depende de: N4i instalado (Fase 4i escritorio + tema cálido 4h + fuente Fase 5). El host HTTP ya está; este encargo es SOLO app/UI.
+NO tocar: host.c, firma.ts, empaquetar.ts, toolchain.json, Info.plist, ni la red del host.
+fuente.js / app.tsx: solo lo imprescindible (la ventana de consulta debe cubrir el mes siempre visible + los 3 días centrales + los 3 siguientes).
+ANTES de implementar: muestra un esquema del layout (cajas, anchos/altos en px que sumen 1024×768) y el presupuesto de altura del panel izquierdo. Espera revisión si el presupuesto no cierra.
+
+Layout actual (N4i), para no adivinar — léelo otra vez en el árbol
+Pantalla fija 1024×768 landscape, densidad 1, flex-col (tema.ts, C.raiz / cabecera / cuerpo / pie):
+
+  Cabecera h=64, ancho 1024, degradado terracota (from-[#7C2D12] to-[#C2410C]), flex-row:
+    - mesAnio w=300 text-4xl blanco: mes/año de los 3 días visibles (mesAnioDias), p.ej. «Noviembre 2026»
+    - cabeceraTextos flex-1: rango de los 3 días (rangoDias) + texto relativo (diasTexto, «esta ventana» / «dentro de N días»…)
+    - píldoras: «‹ Anterior» «Hoy» «Siguiente ›» (paso ±3 días, tope ±3650) y «Mes» (abre el selector mensual flotante)
+
+  Cuerpo h=672, flex-row:
+    - Panel izquierdo w=328, fondo #F4E8D8 (C.panel):
+        1) Reloj grande (C.relojCaja): HH:MM text-5xl #7C2D12, debajo el día de la semana (text-2xl) y la fecha completa en español (text-xl). Reloj de PARED (Date.now / fuenteReloj), no el clock de fotogramas.
+        2) Lista de HOY (panelHoy): etiqueta, máx. 4 ítems, indicador «ahora», toque abre el detalle.
+        3) Zona horaria al pie del panel.
+      Problema que señala Joel: cuando la vista está en «Hoy», este panel repite el mismo día que la primera de las 3 columnas.
+    - Vista central w=696 = 3 columnas w=232 (C.dias): los 3 días que empiezan en claveInicio(hoy, dias). Hoy resaltado (círculo terracota, fondo #FDEBD3). Tarjetas pulsables → el mismo detalle.
+
+  Pie h=32, fondo #3B2A20: aviso (ficticios / sync Fase 5) + leyenda de categorías.
+
+  Flotantes (uno a la vez, velo opaco hermano del panel, no padre):
+    - Detalle de evento (C.detalle w=600): se MANTIENE.
+    - Selector mensual (C.mes w=392): cuadrícula fija 6×7 (L–D), celdas 51×48, navegar meses, tocar un día hace que la vista de 3 días EMPIECE en ese día; resalta hoy y los 3 días visibles; puntos de categoría. SE ELIMINA como modal.
+
+Pedido (lo que pidió Joel, 22:03)
+1) Barra superior: meter la HORA, el MES y el AÑO (hora grande y legible a distancia de escritorio; mes y año en español). El mes/año ya está en la cabecera (text-4xl); ahora también la hora (hoy vive como text-5xl en el panel). Atención: text-5xl ~54 px y la cabecera actual mide 64 px. Si no cabe con holgura, PROPÓN subir la cabecera (p.ej. 80–96) y bajar el cuerpo para que sigan sumando 768. Se puede conservar un rango/relativa compacto si cabe; no es el protagonista.
+2) Panel lateral: YA NO muestra el mismo día que la vista de 3. Muestra los 3 días SIGUIENTES a esos 3 (si la vista es D, D+1, D+2, el panel es D+3, D+4, D+5), compactos, con sus eventos. Tocar un evento abre el MISMO modal de detalle. Cruce de mes y de año incluido (31 dic + 1 ene, etc.).
+3) Donde está hoy el reloj grande: el MES COMPLETO, siempre visible, con el mismo comportamiento del selector Mes actual: anterior/siguiente mes, tocar un día hace que la vista de 3 EMPIECE en ese día (no hace falta un «centrado» distinto), resaltando hoy y los 3 días visibles, con puntos de categoría. Cuadrícula de alto fijo (6 semanas). Al usar Anterior/Hoy/Siguiente, el mes mostrado debe seguir el mes del primer día visible (hojeando meses sin tocar un día no mueve la vista de 3, igual que ahora).
+4) Se elimina el botón «Mes» y el modal del selector mensual. Borrar código muerto (abrirMes/cerrarMes/moverSelector, flotante tipo "mes", C.pildoraMes / C.mes como panel flotante, ACCIONES_PANEL.mesAbrir/mesCerrar/mesAnterior/mesSiguiente si quedan sin uso) y adaptar o quitar sus pruebas. Se mantienen «‹ Anterior» «Hoy» «Siguiente ›».
+
+Presupuesto crítico (el esquema debe cerrar estas cuentas)
+- 328 + 696 = 1024; cabecera + cuerpo + pie = 768.
+- El panel izquierdo (328 × alto del cuerpo) tiene que albergar: cabecera del mes + iniciales L–D + 6 filas + los 3 días siguientes compactos. Hoy las celdas del modal son 51×48 en un panel de 392; en 328 con p-4 quedan ~296 px útiles (≈42 px/celda). Ajusta celdas y el bloque de los 3 días siguientes para que todo quepa, sea tocable (≥44 px de alto en controles de navegación; las celdas del mes pueden ser un poco más bajas si el toque sigue siendo claro a distancia) y no se recorte texto. Si no cierra, dilo en el esquema; no recortes a ciegas.
+
+Restricciones
+- 1024×768 landscape, densidad 1. Subset GLES1: sin opacidad, animaciones, transiciones, blur ni sombras; un degradado ya usado en la cabecera está bien. Fuentes Inter hasta text-5xl (la ranura más grande horneada). Tema cálido Fase 4h (contraste WCAG AA 4,5:1, pares en tema.ts). Legible a distancia de escritorio.
+- Reloj de pared America/Guayaquil, no el clock de fotogramas. Datos: misma fuente (remota → caché → ficticios); no mezclar.
+- No tocar host.c, firma, toolchain ni la red. Sin secretos. Sin instalar en el iPad.
+- Pruebas: actualizar las de escritorio, navegación, tema y e2e de toques que cubren «Mes»/reloj/panel. NUEVAS: cálculo de los 3 días siguientes (incluye cruces de mes y de año) y el mes fijo (navegación de meses, elegir día, resalte de hoy y de los 3 visibles, sincronía con Anterior/Hoy/Siguiente). Suite en verde.
+
+Entrega: Resultado.md «Nuevo diseño Fase4j» (esquema ANTES + lo aplicado), cambios de app/tema/escritorio/navegación/tests, TRANSFERENCIA.json. Informe final. El .pocket cambiará; el host no.
+
+Fuera de alcance: OAuth, backend, instalar iPad, cambiar el puente HTTP, reloj en el panel izquierdo, segundo modal de mes.

@@ -1,0 +1,124 @@
+{
+  "exit": 1,
+  "out_tail": [
+    "TBD del SDK: 7 documentos leídos; secciones de exports ignoradas por no estar en archs: armv7k",
+    "== quickjs-quickjs",
+    "== quickjs-cutils",
+    "== quickjs-dtoa",
+    "== quickjs-libregexp",
+    "== quickjs-libunicode",
+    "== rust-deployment-target",
+    "== rust-core",
+    "== offload",
+    "== qjs-program",
+    "== guest-adapter",
+    "== libc",
+    "== runtime"
+  ],
+  "err_tail": [
+    "[pendiente] origen.archivoSha256 no se ha contrastado con un digest oficial de Apple (solo hdiutil verify y codesign de Xcode.app)",
+    "[pendiente] revision.revisadoPor: falta la revisión humana independiente",
+    "clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]",
+    "clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]",
+    "clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]",
+    "clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]",
+    "clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]",
+    "warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0",
+    "",
+    "warning: 1 warning emitted",
+    "warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0",
+    "",
+    "warning: `pocket-spec` (lib) generated 1 warning",
+    "warning: `pocket-drivers` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-media` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-render` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-package` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocketjs-core` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-gles` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-runtime` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-gles1` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-gles2` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-physics` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-archive` (lib) generated 1 warning (1 duplicate)",
+    "warning: `pocket-native-program` (lib) generated 1 warning (1 duplicate)",
+    "    Finished `release` profile [optimized] target(s) in 0.22s",
+    "In file included from /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/runtime.c:23:",
+    "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/host.c:1302:49: error: use of undeclared identifier 'g_package_error'",
+    " 1302 |   if (g_error_view != NULL || g_view == NULL || g_package_error[0] != '\\0') return; /* un paquete rechazado ya usa CALayer */",
+    "      |                                                 ^~~~~~~~~~~~~~~",
+    "1 error generated.",
+    "falló (1): /Library/Developer/CommandLineTools/usr/bin/clang -target armv7-apple-ios9.0 -miphoneos-version-min=9.0 -march=armv7 -Os -fno-stack-protector -fno-builtin -fno-common -fwrapv -funsigned-char -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Werror -Wno-incompatible-sysroot -include /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/pocket_host_profile.h -DPOCKETJS_TARGET_ID=\"ipad2-ios9-dev\" -DPOCKETJS_HOST_ABI=12 -DPOCKET_BUILD_ID=\"a8640137ce162e3a6d0f3c05e0f672b4\" -DPOCKET_KEEP_AWAKE -DPOCKET_LOGICAL_WIDTH=1024 -DPOCKET_LOGICAL_HEIGHT=768 -DPOCKET_RASTER_DENSITY=1 -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/ipodtouch4 -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/native/quickjs -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/programs/native/runtime/include -I /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/upstream/pocketjs/contracts/generated -Wno-cast-function-type-mismatch -c /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/runtime.c -o /Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/native/runtime.o"
+  ],
+  "first_relevant": [
+    {
+      "src": "ERR",
+      "line": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/nativo/ipad2-ios9/host.c:1302:49: error: use of undeclared identifier 'g_package_error'"
+    }
+  ],
+  "bin": {
+    "sha256": "ddd45518705dfc6b3bbec69d035dde6f8100c75df0dd38b75b933e0016c2c0c9",
+    "size": 4587184,
+    "file": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app/PocketJSiPad2: Mach-O executable arm_v7",
+    "otool_hv": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app/PocketJSiPad2:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\n   MH_MAGIC      ARM         V7  0x00     EXECUTE    19       1784   NOUNDEFS DYLDLINK TWOLEVEL PIE\n",
+    "path": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app/PocketJSiPad2",
+    "verify_strict_exit": 0,
+    "verify_out": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app/PocketJSiPad2: valid on disk\n/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app/PocketJSiPad2: satisfies its Designated Requirement\n",
+    "dv_exit": 0,
+    "dv_out": "Executable=/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/ipa-extraida/Payload/PocketJSiPad2.app/PocketJSiPad2\nIdentifier=dev.local.calendario-ipad2\nFormat=app bundle with Mach-O thin (armv7)\nCodeDirectory v=20400 size=35475 flags=0x2(adhoc) hashes=1102+3 location=embedded\nVersionPlatform=2\nVersionMin=589824\nVersionSDK=590592\nHash type=sha256 size=32\nCandidateCDHash sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHashFull sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHash sha256=85476c5f8767d78dc6239db7314156cfc81f6b38\nCandidateCDHashFull sha256=85476c5f8767d78dc6239db7314156cfc81f6b3875550cb7354667f5ee7caf63\nHash choices=sha1,sha256\nCMSDigest=f1444c07607488da16c169bc823159ca8fc0b001162dbb77494c50aad496858e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=1736704\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=85476c5f8767d78dc6239db7314156cfc81f6b38\nSignature=adhoc\nInfo.plist entries=21\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=5\nInternal requirements count=0 size=12\n"
+  },
+  "app": {
+    "path": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app",
+    "verify_strict_exit": 0,
+    "verify_out": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app: valid on disk\n/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app: satisfies its Designated Requirement\n",
+    "dv_exit": 0,
+    "dv_out": "Executable=/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.app/PocketJSiPad2\nIdentifier=dev.local.calendario-ipad2\nFormat=app bundle with Mach-O thin (armv7)\nCodeDirectory v=20400 size=35475 flags=0x2(adhoc) hashes=1102+3 location=embedded\nVersionPlatform=2\nVersionMin=589824\nVersionSDK=590592\nHash type=sha256 size=32\nCandidateCDHash sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHashFull sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHash sha256=85476c5f8767d78dc6239db7314156cfc81f6b38\nCandidateCDHashFull sha256=85476c5f8767d78dc6239db7314156cfc81f6b3875550cb7354667f5ee7caf63\nHash choices=sha1,sha256\nCMSDigest=f1444c07607488da16c169bc823159ca8fc0b001162dbb77494c50aad496858e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=1736704\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=85476c5f8767d78dc6239db7314156cfc81f6b38\nSignature=adhoc\nInfo.plist entries=21\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=5\nInternal requirements count=0 size=12\n",
+    "has_CodeResources": true,
+    "CodeResources_size": 3317
+  },
+  "ipa": {
+    "sha256": "02f0b2b6666c4d8bff034a23905bb91bf607b81250d22c0b71f2b89d66534b22",
+    "size": 6601661,
+    "path": "/Users/cristinachancay/Library/Caches/PocketJS setup/integración PocketJS 2026-11-08/proyecto/build/ipad2-ios9/paquete/PocketJSiPad2.ipa",
+    "zip_slip": false,
+    "entries": [
+      "Payload/",
+      "Payload/PocketJSiPad2.app/",
+      "Payload/PocketJSiPad2.app/Default-Portrait~ipad.png",
+      "Payload/PocketJSiPad2.app/Icon-72.png",
+      "Payload/PocketJSiPad2.app/Icon-76.png",
+      "Payload/PocketJSiPad2.app/Info.plist",
+      "Payload/PocketJSiPad2.app/PkgInfo",
+      "Payload/PocketJSiPad2.app/PocketJSiPad2",
+      "Payload/PocketJSiPad2.app/_CodeSignature/",
+      "Payload/PocketJSiPad2.app/_CodeSignature/CodeResources",
+      "Payload/PocketJSiPad2.app/app.pocket",
+      "Payload/PocketJSiPad2.app/build-receipt.json"
+    ],
+    "plist": {
+      "CFBundleExecutable": "PocketJSiPad2",
+      "CFBundleIdentifier": "dev.local.calendario-ipad2",
+      "MinimumOSVersion": "9.0",
+      "UIDeviceFamily": [
+        2
+      ],
+      "CFBundleVersion": "0.1.0"
+    },
+    "exe_sha256": "ddd45518705dfc6b3bbec69d035dde6f8100c75df0dd38b75b933e0016c2c0c9",
+    "exe_file": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app/PocketJSiPad2: Mach-O executable arm_v7",
+    "has_CodeResources": true,
+    "app_from_ipa": {
+      "path": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app",
+      "verify_strict_exit": 0,
+      "verify_out": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app: valid on disk\n/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app: satisfies its Designated Requirement\n",
+      "dv_exit": 0,
+      "dv_out": "Executable=/private/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app/PocketJSiPad2\nIdentifier=dev.local.calendario-ipad2\nFormat=app bundle with Mach-O thin (armv7)\nCodeDirectory v=20400 size=35475 flags=0x2(adhoc) hashes=1102+3 location=embedded\nVersionPlatform=2\nVersionMin=589824\nVersionSDK=590592\nHash type=sha256 size=32\nCandidateCDHash sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHashFull sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHash sha256=85476c5f8767d78dc6239db7314156cfc81f6b38\nCandidateCDHashFull sha256=85476c5f8767d78dc6239db7314156cfc81f6b3875550cb7354667f5ee7caf63\nHash choices=sha1,sha256\nCMSDigest=f1444c07607488da16c169bc823159ca8fc0b001162dbb77494c50aad496858e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=1736704\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=85476c5f8767d78dc6239db7314156cfc81f6b38\nSignature=adhoc\nInfo.plist entries=21\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=5\nInternal requirements count=0 size=12\n"
+    },
+    "exe_from_ipa": {
+      "path": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app/PocketJSiPad2",
+      "verify_strict_exit": 0,
+      "verify_out": "/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app/PocketJSiPad2: valid on disk\n/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app/PocketJSiPad2: satisfies its Designated Requirement\n",
+      "dv_exit": 0,
+      "dv_out": "Executable=/private/var/folders/cv/cldr2xq53f31q7qk8slbfn700000gn/T/n4e-ipa-ouu_ui41/Payload/PocketJSiPad2.app/PocketJSiPad2\nIdentifier=dev.local.calendario-ipad2\nFormat=app bundle with Mach-O thin (armv7)\nCodeDirectory v=20400 size=35475 flags=0x2(adhoc) hashes=1102+3 location=embedded\nVersionPlatform=2\nVersionMin=589824\nVersionSDK=590592\nHash type=sha256 size=32\nCandidateCDHash sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHashFull sha1=06c5a4ab6e63f4658cc525847bf1cb15a0e20472\nCandidateCDHash sha256=85476c5f8767d78dc6239db7314156cfc81f6b38\nCandidateCDHashFull sha256=85476c5f8767d78dc6239db7314156cfc81f6b3875550cb7354667f5ee7caf63\nHash choices=sha1,sha256\nCMSDigest=f1444c07607488da16c169bc823159ca8fc0b001162dbb77494c50aad496858e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=1736704\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=85476c5f8767d78dc6239db7314156cfc81f6b38\nSignature=adhoc\nInfo.plist entries=21\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=5\nInternal requirements count=0 size=12\n"
+    }
+  }
+}

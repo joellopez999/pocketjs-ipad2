@@ -1,0 +1,2 @@
+warning: deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0
+/usr/lib/libSystem.B.dylib: exports para armv7k, que no está en archs

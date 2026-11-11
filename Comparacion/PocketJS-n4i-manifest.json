@@ -1,0 +1,515 @@
+{
+  "zip_sha256": "ae4899c56c95e5805491dabec45e923015755b8409ee6aa99cebcecab01dd07e",
+  "zip_bytes": 3069225,
+  "archivos": [
+    {
+      "ruta": "Evidencia SDK/Enlace plataforma explicita.txt",
+      "sha256": "57305403c72b5b55b53b47d4fd3f6a93335f763d5df21f5f72fc2d218fbaf5c9",
+      "bytes": 5885
+    },
+    {
+      "ruta": "Evidencia SDK/Hashes stubs SDK.json",
+      "sha256": "fcad61a08e66cbd501f6e5135256d2db11780061f84f990583878920cc81b8fa",
+      "bytes": 2525
+    },
+    {
+      "ruta": "Evidencia SDK/Simbolos seleccionados SDK.json",
+      "sha256": "6f73c9893325deb2152f495dc6d56f2d6830475827e6f1da9392cb4a21065b27",
+      "bytes": 310
+    },
+    {
+      "ruta": "Evidencia arranque iPad N4d/pocketjs.status",
+      "sha256": "aa076a702cc63637902abfe6af20d637da9efc41a8415ffa9cb1702ae7bf0e22",
+      "bytes": 532
+    },
+    {
+      "ruta": "Evidencia cierre N4g/Crash PocketJSiPad2 2026-11-09 063127.ips",
+      "sha256": "d255720c3f9a73113425ee380717c4a7ea40603ab719eddef56d7a2abda16426",
+      "bytes": 31834
+    },
+    {
+      "ruta": "Evidencia cierre N4g/Crash PocketJSiPad2 2026-11-09 122330.ips",
+      "sha256": "49b34de29264dcbd1bf0bc562762a8530a8f3756ced31cfbb224f27acd066642",
+      "bytes": 32030
+    },
+    {
+      "ruta": "Evidencia cierre N4g/pocketjs.status 2026-11-09 1223.txt",
+      "sha256": "a6a69d1529b8f21efccc8070ae07b944ea1cc6b71f958d5b34dbb56b0c6b8cd4",
+      "bytes": 632
+    },
+    {
+      "ruta": "Evidencia fallo N4e/N4e-compilar.err",
+      "sha256": "efbbbf97c7ad335f8a500a44ffe6055906c58a56f5d4095860b15c5c66f1b7b2",
+      "bytes": 3949
+    },
+    {
+      "ruta": "Evidencia fallo N4e/host.c-1302-context.txt",
+      "sha256": "7b8be9ac498f002dac24b9b92d062d18d6b80a2db97bfc6acb0896b682e45f83",
+      "bytes": 1275
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/N4-compilar.err.txt",
+      "sha256": "cc1e507d3c18ca37d491d8c133f21c92789259a00797a1b29cec20cf28887603",
+      "bytes": 5595
+    },
+    {
+      "ruta": "Evidencia fallo enlace minima/comando-enlace-extraido.txt",
+      "sha256": "d0b2d555bdb8a99c255350e9e2e0b533eeb7bfd5071903b2d995cf18daf87168",
+      "bytes": 2891
+    },
+    {
+      "ruta": "Evidencia firma N4b/02-otool-hv.txt",
+      "sha256": "730d476c9abf19b8f15a1133fddafd6a2f857f0714c40a9103054ed3efe39b49",
+      "bytes": 329
+    },
+    {
+      "ruta": "Evidencia firma N4b/03-otool-l-completo.txt",
+      "sha256": "2ca0482babfd16a940c437dc6405f5d2a5e32d35793f3bbde604f4d12d0f52ea",
+      "bytes": 6409
+    },
+    {
+      "ruta": "Evidencia firma N4b/06-codesign-dv.txt",
+      "sha256": "602c41f30736e89ee59452743d7c44c129120c1263cc0cbddd24fceafef6252b",
+      "bytes": 1085
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/03-codesign-app-strict.txt",
+      "sha256": "06814edd93a6c112faab46d6e3a34cf48012ec594801c370afb4fa176b7e133e",
+      "bytes": 219
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/04-codesign-app-dv.txt",
+      "sha256": "c1885cc44fc34b9757589247569751015667763214c3fd4a107a5cbe06a664dc",
+      "bytes": 1105
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/07-ipa-entries.txt",
+      "sha256": "04b02b333f27e04abdfb207b821ff9908ccd2ec401f8d6d4be7fdc4940cc9ea2",
+      "bytes": 357
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/11-codesign-app-from-ipa-strict.txt",
+      "sha256": "1b7b78385b52940ac688f18ac6ebd0ae682fd396de8af7862d416bb36acbfac6",
+      "bytes": 170
+    },
+    {
+      "ruta": "Evidencia firma recursos N4c/12-codesign-app-from-ipa-dv.txt",
+      "sha256": "7e61a320fd4a57c06950402c9d455fe45256e5dcbdf81596ea33d0dde7a6eb97",
+      "bytes": 1069
+    },
+    {
+      "ruta": "Evidencia toques sin efecto/pocketjs.status.0536.txt",
+      "sha256": "562370f0429373d23001e75552522c1076b6780f9b1e660ee5ee4301274017fc",
+      "bytes": 604
+    },
+    {
+      "ruta": "app/calendario/app.tsx",
+      "sha256": "035db3e7dc2bcf781aa1882324fb03e7e9712fe9f8473960c8158d45996447db",
+      "bytes": 22327
+    },
+    {
+      "ruta": "app/calendario/fonts.json",
+      "sha256": "5d15b1d95627d57d4e710f80fa5cf4cb853e3f2a5e1816d4e1fc587e4080d2de",
+      "bytes": 81
+    },
+    {
+      "ruta": "app/calendario/main.tsx",
+      "sha256": "c207a8b43dd953d040590873bceab0ba1fe33a6849f4653e16015de1a673364a",
+      "bytes": 161
+    },
+    {
+      "ruta": "app/calendario/pocket.app.json",
+      "sha256": "8974ac9b67a1ca072c598e546ae702113b3fe8c0c6030446cd446a027b474fff",
+      "bytes": 499
+    },
+    {
+      "ruta": "backend/google.js",
+      "sha256": "ecbe183be6fda9877b47468dd21c12ea34a02c418422286b24ba164f7cc868d7",
+      "bytes": 3093
+    },
+    {
+      "ruta": "backend/manejador.js",
+      "sha256": "11142943551bbfbb85d6f494e6239c159984c4c8e6c88a8f61397c629fe57f2a",
+      "bytes": 3376
+    },
+    {
+      "ruta": "dist/ipad2-ios9-dev/calendario.pocket",
+      "sha256": "9e3bbc4a6bffa03be0f0e7453a7858eb69f428139a3becc4b5a0e5d74bafe1bd",
+      "bytes": 2124216
+    },
+    {
+      "ruta": "docs/CONTRATO_BACKEND_CALENDARIO.md",
+      "sha256": "c5dff10928b1d08833c994be00e1217a81dcf3e21f65fe7b8898697280ccc0bc",
+      "bytes": 15943
+    },
+    {
+      "ruta": "docs/INFORME_IOS9.md",
+      "sha256": "70d9ff0a7c8de682e122d3f4f3d87b0cf3dd14156cbf68ce5cc99bf7faca6397",
+      "bytes": 14482
+    },
+    {
+      "ruta": "docs/NATIVO_IPAD2_IOS9.md",
+      "sha256": "8a4afee1d20f139191a90534999a03d79880e10cf5589ab8d20ad35134dd9045",
+      "bytes": 52823
+    },
+    {
+      "ruta": "nativo/herramientas/alcance_c.ts",
+      "sha256": "3f88c8d4fcaa2a8fdda306f0dd388ebfdedaae83727295488ecf8c19700f1309",
+      "bytes": 6547
+    },
+    {
+      "ruta": "nativo/herramientas/empaquetar.ts",
+      "sha256": "c36a48f6ee269339078189abd9d3d16f4fde628957afc756d1822bbb95e49971",
+      "bytes": 17563
+    },
+    {
+      "ruta": "nativo/herramientas/firma.ts",
+      "sha256": "d61217e6a774d7ad4bca199b7f7ca6fabd16dc4185c7f9f5f52a26941227f296",
+      "bytes": 17452
+    },
+    {
+      "ruta": "nativo/herramientas/generar_parches.sh",
+      "sha256": "1d18e54f1db7562082cc045b9c2ac6c43804cb0074aa0c2f47b17fd6ceda5ddb",
+      "bytes": 1026
+    },
+    {
+      "ruta": "nativo/herramientas/generar_toolchain.ts",
+      "sha256": "fbe47df83f19df1270228c429eace304747d44f95cb074e8261b5712d5fe41ee",
+      "bytes": 8395
+    },
+    {
+      "ruta": "nativo/herramientas/ipad2-ios9.ts",
+      "sha256": "eb64dceb0d55cab0a871d080ab992cf28e7ab444981b6eb1cf96f47027bf31b1",
+      "bytes": 41471
+    },
+    {
+      "ruta": "nativo/herramientas/lista_transferencia.ts",
+      "sha256": "0fa49bd67fcdda27145b2b16e61e08790bff0520ebf5c35f0e8c23103f70e7ca",
+      "bytes": 6568
+    },
+    {
+      "ruta": "nativo/herramientas/macho.ts",
+      "sha256": "22e3478f2533603c3cbd76726169c102d1fc0c01a6b3f1fdcac7dfa7df4d7254",
+      "bytes": 16800
+    },
+    {
+      "ruta": "nativo/herramientas/tbd.ts",
+      "sha256": "d39a24b77611d410f0c368642a9bc2adaf10bfe051aeb5d7798b37837900772c",
+      "bytes": 12564
+    },
+    {
+      "ruta": "nativo/ipad2-ios9/arranque.h",
+      "sha256": "9803ea51c862ef57335a6f3b6ecb934d8c79cb42e05c7facce2a637f2e7a3654",
+      "bytes": 6254
+    },
+    {
+      "ruta": "nativo/ipad2-ios9/host.c",
+      "sha256": "97b9353284d830e6e1dacacd1afc7cdbf5d0edc29d55167ae2c657d2e4e2da37",
+      "bytes": 86829
+    },
+    {
+      "ruta": "nativo/ipad2-ios9/host.c.patch",
+      "sha256": "8ea28aee198a8212cd339e80a354c747c80cdf1b4144cb6a2805ad2b4aa815fe",
+      "bytes": 49764
+    },
+    {
+      "ruta": "nativo/ipad2-ios9/pruebas/prueba_arranque.c",
+      "sha256": "52234fa1f1f7342b8e0e71c2ddd23d604589c4c9508318dcbc17287b790b2370",
+      "bytes": 5359
+    },
+    {
+      "ruta": "nativo/ipad2-ios9/runtime.c",
+      "sha256": "0761c011c7d2d27310434f66e8b1f88fd26b19bf5b7b41f0a915e6399137fe74",
+      "bytes": 1092
+    },
+    {
+      "ruta": "nativo/ipad2-ios9/runtime.c.patch",
+      "sha256": "893e7f167960a4601f53189988b827a6c6cd69afd8f37c994463345bc3529361",
+      "bytes": 1581
+    },
+    {
+      "ruta": "package.json",
+      "sha256": "2a874abfe6fcc9eb4432e8fff8e16665ad7bcf96108dc7457f2e71eb6cce2eb8",
+      "bytes": 454
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/contrato.ts",
+      "sha256": "1b0d6f3949975879f567e11b657f7c198798b4e7b709f5eab2728c0f35b8776e",
+      "bytes": 9036
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/manifiesto.ts",
+      "sha256": "b08fb784322c2e39fba94465518b5008bdfdfad4182efdbcdb69fca970061e28",
+      "bytes": 15321
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/pocket.host.json",
+      "sha256": "eef597024e7582abd38e0c4fb15aa19a64532d22712cfa6ce8aa3eee98a231fc",
+      "bytes": 368
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/toolchain-requisitos.json",
+      "sha256": "d093ed696fd35176c9425406739474a0ff5e8c6241398266a9cc4d96400f5338",
+      "bytes": 2365
+    },
+    {
+      "ruta": "perfiles/ipad2-ios9-dev/toolchain.json",
+      "sha256": "d89b8cbe061c3b444c9bd837f50a480cb6a4818e7f8026be46822c3b4eb77a84",
+      "bytes": 8048
+    },
+    {
+      "ruta": "src/core/civil.d.ts",
+      "sha256": "260f2333c30f7985460e8a7fa05fe1abc7dfbff4bcc81c7be746f5d32634c7de",
+      "bytes": 1308
+    },
+    {
+      "ruta": "src/core/civil.js",
+      "sha256": "d5c739ba8950f1b3c712f7c89ea059d92fcc2615437ccdd2573e06a16ab636fa",
+      "bytes": 4983
+    },
+    {
+      "ruta": "src/core/es.js",
+      "sha256": "b9bb258ce69c30d83246ff881d546e2c40c96fe09e19d8e1eff84d05ebd016da",
+      "bytes": 5759
+    },
+    {
+      "ruta": "src/core/eventos.js",
+      "sha256": "795a8a0311fd51eb91994c456984ad1c4cfc0973935ded61173b7107ad2e2efb",
+      "bytes": 5663
+    },
+    {
+      "ruta": "src/core/reloj.d.ts",
+      "sha256": "b0c52ecd6a3cec007c6efdd1684659296a7582caa5c0025d8bafbcb33f0a4455",
+      "bytes": 261
+    },
+    {
+      "ruta": "src/core/reloj.js",
+      "sha256": "cd5ce52e98c2f20aafd164596c6af8b687fa7d5ed46bbccfbf563df819031d30",
+      "bytes": 1381
+    },
+    {
+      "ruta": "src/data/contrato.d.ts",
+      "sha256": "a22d2b5f95b8c4a4314a023f62fdac6e718fdee01c2a5df472cab3c11b7333c5",
+      "bytes": 903
+    },
+    {
+      "ruta": "src/data/contrato.js",
+      "sha256": "cf8af7c8000261d67c0043cf67267f5785376272eb5555154b630608e4f8a01a",
+      "bytes": 7156
+    },
+    {
+      "ruta": "src/data/ficticios.d.ts",
+      "sha256": "789ca51f63e4521626b07bef0285e3eec68aa602df0651d5bdac55ee60b89320",
+      "bytes": 201
+    },
+    {
+      "ruta": "src/data/ficticios.js",
+      "sha256": "2e63f53747e05f8f60fd0047b5a1a5d62942e7e83f5590ba100dffc21f219cee",
+      "bytes": 5770
+    },
+    {
+      "ruta": "src/data/fuente.d.ts",
+      "sha256": "85d2bf0420307f03221b388f0f2193c63f3ae746d90302091d2a74a5576b8737",
+      "bytes": 1720
+    },
+    {
+      "ruta": "src/data/fuente.js",
+      "sha256": "ab60f93cdccbfb8b7767f69e442f6be5d47e92762afcfe3f0499faa8bba3d7f0",
+      "bytes": 8533
+    },
+    {
+      "ruta": "src/pocketjs/PENDIENTE.md",
+      "sha256": "74e63d763bc3b6f5b372b2ebcc4abbcd009eed65f161300605f5fae04da5b9e3",
+      "bytes": 808
+    },
+    {
+      "ruta": "src/ui/escena.js",
+      "sha256": "dedaa96f0a90b903d9e4d38543074253701344909c89e1ffa7dc11a2e1605ed0",
+      "bytes": 6090
+    },
+    {
+      "ruta": "src/ui/escritorio.d.ts",
+      "sha256": "097297f3f9a6a5285dcd80ee80eb57b149fe307b809c8334190a6e9bfe1630f7",
+      "bytes": 2661
+    },
+    {
+      "ruta": "src/ui/escritorio.js",
+      "sha256": "c25e98c068c2af00b816a58c73b46afbd1f0a44d0cdc409c0e44aaaa862d2aa4",
+      "bytes": 9855
+    },
+    {
+      "ruta": "src/ui/modelo.d.ts",
+      "sha256": "aa790ed0bfb1f63ff971287618c0247b452a8a94f605db94efc34066783344ee",
+      "bytes": 1789
+    },
+    {
+      "ruta": "src/ui/modelo.js",
+      "sha256": "3060fbe7097c826529e2684ec5397b586f6c2b1f23be03e2b4b85ec612fe7978",
+      "bytes": 4796
+    },
+    {
+      "ruta": "src/ui/navegacion.d.ts",
+      "sha256": "d58149599a2e62e3923929b7e8e8d5727e9aa99e3c35af0aaed08aae78f9e342",
+      "bytes": 1168
+    },
+    {
+      "ruta": "src/ui/navegacion.js",
+      "sha256": "7d7ab28619f9b89cd83445aabdfde70baee4d02daa89ca4e9f0b4d8e31ffec0f",
+      "bytes": 3592
+    },
+    {
+      "ruta": "src/ui/tema.ts",
+      "sha256": "fab63e000d847afb3e6ef0145fbc33a6c59eefbd525a8754bb7f16a1df814f99",
+      "bytes": 17891
+    },
+    {
+      "ruta": "tests/ayudas/arnes-toques.ts",
+      "sha256": "caedc97008a59190333076b4ab5f4a44b36bf673f30bd72d78f1674d1a8b6f07",
+      "bytes": 7246
+    },
+    {
+      "ruta": "tests/ayudas/arnes.ts",
+      "sha256": "a5839ad87e3f953b2d06d39c2ab7125dc42f8c9486b049ca4dbbe73ab5833623",
+      "bytes": 2412
+    },
+    {
+      "ruta": "tests/ayudas/firma-sintetica.ts",
+      "sha256": "5eab56f7aafdd1f0f492bfef076202344568241ed22425dbb9a575788f1e0465",
+      "bytes": 5782
+    },
+    {
+      "ruta": "tests/ayudas/macho-sintetico.ts",
+      "sha256": "8e59a1025cc3e85ce630d5afa2551940419ac630a3be539124801e89428d5665",
+      "bytes": 3998
+    },
+    {
+      "ruta": "tests/cambio-dia.test.js",
+      "sha256": "eb28da0094f19db4de7f2efb7c2b50711095681ea8130da52027d71649aa260e",
+      "bytes": 2815
+    },
+    {
+      "ruta": "tests/cierre-n4g.test.ts",
+      "sha256": "e7548114d6c2a853bbb944a5f634df53510399d0dccedf22c54c1d0a476565a1",
+      "bytes": 12115
+    },
+    {
+      "ruta": "tests/escena.test.js",
+      "sha256": "ccfc57fe67e146e63d6f5835ed58f8a61101213f074bf63926323222bd4d5019",
+      "bytes": 2539
+    },
+    {
+      "ruta": "tests/escritorio.test.ts",
+      "sha256": "1b11c936d4ea5baa21920272ea357437ac2a6a884db91555ef9c61f9e8c87542",
+      "bytes": 18553
+    },
+    {
+      "ruta": "tests/eventos.test.js",
+      "sha256": "c0501dc85a019516278dfbd784341cc44e24cf22cf4ea3cbcd8446593ba87594",
+      "bytes": 4780
+    },
+    {
+      "ruta": "tests/fechas.test.js",
+      "sha256": "15d2b913b550e639c9318db1b43a4e08d815fa0ca89c9ab1d98060cc9db09ce6",
+      "bytes": 4063
+    },
+    {
+      "ruta": "tests/fixtures/google-events-ficticio.json",
+      "sha256": "6d53d9e7bdd7f94e4c8dd692415042bd092914f3abd58796704ebcbac417a287",
+      "bytes": 2378
+    },
+    {
+      "ruta": "tests/fixtures/respuesta-backend-v1.json",
+      "sha256": "3cb9690fd261797302a8e7cac3c465eef5f4403f1abd94d4b0fa916c76b994ea",
+      "bytes": 1676
+    },
+    {
+      "ruta": "tests/fuente.test.ts",
+      "sha256": "04686f0039084106848a4b08fe4b49fd69f5801ec623267cfb4bbb7913e31a98",
+      "bytes": 25464
+    },
+    {
+      "ruta": "tests/modelo.test.js",
+      "sha256": "c2a7ed994143aa8cc11f13da378ad7d0ad36f2797dce3dea829bd5aaeaad60c6",
+      "bytes": 3970
+    },
+    {
+      "ruta": "tests/nativo-ipad2-ios9.test.ts",
+      "sha256": "dc590776ebe39ee7a9ef90f790c42a3dda1517812172123f9e164b5196d3af8e",
+      "bytes": 66707
+    },
+    {
+      "ruta": "tests/navegacion.test.ts",
+      "sha256": "2ec47e05bd29c93eb4772bda567f1f22378728fbf3eda6c838110167c8f8a90c",
+      "bytes": 9093
+    },
+    {
+      "ruta": "tests/perfil-ipad2-ios9.test.ts",
+      "sha256": "ae807f8ded2611fb91e69be883a1dc8951a33ba0d36731237633605c43353388",
+      "bytes": 11768
+    },
+    {
+      "ruta": "tests/red-host.test.ts",
+      "sha256": "a7520e072241f3935cb502801bede44376475307f136767a12866cdba90eca0a",
+      "bytes": 19493
+    },
+    {
+      "ruta": "tests/semana.test.js",
+      "sha256": "0be40329b351420fd449efeaa743be636cc742d27adf94f714e3bbfcd234b7ed",
+      "bytes": 2983
+    },
+    {
+      "ruta": "tests/tema.test.ts",
+      "sha256": "a8822167a7226fbfbdfc896135d3b8c717440446db54f3dbe8178dacea349186",
+      "bytes": 12047
+    },
+    {
+      "ruta": "tools/barrido_js.mjs",
+      "sha256": "9fc91498e905e5787d66978920a3c804b53a6d0f829efa1dc9b6acf528431f51",
+      "bytes": 892
+    },
+    {
+      "ruta": "tools/comparar_barrido.py",
+      "sha256": "d8b332a455de9f1535286490d26fc9b99883d0ba310cc3f255e4f10ebdeab051",
+      "bytes": 1005
+    },
+    {
+      "ruta": "tools/emitir_plist.ts",
+      "sha256": "55932b88492fdc7e4dc21db2d48da5a7f8a1b8caafafe8f28900e6e99d8efe74",
+      "bytes": 335
+    },
+    {
+      "ruta": "tools/validar.sh",
+      "sha256": "f45fa5e2418e22d6aa29faf5eececd0c977927ec7dd921392d4e2abc46e2fa05",
+      "bytes": 3536
+    },
+    {
+      "ruta": "tools/verificar_plist.py",
+      "sha256": "fdd10e9bef0c73ed931f0659e4f38880e82f6717e4ee43a7cca7baca5835f9e1",
+      "bytes": 1235
+    },
+    {
+      "ruta": "tools/verificar_vectores.py",
+      "sha256": "a871510ed38f9b185dabdb2e750c816ae71091b329b19e309f7b188232b75346",
+      "bytes": 5884
+    },
+    {
+      "ruta": "tsconfig.json",
+      "sha256": "cb091941b2311c1d826366270d1e04a09040350d052c4c4a712f34854b573e11",
+      "bytes": 773
+    },
+    {
+      "ruta": "nativo/TRANSFERENCIA.json",
+      "sha256": "8994ea599fc35d6413b40bfae549db049137c2289fb535f6ae0ec290337c5b57",
+      "bytes": 17782
+    },
+    {
+      "ruta": "Resultado.md",
+      "sha256": "47432bd08599515280a1ac1af0b24a05da8e5e64567ba7c89c43db5aa01417db",
+      "bytes": 61202
+    }
+  ],
+  "missing": [],
+  "mismatch": [],
+  "count": 101,
+  "nota": "Arbol verificado 315/315 para compile N4i (puente HTTP host Fase5). Sin instalar."
+}

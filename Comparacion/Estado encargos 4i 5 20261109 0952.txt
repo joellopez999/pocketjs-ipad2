@@ -1,0 +1,6 @@
+Estado lectura N4f + encargos 4i/5 - America/Guayaquil 2026-11-09 09:52
+N4f: state=running pid=1094 gles1 ~60fps schema=3 error=; action_name=semana.anterior action_sequence=2 (botones OK). Sin lanzar/matar.
+Encargos escritos (sin modificar codigo app):
+- Claude Code\Encargo detalle evento Fase4i.txt (+Comparacion)
+- Claude Code\Encargo Google Calendar UTM Fase5.txt (+Comparacion)
+Status: Comparacion\iPad status N4f 4i\pocketjs.status.txt

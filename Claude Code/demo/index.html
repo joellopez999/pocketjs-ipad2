@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DEMO WEB (no nativa) — Calendario iPad 2</title>
+<style>
+  body { margin: 0; background: #333; color: #fff; font-family: sans-serif; }
+  .aviso { background: #B00020; padding: 10px 16px; font-size: 18px; }
+  canvas { display: block; margin: 16px; width: 1024px; height: 768px; box-shadow: 0 0 0 1px #000; }
+</style>
+</head>
+<body>
+<div class="aviso">
+  DEMO WEB DE PREVISUALIZACIÓN — NO es la app nativa PocketJS ni prueba compatibilidad con iOS 9.3.5.
+  Dibuja en un canvas del navegador la misma escena que generaría la lógica compartida. Datos FICTICIOS.
+</div>
+<canvas id="c" width="1024" height="768"></canvas>
+<script type="module">
+  import { construirEscena } from "../src/ui/escena.js";
+  import { ficticiosParaSemana } from "../src/data/ficticios.js";
+  import { claveCivilDe } from "../src/core/civil.js";
+  import { crearReloj } from "../src/core/reloj.js";
+
+  // ?t=2026-11-09T02:00:00Z fija el instante para capturas reproducibles.
+  const fijo = new URLSearchParams(location.search).get("t");
+  const ahora = () => (fijo ? Date.parse(fijo) : Date.now());
+  const ctx = document.getElementById("c").getContext("2d");
+  const reloj = crearReloj(ahora);
+
+  function dibujar(ms) {
+    const esc = construirEscena(ms, ficticiosParaSemana(claveCivilDe(ms)));
+    for (const e of esc.elementos) {
+      if (e.t === "rect") { ctx.fillStyle = e.color; ctx.fillRect(e.x, e.y, e.w, e.h); }
+      else { ctx.fillStyle = e.color; ctx.font = e.tam + "px sans-serif"; ctx.fillText(e.texto, e.x, e.y); }
+    }
+  }
+  function cuadro() {
+    const t = reloj.tick();
+    if (t.primerTick || t.cambioDeMinuto || t.cambioDeDia) dibujar(t.ms);
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>

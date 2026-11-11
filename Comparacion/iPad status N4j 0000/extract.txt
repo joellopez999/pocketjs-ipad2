@@ -1,0 +1,826 @@
+=== STATUS PATHS ===
+3721458 -rw-r--r-- 1 mobile wheel 792 Nov 10 00:01 /tmp/pocketjs.status
+3721458 -rw-r--r-- 1 mobile wheel 792 Nov 10 00:01 /var/tmp/pocketjs.status
+=== STATUS ===
+schema=3
+build_id=9171f8df11f47a1f399a162cdca33a11
+state=running
+pid=718
+written_at=1794286909
+heartbeat=139
+boot_stage=running
+image_slide=0x23000
+js_bytes=274896
+pak_bytes=1751360
+error_view=none
+guest_frames=7782
+touch_sequences=15
+completed_touch_sequences=15
+touch_max_contacts=1
+uikit_touch_events=65
+touch_down=0
+last_touch_x=651
+last_touch_y=39
+last_touch_hit=19
+action_name=dias.hoy
+action_value=0
+action_sequence=11
+renderer=gles1
+clock=displaylink
+raster_density=1
+drawable_width=1024
+drawable_height=768
+frame_us=859
+submit_us=15340
+present_us=15572
+window_frames=60
+window_us=1000227
+lifecycle=active
+lifecycle_pauses=0
+http=sin-config
+http_ok=0
+http_fallos=0
+http_rechazadas=0
+http_ultimo_status=0
+http_ultimo_bytes=0
+http_ultimo_intento=0
+http_ultimo_exito=0
+svc=absent
+error=
+
+=== PS ===
+mobile           718  46.6  5.5   663260  28160   ??  Ss   11:59PM   1:07.42 /Applications/PocketJSiPad2.app/PocketJSiPad2
+=== IPS SEARCH ===
+DIR /var/mobile/Library/Logs/CrashReporter
+total 27920
+-rw-rw-rw-  1 root   mobile      0 May 31  2024 .ReportCrash-2024-05-31-134040.ips
+-rw-rw-rw-  1 root   mobile      0 May 31  2024 .ReportCrash-2024-05-31-134051.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115109.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115120.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115130.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115140.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115150.ips
+-rw-rw-rw-  1 root   mobile   8192 Jun  1  2024 .ReportCrash-2024-06-01-115200.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115211.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115221.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115231.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115241.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115252.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115302.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115312.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115322.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115332.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115343.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115353.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115403.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115413.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115423.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115433.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115444.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115454.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115504.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115514.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115524.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115535.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115545.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115555.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115605.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115615.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115625.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115636.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115646.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115656.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115706.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115716.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115727.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115737.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115747.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115757.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115807.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115817.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115828.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115838.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .ReportCrash-2024-06-01-115848.ips
+-rw-rw-rw-  1 root   mobile  24576 May 31  2024 .bird-2024-05-31-134028.ips
+-rw-rw-rw-  1 root   mobile   9674 May 31  2024 .cloudd-2024-05-31-134028.ips
+-rw-rw-rw-  1 mobile mobile   8192 May 31  2024 .cloudd-2024-05-31-134035.ips
+-rw-rw-rw-  1 root   mobile      0 Jun  1  2024 .medialibraryd-2024-06-01-115059.ips
+-rw-rw-rw-  1 root   mobile  70943 Dec 21  2020 BarbieDreamhouse-2020-12-21-114315.ips
+-rw-rw-rw-  1 root   mobile  32857 Nov  8 23:34 CalendarWidget-2026-11-08-233430.ips
+-rw-rw-rw-  1 root   mobile  32857 Nov  9 13:27 CalendarWidget-2026-11-09-132749.ips
+-rw-rw-rw-  1 root   mobile  32857 Nov  9 23:42 CalendarWidget-2026-11-09-234252.436.ips
+-rw-rw-rw-  1 root   mobile  68869 Dec 20  2020 Clash of Clans-2020-12-20-215444.ips
+-rw-rw-rw-  1 root   mobile  69332 Dec 20  2020 Clash of Clans-2020-12-20-215450.ips
+-rw-rw-rw-  1 root   mobile  68587 Dec 21  2020 Clash of Clans-2020-12-21-115625.ips
+-rw-rw-rw-  1 root   mobile  43237 Dec 21  2020 CommCenterClassic-2020-12-21-134253.ips
+-rw-rw-rw-  1 mobile mobile  54960 Jun 29  2020 CoreTime-2020-06-29-190445.ips.synced
+-rw-rw-rw-  1 mobile mobile  22352 Jun 30  2020 CoreTime-2020-06-30-190843.ips.synced
+-rw-rw-rw-  1 mobile mobile  89522 Jul  1  2020 CoreTime-2020-07-01-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  15191 Jul  2  2020 CoreTime-2020-07-02-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  47624 Jul  6  2020 CoreTime-2020-07-06-190855.ips.synced
+-rw-rw-rw-  1 mobile mobile  39339 Jul  7  2020 CoreTime-2020-07-07-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  93829 Jul  8  2020 CoreTime-2020-07-08-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  17429 Jul  9  2020 CoreTime-2020-07-09-190853.ips.synced
+-rw-rw-rw-  1 mobile mobile   4144 Jul 10  2020 CoreTime-2020-07-10-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  23288 Jul 12  2020 CoreTime-2020-07-12-190851.ips.synced
+-rw-rw-rw-  1 mobile mobile  17281 Jul 13  2020 CoreTime-2020-07-13-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  30149 Jul 14  2020 CoreTime-2020-07-14-190538.ips.synced
+-rw-rw-rw-  1 mobile mobile  94335 Jul 15  2020 CoreTime-2020-07-15-190854.ips.synced
+-rw-rw-rw-  1 mobile mobile   4830 Jul 16  2020 CoreTime-2020-07-16-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile   7699 Jul 17  2020 CoreTime-2020-07-17-190841.ips.synced
+-rw-rw-rw-  1 mobile mobile   7916 Jul 18  2020 CoreTime-2020-07-18-190851.ips.synced
+-rw-rw-rw-  1 mobile mobile    806 Jul 19  2020 CoreTime-2020-07-19-190854.ips.synced
+-rw-rw-rw-  1 mobile mobile    802 Jul 21  2020 CoreTime-2020-07-21-190856.ips.synced
+-rw-rw-rw-  1 mobile mobile   2718 Jul 23  2020 CoreTime-2020-07-23-190850.ips.synced
+-rw-rw-rw-  1 mobile mobile   2156 Jul 24  2020 CoreTime-2020-07-24-190855.ips.synced
+-rw-rw-rw-  1 mobile mobile   4643 Jul 25  2020 CoreTime-2020-07-25-190852.ips.synced
+-rw-rw-rw-  1 mobile mobile  27478 Jul 26  2020 CoreTime-2020-07-26-190837.ips.synced
+-rw-rw-rw-  1 mobile mobile  62272 Jul 28  2020 CoreTime-2020-07-28-094025.ips.synced
+-rw-rw-rw-  1 mobile mobile  53638 Jul 28  2020 CoreTime-2020-07-28-190853.ips.synced
+-rw-rw-rw-  1 mobile mobile 104061 Jul 29  2020 CoreTime-2020-07-29-190637.ips.synced
+-rw-rw-rw-  1 root   mobile  54737 Dec  6  2020 ExcResource_AppStore-2020-12-06-120605.ips
+-rw-rw-rw-  1 root   mobile  69500 Dec 21  2020 ExcResource_Roblox-2020-12-21-120214.ips
+-rw-rw-rw-  1 root   mobile  72346 Mar 28  2024 ExcResource_WheresMyWater-2024-03-28-191852.ips
+-rw-rw-rw-  1 root   mobile  60235 Jul  2  2020 ExcResource_Zoom-2020-07-02-091431.ips
+-rw-rw-rw-  1 root   mobile  51836 Jul  6  2020 ExcResource_Zoom-2020-07-06-090044.ips
+-rw-rw-rw-  1 root   mobile  53326 Jul  6  2020 ExcResource_Zoom-2020-07-06-092020.ips
+-rw-rw-rw-  1 root   mobile  60008 Jul  6  2020 ExcResource_Zoom-2020-07-06-094049.ips
+-rw-rw-rw-  1 root   mobile  59908 Jul  6  2020 ExcResource_Zoom-2020-07-06-100736.ips
+-rw-rw-rw-  1 root   mobile  74042 Jul 10  2020 ExcResource_Zoom-2020-07-10-091245.ips
+-rw-rw-rw-  1 root   mobile  75388 Jul 14  2020 ExcResource_Zoom-2020-07-14-093527.ips
+-rw-rw-rw-  1 root   mobile  73967 Jul 27  2020 ExcResource_Zoom-2020-07-27-091145.ips
+-rw-rw-rw-  1 root   mobile  74441 Jul 29  2020 ExcResource_Zoom-2020-07-29-091611.ips
+-rw-rw-rw-  1 root   mobile  55986 Aug 11  2020 ExcResource_Zoom-2020-08-11-085129.ips
+-rw-rw-rw-  1 root   mobile  72524 Aug 12  2020 ExcResource_Zoom-2020-08-12-091005.ips
+-rw-rw-rw-  1 root   mobile  51721 Aug 13  2020 ExcResource_Zoom-2020-08-13-090553.ips
+-rw-rw-rw-  1 root   mobile  57172 Aug 13  2020 ExcResource_Zoom-2020-08-13-102545.ips
+-rw-rw-rw-  1 root   mobile  33293 Jul 12  2021 ExcResource_aggregated-2021-07-12-065959.ips
+-rw-rw-rw-  1 root   mobile  34384 Jul 18  2021 ExcResource_aggregated-2021-07-18-205848.ips
+-rw-rw-rw-  1 root   mobile  32837 Dec 18  2024 ExcResource_aggregated-2024-12-18-092233.ips
+-rw-rw-rw-  1 root   mobile  27940 Jul  2  2022 ExcResource_bird-2022-07-02-005335.ips
+-rw-rw-rw-  1 root   mobile  26324 Aug  4  2023 ExcResource_bird-2023-08-04-102122.ips
+-rw-rw-rw-  1 root   mobile  26521 Dec  3  2023 ExcResource_bird-2023-12-03-182105.ips
+-rw-rw-rw-  1 root   mobile  26265 Dec 17  2024 ExcResource_bird-2024-12-17-191214.ips
+-rw-rw-rw-  1 root   mobile  26390 Feb 23  2025 ExcResource_bird-2025-02-23-203559.ips
+-rw-rw-rw-  1 root   mobile  27653 Feb 24  2025 ExcResource_bird-2025-02-24-230315.ips
+-rw-rw-rw-  1 root   mobile  46493 Jul 16  2020 ExcResource_com.apple.WebKit.WebContent-2020-07-16-001541.ips
+-rw-rw-rw-  1 root   mobile  61997 Dec 21  2020 ExcResource_free-2020-12-21-133254.ips
+-rw-rw-rw-  1 root   mobile  40932 Jun 29  2020 JetsamEvent-2020-06-29-165110.ips
+-rw-rw-rw-  1 root   mobile  13074 Jun 29  2020 JetsamEvent-2020-06-29-165120.ips
+-rw-rw-rw-  1 root   mobile  24368 Jun 29  2020 JetsamEvent-2020-06-29-165201.ips
+-rw-rw-rw-  1 root   mobile  15658 Jun 29  2020 JetsamEvent-2020-06-29-165215.ips
+-rw-rw-rw-  1 root   mobile  13285 Jun 29  2020 JetsamEvent-2020-06-29-165227.ips
+-rw-rw-rw-  1 root   mobile  14887 Jun 29  2020 JetsamEvent-2020-06-29-165244.ips
+-rw-rw-rw-  1 root   mobile  13727 Jun 29  2020 JetsamEvent-2020-06-29-165255.ips
+-rw-rw-rw-  1 root   mobile  15466 Jun 29  2020 JetsamEvent-2020-06-29-165313.ips
+-rw-rw-rw-  1 root   mobile  14086 Jun 29  2020 JetsamEvent-2020-06-29-165344.ips
+-rw-rw-rw-  1 root   mobile  12306 Jun 29  2020 JetsamEvent-2020-06-29-165354.ips
+-rw-rw-rw-  1 root   mobile  13741 Jun 29  2020 JetsamEvent-2020-06-29-165404.ips
+-rw-rw-rw-  1 root   mobile  13708 Jun 29  2020 JetsamEvent-2020-06-29-165414.ips
+-rw-rw-rw-  1 root   mobile  13622 Jun 29  2020 JetsamEvent-2020-06-29-165425.ips
+-rw-rw-rw-  1 root   mobile  14463 Jun 29  2020 JetsamEvent-2020-06-29-165436.ips
+-rw-rw-rw-  1 root   mobile  13652 Jun 29  2020 JetsamEvent-2020-06-29-165511.ips
+-rw-rw-rw-  1 root   mobile  15908 Jun 29  2020 JetsamEvent-2020-06-29-165520.ips
+-rw-rw-rw-  1 root   mobile  24660 Jun 29  2020 JetsamEvent-2020-06-29-165551.ips
+-rw-rw-rw-  1 root   mobile  17124 Jun 29  2020 JetsamEvent-2020-06-29-165606.ips
+-rw-rw-rw-  1 root   mobile  16590 Jun 29  2020 JetsamEvent-2020-06-29-165617.ips
+-rw-rw-rw-  1 root   mobile  16538 Jun 29  2020 JetsamEvent-2020-06-29-165629.ips
+-rw-rw-rw-  1 root   mobile  13984 Jun 29  2020 JetsamEvent-2020-06-29-165645.ips
+-rw-rw-rw-  1 root   mobile  14521 Jun 29  2020 JetsamEvent-2020-06-29-165657.ips
+-rw-rw-rw-  1 root   mobile  26417 Jun 29  2020 JetsamEvent-2020-06-29-170136.ips
+-rw-rw-rw-  1 root   mobile  12118 Jun 29  2020 JetsamEvent-2020-06-29-170145.ips
+-rw-rw-rw-  1 root   mobile  28189 Jun 29  2020 JetsamEvent-2020-06-29-173009.ips
+-rw-r--r--  1 mobile mobile   1067 Jul  6  2020 LowBatteryLog-2020-07-06-100021.ips
+-rw-r--r--  1 mobile mobile    492 Jul 13  2020 LowBatteryLog-2020-07-13-195418.ips
+-rw-r--r--  1 mobile mobile   1061 Jul 31  2020 LowBatteryLog-2020-07-31-104624.ips
+-rw-r--r--  1 mobile mobile   1061 Aug 13  2020 LowBatteryLog-2020-08-13-101850.ips
+-rw-r--r--  1 mobile mobile    477 Sep  7  2020 LowBatteryLog-2020-09-07-022918.ips
+-rw-r--r--  1 mobile mobile    578 Sep  8  2020 LowBatteryLog-2020-09-08-064323.ips
+-rw-r--r--  1 mobile mobile    574 Sep 11  2020 LowBatteryLog-2020-09-11-040252.ips
+-rw-r--r--  1 mobile mobile    776 Sep 23  2020 LowBatteryLog-2020-09-23-211609.ips
+-rw-r--r--  1 mobile mobile    508 Oct 28  2020 LowBatteryLog-2020-10-28-003421.ips
+-rw-r--r--  1 mobile mobile    567 Nov 30  2020 LowBatteryLog-2020-11-30-005447.ips
+-rw-r--r--  1 mobile mobile    652 Dec  2  2020 LowBatteryLog-2020-12-02-104041.ips
+-rw-r--r--  1 mobile mobile    578 Dec  2  2020 LowBatteryLog-2020-12-02-104635.ips
+-rw-r--r--  1 mobile mobile    942 Dec 21  2020 LowBatteryLog-2020-12-21-134628.ips
+-rw-r--r--  1 mobile mobile    984 Dec 23  2020 LowBatteryLog-2020-12-23-005143.ips
+-rw-r--r--  1 mobile mobile    493 Jan  8  2021 LowBatteryLog-2021-01-08-055216.ips
+-rw-r--r--  1 mobile mobile   1025 Jan 16  2021 LowBatteryLog-2021-01-16-201756.ips
+-rw-r--r--  1 mobile mobile   1025 Jan 16  2021 LowBatteryLog-2021-01-16-204434.ips
+-rw-r--r--  1 mobile mobile    565 Jan 18  2021 LowBatteryLog-2021-01-18-113005.ips
+-rw-r--r--  1 mobile mobile    567 Jan 19  2021 LowBatteryLog-2021-01-19-082913.ips
+-rw-r--r--  1 mobile mobile   1124 Jan 19  2021 LowBatteryLog-2021-01-19-192544.ips
+-rw-r--r--  1 mobile mobile    566 Jul 19  2021 LowBatteryLog-2021-07-19-075929.ips
+-rw-r--r--  1 mobile mobile    642 Aug  2  2022 LowBatteryLog-2022-08-02-180629.ips
+-rw-r--r--  1 mobile mobile    495 Sep  6  2022 LowBatteryLog-2022-09-06-211217.ips
+-rw-r--r--  1 mobile mobile    907 Sep 16  2022 LowBatteryLog-2022-09-16-174830.ips
+-rw-r--r--  1 mobile mobile    495 Sep 27  2022 LowBatteryLog-2022-09-27-115245.ips
+-rw-r--r--  1 mobile mobile   1320 Oct 14  2022 LowBatteryLog-2022-10-14-082709.ips
+-rw-r--r--  1 mobile mobile    978 Nov 24  2023 LowBatteryLog-2023-11-24-225645.ips
+-rw-r--r--  1 mobile mobile    491 Dec  3  2023 LowBatteryLog-2023-12-03-132027.ips
+-rw-r--r--  1 mobile mobile    753 Dec 14  2023 LowBatteryLog-2023-12-14-155501.ips
+-rw-r--r--  1 mobile mobile    578 Dec 26  2023 LowBatteryLog-2023-12-26-105836.ips
+-rw-r--r--  1 mobile mobile    556 Jan 12  2024 LowBatteryLog-2024-01-12-151904.ips
+-rw-r--r--  1 mobile mobile    555 Mar 16  2024 LowBatteryLog-2024-03-16-063356.ips
+-rw-r--r--  1 mobile mobile    480 Apr 28  2024 LowBatteryLog-2024-04-28-032144.ips
+-rw-r--r--  1 mobile mobile   1724 May 25  2024 LowBatteryLog-2024-05-25-115635.ips
+-rw-r--r--  1 mobile mobile    585 Dec 17  2024 LowBatteryLog-2024-12-17-120618.ips
+-rw-r--r--  1 mobile mobile    491 Dec 17  2024 LowBatteryLog-2024-12-17-142631.ips
+-rw-r--r--  1 mobile mobile    491 Dec 17  2024 LowBatteryLog-2024-12-17-142826.ips
+-rw-r--r--  1 mobile mobile    491 Dec 17  2024 LowBatteryLog-2024-12-17-143026.ips
+-rw-r--r--  1 mobile mobile   1779 Dec 17  2024 LowBatteryLog-2024-12-17-144938.ips
+-rw-r--r--  1 mobile mobile    480 Dec 17  2024 LowBatteryLog-2024-12-17-224515.ips
+-rw-r--r--  1 mobile mobile    480 Dec 17  2024 LowBatteryLog-2024-12-17-224518.ips
+-rw-r--r--  1 mobile mobile    480 Dec 19  2024 LowBatteryLog-2024-12-19-040454.ips
+-rw-r--r--  1 mobile mobile    480 Dec 19  2024 LowBatteryLog-2024-12-19-203311.ips
+-rw-r--r--  1 mobile mobile    480 Dec 20  2024 LowBatteryLog-2024-12-20-164435.ips
+-rw-r--r--  1 mobile mobile    600 Feb 23  2025 LowBatteryLog-2025-02-23-144620.ips
+-rw-r--r--  1 mobile mobile    480 Feb 24  2025 LowBatteryLog-2025-02-24-022440.ips
+-rw-r--r--  1 mobile mobile    480 Feb 25  2025 LowBatteryLog-2025-02-25-113329.ips
+-rw-r--r--  1 mobile mobile    960 Jul  6  2025 LowBatteryLog-2025-07-06-162203.ips
+-rw-r--r--  1 mobile mobile    582 Jul  6  2025 LowBatteryLog-2025-07-06-211819.ips
+-rw-r--r--  1 mobile mobile    488 Jul 13 17:35 LowBatteryLog-2026-07-13-173538.ips
+-rw-r--r--  1 mobile mobile    834 Jul 13 23:30 LowBatteryLog-2026-07-13-233051.ips
+-rw-r--r--  1 mobile mobile    480 Nov  9 11:13 LowBatteryLog-2026-11-09-111315.ips
+-rw-rw-rw-  1 root   mobile  46425 Dec 20  2020 MobileSlideShow-2020-12-20-231534.ips
+-rw-r--r--  1 mobile mobile 189257 Jun 28  2020 OTAUpdate-2016-03-22-21-28-32.ips
+-rw-rw-rw-  1 root   mobile  31834 Nov  9 06:31 PocketJSiPad2-2026-11-09-063127.ips
+-rw-rw-rw-  1 root   mobile  32030 Nov  9 12:23 PocketJSiPad2-2026-11-09-122330.ips
+-rw-rw-rw-  1 root   mobile  32875 Nov  8 23:34 RemindersWidget-2026-11-08-233430.905.ips
+-rw-rw-rw-  1 root   mobile  32875 Nov  9 13:27 RemindersWidget-2026-11-09-132749.ips
+-rw-rw-rw-  1 root   mobile  32875 Nov  9 23:42 RemindersWidget-2026-11-09-234252.ips
+-rw-rw-rw-  1 root   mobile  18859 May 31  2024 ReportCrash-2024-05-31-134030.985.ips
+-rw-rw-rw-  1 root   mobile  18120 May 31  2024 ReportCrash-2024-05-31-134101.ips
+-rw-rw-rw-  1 root   mobile  18120 Jun  1  2024 ReportCrash-2024-06-01-115858.ips
+-rw-rw-rw-  1 root   mobile  72940 Dec 21  2020 Roblox-2020-12-21-120452.ips
+-rw-rw-rw-  1 root   mobile  35576 Nov  8 11:49 ServerFileProvider-2026-11-08-114958.ips
+-rw-rw-rw-  1 root   mobile  35576 Nov  8 11:50 ServerFileProvider-2026-11-08-115001.ips
+-rw-rw-rw-  1 root   mobile  35576 Nov  8 11:50 ServerFileProvider-2026-11-08-115004.ips
+-rw-rw-rw-  1 root   mobile  35576 Nov  9 11:43 ServerFileProvider-2026-11-09-114320.ips
+-rw-rw-rw-  1 root   mobile  35576 Nov  9 11:43 ServerFileProvider-2026-11-09-114324.ips
+-rw-rw-rw-  1 root   mobile  35576 Nov  9 11:43 ServerFileProvider-2026-11-09-114332.ips
+-rw-rw-rw-  1 root   mobile  82136 Dec 25  2020 Spotify-2020-12-25-015657.ips
+-rw-rw-rw-  1 mobile mobile  80407 Jul  9  2021 Spotify-2021-07-09-201858.ips
+-rw-rw-rw-  1 root   mobile  63747 Aug  4  2023 Spotify-2023-08-04-094233.ips
+-rw-rw-rw-  1 root   mobile  64983 Mar 28  2024 Spotify-2024-03-28-163106.ips
+-rw-rw-rw-  1 mobile mobile    365 Jul 10  2021 TCCService-2021-07-10-190853.ips.synced
+-rw-rw-rw-  1 root   mobile  58488 Jun 29  2020 Telegram-2020-06-29-164748.ips
+-rw-rw-rw-  1 root   mobile   1729 Jun 29  2020 Telegram-2020-06-29-165103.ips
+-rw-rw-rw-  1 root   mobile  55765 Jun 29  2020 Telegram-2020-06-29-171707.ips
+-rw-rw-rw-  1 root   mobile  57968 Jun 29  2020 Telegram-2020-06-29-173144.ips
+-rw-rw-rw-  1 root   mobile  62795 Jun 29  2020 Telegram-2020-06-29-181149.ips
+-rw-rw-rw-  1 root   mobile  59246 Jun 29  2020 Telegram-2020-06-29-181153.ips
+-rw-rw-rw-  1 root   mobile  58842 Jun 29  2020 Telegram-2020-06-29-181701.ips
+-rw-rw-rw-  1 root   mobile  58782 Jun 29  2020 Telegram-2020-06-29-232228.ips
+-rw-rw-rw-  1 root   mobile  57058 Jun 29  2020 Telegram-2020-06-29-234300.ips
+-rw-rw-rw-  1 root   mobile  57870 Jun 30  2020 Telegram-2020-06-30-001234.ips
+-rw-rw-rw-  1 root   mobile   1641 Jun 30  2020 Telegram-2020-06-30-001425.ips
+-rw-rw-rw-  1 root   mobile  59836 Jun 30  2020 Telegram-2020-06-30-002603.ips
+-rw-rw-rw-  1 root   mobile  58453 Jun 30  2020 Telegram-2020-06-30-002610.ips
+-rw-rw-rw-  1 root   mobile  56709 Jun 30  2020 Telegram-2020-06-30-075213.ips
+-rw-rw-rw-  1 root   mobile  58168 Jun 30  2020 Telegram-2020-06-30-075220.ips
+-rw-rw-rw-  1 root   mobile  57485 Jun 30  2020 Telegram-2020-06-30-075300.ips
+-rw-rw-rw-  1 root   mobile  56034 Jun 30  2020 Telegram-2020-06-30-075623.ips
+-rw-rw-rw-  1 root   mobile  57136 Jun 30  2020 Telegram-2020-06-30-075626.ips
+-rw-rw-rw-  1 root   mobile  60929 Jun 30  2020 Telegram-2020-06-30-075659.ips
+-rw-rw-rw-  1 root   mobile  58579 Jun 30  2020 Telegram-2020-06-30-075701.ips
+-rw-rw-rw-  1 root   mobile  58720 Jun 30  2020 Telegram-2020-06-30-075846.ips
+-rw-rw-rw-  1 root   mobile  52691 Jun 30  2020 Telegram-2020-06-30-150624.ips
+-rw-rw-rw-  1 root   mobile  62861 Jun 30  2020 Telegram-2020-06-30-150830.ips
+-rw-rw-rw-  1 root   mobile  58122 Jun 30  2020 Telegram-2020-06-30-192028.ips
+-rw-rw-rw-  1 root   mobile  58333 Jun 30  2020 Telegram-2020-06-30-192208.ips
+-rw-rw-rw-  1 root   mobile  74938 Mar 28  2024 Twitter-2024-03-28-162914.ips
+-rw-rw-rw-  1 root   mobile  36322 Dec  3  2020 aggregated-2020-12-03-105415.ips
+-rw-rw-rw-  1 root   mobile  52370 Jul 28  2020 backupd-2020-07-28-110231.ips
+-rw-rw-rw-  1 root   mobile  52370 Jul 28  2020 backupd-2020-07-28-120308.ips
+-rw-rw-rw-  1 root   mobile  52510 Jul 29  2020 backupd-2020-07-29-161650.ips
+-rw-rw-rw-  1 root   mobile  52370 Jul 31  2020 backupd-2020-07-31-115121.ips
+-rw-rw-rw-  1 root   mobile  52370 Dec  3  2020 backupd-2020-12-03-121030.ips
+-rw-rw-rw-  1 root   mobile  52370 Dec  3  2020 backupd-2020-12-03-131106.ips
+-rw-rw-rw-  1 root   mobile  52370 Dec  3  2020 backupd-2020-12-03-141141.ips
+-rw-rw-rw-  1 root   mobile  52371 Dec  4  2020 backupd-2020-12-04-151244.ips
+-rw-rw-rw-  1 root   mobile  52370 Dec 18  2020 backupd-2020-12-18-123239.ips
+-rw-rw-rw-  1 root   mobile  52370 Dec 18  2020 backupd-2020-12-18-133315.ips
+-rw-rw-rw-  1 root   mobile  52370 Dec 18  2020 backupd-2020-12-18-143350.ips
+-rw-rw-rw-  1 root   mobile  24527 May 31  2024 cloudd-2024-05-31-134030.ips
+-rw-rw-rw-  1 root   mobile  31056 Jul 13 05:08 cloudd-2026-07-13-050800.ips
+-rw-rw-rw-  1 root   mobile  66229 Dec 21  2020 collegegirlsteam-2020-12-21-130400.ips
+-rw-rw-rw-  1 root   mobile  42529 Nov  7 23:48 com.apple.WebKit.WebContent-2026-11-07-234829.ips
+-rw-rw-rw-  1 root   mobile  45026 Nov  7 23:48 com.apple.WebKit.WebContent-2026-11-07-234837.ips
+-rw-rw-rw-  1 root   mobile  38229 Nov  7 23:48 com.apple.WebKit.WebContent-2026-11-07-234857.ips
+-rw-rw-rw-  1 root   mobile  37465 Nov  7 23:49 com.apple.WebKit.WebContent-2026-11-07-234902.ips
+-rw-rw-rw-  1 root   mobile  37247 Nov  7 23:49 com.apple.WebKit.WebContent-2026-11-07-234909.ips
+-rw-rw-rw-  1 root   mobile  30507 Dec 21  2020 kbd-2020-12-21-120349.ips
+-rw-rw-rw-  1 root   mobile  34586 Dec 21  2020 kbd-2020-12-21-120353.ips
+-rw-rw-rw-  1 root   mobile  46122 Jun 29  2020 mediaserverd-2020-06-29-173106.ips
+-rw-rw-rw-  1 root   mobile  51041 Dec 21  2020 mediaserverd-2020-12-21-114948.ips
+-rw-rw-rw-  1 root   mobile  42981 Jan 16  2021 mediaserverd-2021-01-16-200251.ips
+-rw-rw-rw-  1 root   mobile  44100 Jan 16  2021 mediaserverd-2021-01-16-200350.ips
+-rw-rw-rw-  1 root   mobile  43705 Jan 16  2021 mediaserverd-2021-01-16-201211.ips
+-rw-rw-rw-  1 root   mobile  44543 Jan 16  2021 mediaserverd-2021-01-16-201219.ips
+-rw-rw-rw-  1 root   mobile  43241 Jan 16  2021 mediaserverd-2021-01-16-201228.ips
+-rw-rw-rw-  1 root   mobile  44471 Jan 16  2021 mediaserverd-2021-01-16-201237.ips
+-rw-rw-rw-  1 root   mobile  43116 Jan 16  2021 mediaserverd-2021-01-16-201246.ips
+-rw-rw-rw-  1 root   mobile  44061 Jan 16  2021 mediaserverd-2021-01-16-201255.ips
+-rw-rw-rw-  1 root   mobile  43649 Jan 16  2021 mediaserverd-2021-01-16-201304.ips
+-rw-rw-rw-  1 root   mobile  44678 Jan 16  2021 mediaserverd-2021-01-16-201313.ips
+-rw-rw-rw-  1 root   mobile  44268 Jan 16  2021 mediaserverd-2021-01-16-201322.ips
+-rw-rw-rw-  1 root   mobile  44062 Jan 16  2021 mediaserverd-2021-01-16-201331.ips
+-rw-rw-rw-  1 root   mobile  44070 Jan 16  2021 mediaserverd-2021-01-16-201340.ips
+-rw-rw-rw-  1 root   mobile  44284 Jan 16  2021 mediaserverd-2021-01-16-201349.ips
+-rw-rw-rw-  1 root   mobile  45315 Jan 16  2021 mediaserverd-2021-01-16-201358.ips
+-rw-rw-rw-  1 root   mobile  44518 Jan 16  2021 mediaserverd-2021-01-16-201407.ips
+-rw-rw-rw-  1 root   mobile  44304 Jan 16  2021 mediaserverd-2021-01-16-201416.ips
+-rw-rw-rw-  1 root   mobile  44268 Jan 16  2021 mediaserverd-2021-01-16-201425.ips
+-rw-rw-rw-  1 root   mobile  44544 Jan 16  2021 mediaserverd-2021-01-16-201434.ips
+-rw-rw-rw-  1 root   mobile  44716 Jan 16  2021 mediaserverd-2021-01-16-201443.ips
+-rw-rw-rw-  1 root   mobile  44508 Jan 16  2021 mediaserverd-2021-01-16-201452.ips
+-rw-rw-rw-  1 root   mobile  43406 Jan 16  2021 mediaserverd-2021-01-16-201501.ips
+-rw-rw-rw-  1 root   mobile  44100 Jan 16  2021 mediaserverd-2021-01-16-201551.ips
+-rw-rw-rw-  1 root   mobile  31455 Jul  8  2021 nsurlsessiond-2021-07-08-235608.ips
+-rw-r--r--  1 mobile mobile   2674 Jun 28  2020 panic-2015-11-03-113612.ips
+-rw-rw-rw-  1 root   mobile  13060 Nov  8 11:48 racoon-2026-11-08-114851.286.ips
+-rw-rw-rw-  1 root   mobile  13056 Nov  8 11:48 racoon-2026-11-08-114851.287.ips
+-rw-rw-rw-  1 root   mobile  13060 Nov  8 11:48 racoon-2026-11-08-114851.288.ips
+-rw-rw-rw-  1 root   mobile  13060 Nov  8 11:48 racoon-2026-11-08-114851.290.ips
+-rw-rw-rw-  1 root   mobile  13056 Nov  8 11:48 racoon-2026-11-08-114851.ips
+-rw-rw-rw-  1 mobile mobile  13049 Nov  8 11:48 racoon-2026-11-08-114854.ips
+-rw-rw-rw-  1 mobile mobile  13049 Nov  8 11:48 racoon-2026-11-08-114855.088.ips
+-rw-rw-rw-  1 mobile mobile  13044 Nov  8 11:48 racoon-2026-11-08-114855.117.ips
+-rw-rw-rw-  1 mobile mobile  13048 Nov  8 11:48 racoon-2026-11-08-114855.817.ips
+-rw-rw-rw-  1 mobile mobile  13049 Nov  8 11:48 racoon-2026-11-08-114855.ips
+-rw-rw-rw-  1 mobile mobile  13049 Nov  8 11:48 racoon-2026-11-08-114856.669.ips
+-rw-rw-rw-  1 mobile mobile  13049 Nov  8 11:48 racoon-2026-11-08-114856.ips
+-rw-rw-rw-  1 root   mobile  13064 Nov  8 11:48 racoon-2026-11-08-114857.512.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114857.525.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114857.781.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114857.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114858.208.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114858.418.ips
+-rw-rw-rw-  1 root   mobile  13061 Nov  8 11:48 racoon-2026-11-08-114858.651.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114858.876.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114858.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114859.351.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114859.521.ips
+-rw-rw-rw-  1 root   mobile  13061 Nov  8 11:48 racoon-2026-11-08-114859.663.ips
+-rw-rw-rw-  1 root   mobile  13062 Nov  8 11:48 racoon-2026-11-08-114859.ips
+-rw-rw-rw-  1 root   mobile  23063 Jun  1  2024 recentsd-2024-06-01-123216.ips
+-rw-rw-rw-  1 root   mobile 238993 Dec 25  2020 stacks+MobileCal-2020-12-25-020332.ips
+-rw-rw-rw-  1 root   mobile 318119 Jan 19  2021 stacks+MobileCal-2021-01-19-140715.ips
+-rw-rw-rw-  1 root   mobile 314922 Jul  2  2022 stacks+MobileCal-2022-07-02-004603.ips
+-rw-rw-rw-  1 root   mobile 302613 Mar 27  2024 stacks+MobileMail-2024-03-27-225118.ips
+-rw-rw-rw-  1 root   mobile 192131 Jun 29  2020 stacks+MobileSlideShow-2020-06-29-182535.ips
+-rw-rw-rw-  1 root   mobile 223218 Sep  6  2022 stacks+backboardd-2022-09-06-211407.ips
+-rw-rw-rw-  1 root   mobile 247069 Sep  6  2022 stacks+backboardd-2022-09-06-211607.ips
+-rw-rw-rw-  1 root   mobile 232158 Dec  3  2023 stacks+backboardd-2023-12-03-132411.ips
+-rw-rw-rw-  1 root   mobile 212818 Dec 17  2024 stacks+backboardd-2024-12-17-142821.ips
+-rw-rw-rw-  1 root   mobile 217797 Dec 17  2024 stacks+backboardd-2024-12-17-143021.ips
+-rw-rw-rw-  1 root   mobile 230164 Jun 29  2020 stacks+recentsd-2020-06-29-184915.ips
+-rw-rw-rw-  1 root   mobile 244249 Dec 21  2020 stacks+recentsd-2020-12-21-130542.ips
+-rw-rw-rw-  1 root   mobile 233448 Apr  6  2024 stacks+timed-2024-04-06-200022.ips
+-rw-rw-rw-  1 root   mobile 227175 Apr  6  2024 stacks+timed-2024-04-06-211206.ips
+-rw-rw-rw-  1 root   mobile 189356 Dec 21  2020 stacks-2020-12-21-134237.ips
+-rw-rw-rw-  1 root   mobile 238029 Sep  6  2022 stacks-2022-09-06-211402.ips
+-rw-rw-rw-  1 root   mobile 239043 Sep  6  2022 stacks-2022-09-06-211403.938.ips
+-rw-rw-rw-  1 root   mobile 238668 Sep  6  2022 stacks-2022-09-06-211403.ips
+-rw-rw-rw-  1 root   mobile 238862 Sep  6  2022 stacks-2022-09-06-211404.ips
+-rw-rw-rw-  1 root   mobile 240049 Sep  6  2022 stacks-2022-09-06-211406.ips
+-rw-rw-rw-  1 root   mobile 260542 Sep  6  2022 stacks-2022-09-06-211409.ips
+-rw-rw-rw-  1 root   mobile 280357 Sep  6  2022 stacks-2022-09-06-211416.ips
+-rw-rw-rw-  1 root   mobile 261558 Sep  6  2022 stacks-2022-09-06-211419.ips
+-rw-rw-rw-  1 root   mobile 242665 Sep  6  2022 stacks-2022-09-06-211423.938.ips
+-rw-rw-rw-  1 root   mobile 244309 Sep  6  2022 stacks-2022-09-06-211423.ips
+-rw-rw-rw-  1 root   mobile 237666 Sep  6  2022 stacks-2022-09-06-211429.ips
+-rw-rw-rw-  1 root   mobile 251056 Sep  6  2022 stacks-2022-09-06-211603.ips
+-rw-rw-rw-  1 root   mobile 258069 Sep  6  2022 stacks-2022-09-06-211604.ips
+-rw-rw-rw-  1 root   mobile 258106 Sep  6  2022 stacks-2022-09-06-211606.ips
+-rw-rw-rw-  1 root   mobile 272854 Sep  6  2022 stacks-2022-09-06-211609.ips
+-rw-rw-rw-  1 root   mobile 255639 Sep  6  2022 stacks-2022-09-06-211620.ips
+-rw-rw-rw-  1 root   mobile 225665 Sep  6  2022 stacks-2022-09-06-211624.ips
+-rw-rw-rw-  1 root   mobile 224587 Sep  6  2022 stacks-2022-09-06-211630.ips
+-rw-rw-rw-  1 root   mobile 211643 Sep  7  2022 stacks-2022-09-07-165235.ips
+-rw-rw-rw-  1 root   mobile 254997 Dec  3  2023 stacks-2023-12-03-132207.ips
+-rw-rw-rw-  1 root   mobile 254905 Dec  3  2023 stacks-2023-12-03-132208.ips
+-rw-rw-rw-  1 root   mobile 255212 Dec  3  2023 stacks-2023-12-03-132209.ips
+-rw-rw-rw-  1 root   mobile 261215 Dec  3  2023 stacks-2023-12-03-132211.ips
+-rw-rw-rw-  1 root   mobile 305515 Dec  3  2023 stacks-2023-12-03-132219.ips
+-rw-rw-rw-  1 root   mobile 306437 Dec  3  2023 stacks-2023-12-03-132220.ips
+-rw-rw-rw-  1 root   mobile 271883 Dec  3  2023 stacks-2023-12-03-132227.ips
+-rw-rw-rw-  1 root   mobile 256959 Dec  3  2023 stacks-2023-12-03-132231.ips
+-rw-rw-rw-  1 root   mobile 229099 Dec  3  2023 stacks-2023-12-03-132407.ips
+-rw-rw-rw-  1 root   mobile 243476 Dec  3  2023 stacks-2023-12-03-132409.ips
+-rw-rw-rw-  1 root   mobile 246846 Dec  3  2023 stacks-2023-12-03-132412.ips
+-rw-rw-rw-  1 root   mobile 271055 Dec  3  2023 stacks-2023-12-03-132421.ips
+-rw-rw-rw-  1 root   mobile 228307 Dec  3  2023 stacks-2023-12-03-132427.ips
+-rw-rw-rw-  1 root   mobile 221218 Dec  3  2023 stacks-2023-12-03-132432.ips
+-rw-rw-rw-  1 root   mobile 290521 Jun  4  2024 stacks-2024-06-04-162530.ips
+-rw-rw-rw-  1 root   mobile 310489 Jun  6  2024 stacks-2024-06-06-133245.ips
+-rw-rw-rw-  1 root   mobile 298803 Jun  6  2024 stacks-2024-06-06-133327.ips
+-rw-rw-rw-  1 root   mobile 221166 Dec 17  2024 stacks-2024-12-17-142817.ips
+-rw-rw-rw-  1 root   mobile 222467 Dec 17  2024 stacks-2024-12-17-142818.ips
+-rw-rw-rw-  1 root   mobile 223315 Dec 17  2024 stacks-2024-12-17-142819.ips
+-rw-rw-rw-  1 root   mobile 237794 Dec 17  2024 stacks-2024-12-17-142822.ips
+-rw-rw-rw-  1 root   mobile 286856 Dec 17  2024 stacks-2024-12-17-142830.ips
+-rw-rw-rw-  1 root   mobile 280041 Dec 17  2024 stacks-2024-12-17-142833.ips
+-rw-rw-rw-  1 root   mobile 255326 Dec 17  2024 stacks-2024-12-17-142836.ips
+-rw-rw-rw-  1 root   mobile 227330 Dec 17  2024 stacks-2024-12-17-142839.693.ips
+-rw-rw-rw-  1 root   mobile 229285 Dec 17  2024 stacks-2024-12-17-142839.ips
+-rw-rw-rw-  1 root   mobile 219801 Dec 17  2024 stacks-2024-12-17-142843.ips
+-rw-rw-rw-  1 root   mobile 218815 Dec 17  2024 stacks-2024-12-17-142847.ips
+-rw-rw-rw-  1 root   mobile 211675 Dec 17  2024 stacks-2024-12-17-143017.ips
+-rw-rw-rw-  1 root   mobile 230201 Dec 17  2024 stacks-2024-12-17-143019.ips
+-rw-rw-rw-  1 root   mobile 250114 Dec 17  2024 stacks-2024-12-17-143024.ips
+-rw-rw-rw-  1 root   mobile 237642 Dec 17  2024 stacks-2024-12-17-143033.ips
+-rw-rw-rw-  1 root   mobile 221085 Dec 17  2024 stacks-2024-12-17-143037.ips
+-rw-rw-rw-  1 root   mobile 205678 Dec 17  2024 stacks-2024-12-17-143048.ips
+-rw-rw-rw-  1 root   mobile 238303 Jul  7  2025 stacks-2025-07-07-034746.ips
+-rw-rw-rw-  1 root   mobile 244709 Jul  7  2025 stacks-2025-07-07-034751.ips
+-rw-rw-rw-  1 root   mobile 243442 Jul  9  2025 stacks-2025-07-09-065717.ips
+-rw-rw-rw-  1 root   mobile 257147 Jul  9  2025 stacks-2025-07-09-065721.ips
+-rw-rw-rw-  1 root   mobile 263698 Jul  9  2025 stacks-2025-07-09-065808.ips
+-rw-rw-rw-  1 root   mobile 272391 Jul  9  2025 stacks-2025-07-09-065815.ips
+-rw-rw-rw-  1 root   mobile 272429 Jul  5 11:09 stacks-2026-07-05-110909.ips
+-rw-rw-rw-  1 root   mobile 249788 Jul  5 11:09 stacks-2026-07-05-110918.ips
+DIR /Library/Logs/CrashReporter
+total 528
+NO_DIR /var/mobile/Library/Logs/DiagnosticReports
+NO_DIR /Library/Logs/DiagnosticReports
+DIR /var/logs/CrashReporter
+total 528
+DIR /var/mobile/Library/Logs/CrashReporter/Retired
+total 0
+DIR /var/mobile/Documents
+total 6488
+drwxr-xr-x  3 root   admin      374 Nov  8 22:09 PocketJSiPad2.app.bak-N4e2-20261108-232951
+drwxr-xr-x  3 root   admin      680 Nov  8 23:23 PocketJSiPad2.app.bak-N4f-20261109-093208
+drwxr-xr-x  3 root   admin      374 Nov  9 08:42 PocketJSiPad2.app.bak-N4g-20261109-103558
+drwxr-xr-x  3 root   admin      374 Nov  9 10:34 PocketJSiPad2.app.bak-N4h-20261109-190721
+drwxr-xr-x  3 root   admin      374 Nov  9 19:06 PocketJSiPad2.app.bak-N4h-20261109-215623
+drwxr-xr-x  3 root   admin      374 Nov  9 21:36 PocketJSiPad2.app.bak-N4i-20261109-235009
+-rw-r--r--  1 mobile mobile 6601661 Nov  8 22:08 PocketJSiPad2.ipa
+=== FIND IPS ===
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-05-31-134040.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-05-31-134051.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115109.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115120.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115130.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115140.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115150.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115200.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115211.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115221.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115231.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115241.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115252.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115302.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115312.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115322.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115332.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115343.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115353.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115403.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115413.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115423.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115433.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115444.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115454.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115504.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115514.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115524.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115535.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115545.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115555.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115605.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115615.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115625.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115636.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115646.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115656.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115706.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115716.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115727.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115737.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115747.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115757.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115807.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115817.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115828.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115838.ips
+/var/mobile/Library/Logs/CrashReporter/.ReportCrash-2024-06-01-115848.ips
+/var/mobile/Library/Logs/CrashReporter/.bird-2024-05-31-134028.ips
+/var/mobile/Library/Logs/CrashReporter/.cloudd-2024-05-31-134028.ips
+/var/mobile/Library/Logs/CrashReporter/.cloudd-2024-05-31-134035.ips
+/var/mobile/Library/Logs/CrashReporter/.medialibraryd-2024-06-01-115059.ips
+/var/mobile/Library/Logs/CrashReporter/BarbieDreamhouse-2020-12-21-114315.ips
+/var/mobile/Library/Logs/CrashReporter/CalendarWidget-2026-11-08-233430.ips
+/var/mobile/Library/Logs/CrashReporter/CalendarWidget-2026-11-09-132749.ips
+/var/mobile/Library/Logs/CrashReporter/CalendarWidget-2026-11-09-234252.436.ips
+/var/mobile/Library/Logs/CrashReporter/Clash of Clans-2020-12-20-215444.ips
+/var/mobile/Library/Logs/CrashReporter/Clash of Clans-2020-12-20-215450.ips
+/var/mobile/Library/Logs/CrashReporter/Clash of Clans-2020-12-21-115625.ips
+/var/mobile/Library/Logs/CrashReporter/CommCenterClassic-2020-12-21-134253.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_AppStore-2020-12-06-120605.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Roblox-2020-12-21-120214.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_WheresMyWater-2024-03-28-191852.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-02-091431.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-06-090044.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-06-092020.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-06-094049.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-06-100736.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-10-091245.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-14-093527.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-27-091145.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-07-29-091611.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-08-11-085129.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-08-12-091005.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-08-13-090553.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_Zoom-2020-08-13-102545.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_aggregated-2021-07-12-065959.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_aggregated-2021-07-18-205848.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_aggregated-2024-12-18-092233.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_bird-2022-07-02-005335.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_bird-2023-08-04-102122.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_bird-2023-12-03-182105.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_bird-2024-12-17-191214.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_bird-2025-02-23-203559.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_bird-2025-02-24-230315.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_com.apple.WebKit.WebContent-2020-07-16-001541.ips
+/var/mobile/Library/Logs/CrashReporter/ExcResource_free-2020-12-21-133254.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165110.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165120.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165201.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165215.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165227.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165244.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165255.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165313.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165344.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165354.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165404.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165414.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165425.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165436.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165511.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165520.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165551.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165606.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165617.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165629.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165645.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-165657.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-170136.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-170145.ips
+/var/mobile/Library/Logs/CrashReporter/JetsamEvent-2020-06-29-173009.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-07-06-100021.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-07-13-195418.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-07-31-104624.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-08-13-101850.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-09-07-022918.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-09-08-064323.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-09-11-040252.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-09-23-211609.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-10-28-003421.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-11-30-005447.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-12-02-104041.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-12-02-104635.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-12-21-134628.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2020-12-23-005143.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-01-08-055216.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-01-16-201756.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-01-16-204434.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-01-18-113005.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-01-19-082913.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-01-19-192544.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2021-07-19-075929.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2022-08-02-180629.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2022-09-06-211217.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2022-09-16-174830.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2022-09-27-115245.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2022-10-14-082709.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2023-11-24-225645.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2023-12-03-132027.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2023-12-14-155501.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2023-12-26-105836.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-01-12-151904.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-03-16-063356.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-04-28-032144.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-05-25-115635.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-120618.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-142631.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-142826.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-143026.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-144938.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-224515.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-17-224518.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-19-040454.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-19-203311.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2024-12-20-164435.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2025-02-23-144620.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2025-02-24-022440.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2025-02-25-113329.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2025-07-06-162203.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2025-07-06-211819.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2026-07-13-173538.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2026-07-13-233051.ips
+/var/mobile/Library/Logs/CrashReporter/LowBatteryLog-2026-11-09-111315.ips
+/var/mobile/Library/Logs/CrashReporter/MobileSlideShow-2020-12-20-231534.ips
+/var/mobile/Library/Logs/CrashReporter/OTAUpdate-2016-03-22-21-28-32.ips
+/var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-063127.ips
+/var/mobile/Library/Logs/CrashReporter/PocketJSiPad2-2026-11-09-122330.ips
+/var/mobile/Library/Logs/CrashReporter/RemindersWidget-2026-11-08-233430.905.ips
+/var/mobile/Library/Logs/CrashReporter/RemindersWidget-2026-11-09-132749.ips
+/var/mobile/Library/Logs/CrashReporter/RemindersWidget-2026-11-09-234252.ips
+/var/mobile/Library/Logs/CrashReporter/ReportCrash-2024-05-31-134030.985.ips
+/var/mobile/Library/Logs/CrashReporter/ReportCrash-2024-05-31-134101.ips
+/var/mobile/Library/Logs/CrashReporter/ReportCrash-2024-06-01-115858.ips
+/var/mobile/Library/Logs/CrashReporter/Roblox-2020-12-21-120452.ips
+/var/mobile/Library/Logs/CrashReporter/ServerFileProvider-2026-11-08-114958.ips
+/var/mobile/Library/Logs/CrashReporter/ServerFileProvider-2026-11-08-115001.ips
+/var/mobile/Library/Logs/CrashReporter/ServerFileProvider-2026-11-08-115004.ips
+/var/mobile/Library/Logs/CrashReporter/ServerFileProvider-2026-11-09-114320.ips
+/var/mobile/Library/Logs/CrashReporter/ServerFileProvider-2026-11-09-114324.ips
+/var/mobile/Library/Logs/CrashReporter/ServerFileProvider-2026-11-09-114332.ips
+/var/mobile/Library/Logs/CrashReporter/Spotify-2020-12-25-015657.ips
+/var/mobile/Library/Logs/CrashReporter/Spotify-2021-07-09-201858.ips
+/var/mobile/Library/Logs/CrashReporter/Spotify-2023-08-04-094233.ips
+/var/mobile/Library/Logs/CrashReporter/Spotify-2024-03-28-163106.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-164748.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-165103.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-171707.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-173144.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-181149.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-181153.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-181701.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-232228.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-29-234300.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-001234.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-001425.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-002603.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-002610.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075213.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075220.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075300.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075623.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075626.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075659.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075701.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-075846.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-150624.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-150830.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-192028.ips
+/var/mobile/Library/Logs/CrashReporter/Telegram-2020-06-30-192208.ips
+/var/mobile/Library/Logs/CrashReporter/Twitter-2024-03-28-162914.ips
+/var/mobile/Library/Logs/CrashReporter/aggregated-2020-12-03-105415.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-07-28-110231.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-07-28-120308.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-07-29-161650.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-07-31-115121.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-03-121030.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-03-131106.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-03-141141.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-04-151244.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-18-123239.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-18-133315.ips
+/var/mobile/Library/Logs/CrashReporter/backupd-2020-12-18-143350.ips
+/var/mobile/Library/Logs/CrashReporter/cloudd-2024-05-31-134030.ips
+/var/mobile/Library/Logs/CrashReporter/cloudd-2026-07-13-050800.ips
+/var/mobile/Library/Logs/CrashReporter/collegegirlsteam-2020-12-21-130400.ips
+/var/mobile/Library/Logs/CrashReporter/com.apple.WebKit.WebContent-2026-11-07-234829.ips
+/var/mobile/Library/Logs/CrashReporter/com.apple.WebKit.WebContent-2026-11-07-234837.ips
+/var/mobile/Library/Logs/CrashReporter/com.apple.WebKit.WebContent-2026-11-07-234857.ips
+/var/mobile/Library/Logs/CrashReporter/com.apple.WebKit.WebContent-2026-11-07-234902.ips
+/var/mobile/Library/Logs/CrashReporter/com.apple.WebKit.WebContent-2026-11-07-234909.ips
+/var/mobile/Library/Logs/CrashReporter/kbd-2020-12-21-120349.ips
+/var/mobile/Library/Logs/CrashReporter/kbd-2020-12-21-120353.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2020-06-29-173106.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2020-12-21-114948.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-200251.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-200350.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201211.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201219.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201228.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201237.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201246.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201255.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201304.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201313.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201322.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201331.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201340.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201349.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201358.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201407.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201416.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201425.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201434.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201443.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201452.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201501.ips
+/var/mobile/Library/Logs/CrashReporter/mediaserverd-2021-01-16-201551.ips
+/var/mobile/Library/Logs/CrashReporter/nsurlsessiond-2021-07-08-235608.ips
+/var/mobile/Library/Logs/CrashReporter/panic-2015-11-03-113612.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114851.286.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114851.287.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114851.288.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114851.290.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114851.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114854.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114855.088.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114855.117.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114855.817.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114855.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114856.669.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114856.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114857.512.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114857.525.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114857.781.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114857.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114858.208.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114858.418.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114858.651.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114858.876.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114858.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114859.351.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114859.521.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114859.663.ips
+/var/mobile/Library/Logs/CrashReporter/racoon-2026-11-08-114859.ips
+/var/mobile/Library/Logs/CrashReporter/recentsd-2024-06-01-123216.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+MobileCal-2020-12-25-020332.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+MobileCal-2021-01-19-140715.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+MobileCal-2022-07-02-004603.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+MobileMail-2024-03-27-225118.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+MobileSlideShow-2020-06-29-182535.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+backboardd-2022-09-06-211407.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+backboardd-2022-09-06-211607.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+backboardd-2023-12-03-132411.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+backboardd-2024-12-17-142821.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+backboardd-2024-12-17-143021.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+recentsd-2020-06-29-184915.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+recentsd-2020-12-21-130542.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+timed-2024-04-06-200022.ips
+/var/mobile/Library/Logs/CrashReporter/stacks+timed-2024-04-06-211206.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2020-12-21-134237.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211402.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211403.938.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211403.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211404.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211406.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211409.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211416.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211419.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211423.938.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211423.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211429.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211603.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211604.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211606.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211609.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211620.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211624.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-06-211630.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2022-09-07-165235.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132207.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132208.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132209.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132211.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132219.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132220.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132227.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132231.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132407.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132409.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132412.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132421.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132427.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2023-12-03-132432.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-06-04-162530.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-06-06-133245.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-06-06-133327.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142817.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142818.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142819.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142822.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142830.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142833.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142836.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142839.693.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142839.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142843.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-142847.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-143017.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-143019.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-143024.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-143033.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-143037.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2024-12-17-143048.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2025-07-07-034746.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2025-07-07-034751.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2025-07-09-065717.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2025-07-09-065721.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2025-07-09-065808.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2025-07-09-065815.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2026-07-05-110909.ips
+/var/mobile/Library/Logs/CrashReporter/stacks-2026-07-05-110918.ips
+=== FIND STATUS/LOGS APP ===
+-rw-r--r--  1 mobile    wheel   792 Nov 10 00:01 pocketjs.status
+=== DONE ===

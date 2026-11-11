@@ -1,0 +1,45 @@
+===PS===
+mobile          1094  35.8  3.8   644156  19344   ??  Ss    9:48AM   0:33.44 /Applications/PocketJSiPad2.app/PocketJSiPad2
+===STATUS_PATHS===
+-rw-r--r-- 1 mobile wheel 626 Nov  9 09:49 /private/var/tmp/pocketjs.status
+-rw-r--r-- 1 mobile wheel 626 Nov  9 09:49 /tmp/pocketjs.status
+-rw-r--r-- 1 mobile wheel 626 Nov  9 09:49 /var/tmp/pocketjs.status
+===STATUS===
+schema=3
+build_id=28555415e9c35a4143988c8930d252c7
+state=running
+pid=1094
+written_at=1794235775
+heartbeat=100
+boot_stage=running
+image_slide=0x6f000
+js_bytes=225819
+pak_bytes=1035728
+error_view=none
+guest_frames=4787
+touch_sequences=26
+completed_touch_sequences=25
+touch_max_contacts=2
+uikit_touch_events=61
+touch_down=0
+last_touch_x=332
+last_touch_y=281
+last_touch_hit=1049091
+action_name=semana.anterior
+action_value=0
+action_sequence=2
+renderer=gles1
+clock=displaylink
+raster_density=1
+drawable_width=1024
+drawable_height=768
+frame_us=774
+submit_us=9023
+present_us=9199
+window_frames=60
+window_us=1000294
+svc=absent
+error=
+===EXE===
+-rwxr-xr-x 1 root admin 3840800 Nov  9 08:42 /Applications/PocketJSiPad2.app/PocketJSiPad2
+STATUS_DONE

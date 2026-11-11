@@ -1,0 +1,7 @@
+OK_SSH
+Darwin iPad-de-Pc 15.6.0 Darwin Kernel Version 15.6.0: Fri Aug 19 10:37:54 PDT 2016; root:xnu-3248.61.1~1/RELEASE_ARM_S5L8940X iPad2,1 arm K93AP Darwin
+-rw-r--r-- 1 root   admin    2149 Nov  8 22:09 /Applications/PocketJSiPad2.app/Info.plist
+-rwxr-xr-x 1 root   admin 4587184 Nov  8 22:09 /Applications/PocketJSiPad2.app/PocketJSiPad2
+-rw-r--r-- 1 mobile wheel     532 Nov  8 22:10 /private/var/tmp/pocketjs.status
+  PID STAT    RSS COMMAND
+  787 Ss     3712 /Applications/PocketJSiPad2.app/PocketJSiPad2

@@ -1,0 +1,4 @@
+﻿PREPARADO — America/Guayaquil 2026-11-09 ~06:34
+Mac offline: status vivo no releído. Encargo+evidencia listos.
+LINEA (157):
+Lee Encargo toques sin efecto.txt y Evidencia toques sin efecto; añade onPress navegación semana/Hoy (toques ya llegan; UI era solo lectura); sin tocar iPad.

@@ -1,0 +1,30 @@
+Encargo cierre inesperado N4g
+=============================
+Fecha: 2026-11-09 (America/Guayaquil). Evidencia en «Evidencia cierre N4g\».
+NO instalar ni tocar iPad/Mac salvo simbolizar en el Mac si hace falta.
+NO tocar firma.ts, empaquetar.ts, toolchain.json ni secretos.
+Si la causa esta en host.c / runtime.c / arranque.h: EXPLICA el diagnostico en Resultado.md y espera; solo cambia host si Joel lo autoriza en esa ventana. Prefiere arreglos en app/guest si bastan.
+
+Que paso (verificado, no solo declarado)
+- Build N4g (Fase 4i) instalado ~10:34. IPA b965835d… exe 52331620… arm_v7.
+- A las 12:23:29 America/Guayaquil el proceso PocketJSiPad2 [232] cayo con EXC_BAD_ACCESS (SIGSEGV) KERN_INVALID_ADDRESS at 0x00000001 en el hilo principal.
+- pocketjs.status escrito a las 12:23:27: state=running, error vacio, gles1 ~60 fps, action_name=calendario.cerrar, action_sequence=6, last_touch~(970,29). Luego la app ya no esta en ps (status quedo obsoleto).
+- Hay un crash hermano a las 06:31:27 (build anterior, otro UUID) con la MISMA excepcion y los MISMOS offsets de archivo: la ruta relativa es estable.
+
+Evidencia (lee estos archivos; nombres con espacios)
+1) Crash PocketJSiPad2 2026-11-09 122330.ips
+2) Crash PocketJSiPad2 2026-11-09 063127.ips
+3) pocketjs.status 2026-11-09 1223.txt
+4) Simbolizacion desde IPS.txt (offsets; completa con atos/nm en el Mac si puedes)
+
+Offsets clave del crash 12:23 (load 0xc8000, UUID 6110d6955fb130899fd1116e0edc376b):
+  +91792 (0x16690), +41972 (0xa3f4), +104612 (0x198a4), +195808 (0x2fce0), +193920 (0x2f580), +218720 (0x35660), …
+
+Pedido
+1) Simboliza el backtrace N4g (atos -arch armv7 -l 0xc8000 o nm -n). Identifica funciones (host touch / GL / QuickJS / UIKit bridge).
+2) Determina que accion lo dispara: en particular cerrar el selector Mes (reportAppAction calendario.cerrar), cerrar el modal de detalle (evento.cerrar / toque fuera), u otra. Reproduce en el arnes de toques si es posible; si solo falla en dispositivo, documenta la secuencia minima.
+3) Corrige la causa raiz con prueba de regresion (idealmente e2e de abrir Mes → cerrar con × y con scrim; idem detalle de evento). Mantener suite en verde (hoy 284 en Windows tras Fase5 en el arbol; este encargo es del binario N4g/4i — no mezcles el despliegue Fase5).
+4) No tocar firma ni toolchain. Cambio de host solo tras explicar y con permiso.
+5) Entregar: Resultado.md seccion «Cierre inesperado N4g», parches, tests nuevos/actualizados, TRANSFERENCIA.json si cambian archivos, informe final. Sin secretos.
+
+Fuera de alcance: OAuth/Google/Vercel, reinstalar iPad sin revision humana, bypassear el crash.
