@@ -16,6 +16,19 @@ export function categoriaDe(e) {
   return e.categoria === undefined ? "personal" : e.categoria;
 }
 
+/**
+ * Calendarios (Fase 5 «calendarios reales»): cada evento real llega de uno de los tres y su COLOR es el del
+ * calendario. Los ficticios no traen calendario: se deduce de su categoría (clases → utm; trabajo y
+ * audiencias → despacho; personal → personal), así el modo de prueba se ve como el real.
+ */
+export const CALENDARIOS = ["utm", "despacho", "personal"];
+const CALENDARIO_DE_CATEGORIA = { clases: "utm", trabajo: "despacho", audiencias: "despacho", personal: "personal" };
+
+/** Calendario efectivo de un evento validado. */
+export function calendarioDe(e) {
+  return e.calendario !== undefined ? e.calendario : CALENDARIO_DE_CATEGORIA[categoriaDe(e)];
+}
+
 /** Campos de texto opcionales (Fase 4i): calendarId, ubicacion, descripcion, colorId de Google. */
 export const CAMPOS_TEXTO_OPCIONALES = ["calendarId", "ubicacion", "descripcion", "colorId"];
 
@@ -32,6 +45,7 @@ export function validarEvento(e, opciones = {}) {
   if (typeof e.id !== "string" || !e.id) throw new TypeError("evento sin id");
   if (typeof e.titulo !== "string" || !e.titulo.trim()) throw new TypeError("evento sin título: " + e.id);
   if (e.categoria !== undefined && CATEGORIAS.indexOf(e.categoria) < 0) throw new RangeError("categoría desconocida: " + e.id);
+  if (e.calendario !== undefined && CALENDARIOS.indexOf(e.calendario) < 0) throw new RangeError("calendario desconocido: " + e.id);
   // Fase 4i: campos opcionales preparados para Google Calendar (solo lectura, Fase 5). Se aceptan
   // sin exigirlos; si están, deben tener el tipo correcto.
   for (const campo of CAMPOS_TEXTO_OPCIONALES) {

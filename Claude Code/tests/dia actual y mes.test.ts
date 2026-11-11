@@ -89,7 +89,7 @@ describe("panel del día actual sobre el bundle compilado: 0, pocos y muchos eve
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
   // Respuesta del contrato SIN eventos (misma ventana que la fixture «muchos»): todo ficticio.
   const vacia = join(dir, "respuesta-vacia.json");
-  writeFileSync(vacia, JSON.stringify({ version: 1, zona: "America/Guayaquil", desde: "2026-10-19", hasta: "2027-01-06", generadoMs: 1794222000000, eventos: [] }));
+  writeFileSync(vacia, JSON.stringify({ version: 2, zona: "America/Guayaquil", desde: "2026-10-19", hasta: "2027-01-06", generado: "2026-11-09T07:00:00-05:00", fallidos: [], avisos: 0, eventos: [] }));
 
   test("0 eventos: «Sin eventos hoy», sin lista ni pista", () => {
     const s = arnes(LUNES_9, [], { respuesta: vacia, status: 200, retraso: 0, backend });
@@ -109,7 +109,7 @@ describe("panel del día actual sobre el bundle compilado: 0, pocos y muchos eve
   }, 60000);
 
   test("muchos (14): pista «Desliza: 8 más abajo»; arrastrar la revela entera; el panel no cambia al navegar días", () => {
-    const http = { respuesta: r("tests/fixtures/respuesta-muchos-v1.json"), status: 200, retraso: 0, backend };
+    const http = { respuesta: r("tests/fixtures/respuesta-muchos-v2.json"), status: 200, retraso: 0, backend };
     const s = arnes(LUNES_9, ["~Evento 03:-300", "Siguiente »", "Siguiente »", "« Anterior"], http);
     expect(panel(s.textosIniciales).at(-1)).toBe("Desliza: 8 más abajo");
     const abajo = panel(s.pasos[0]!.textos);
@@ -195,7 +195,7 @@ describe("giro de 180° en horizontal (host.c, opción A; comprobación estátic
   test("status informa orientation y orientation_turns; el parche está regenerado", () => {
     const w = cuerpo(host, "static void write_acceptance_record(void) {");
     expect(w).toContain(String.raw`"orientation=%d\norientation_turns=%lu\n"`);
-    expect(w).toMatch(/g_http_last_success,\n\s+g_device_orientation,\n\s+g_orientation_turns,\n\s+POCKET_SVC_STATE_NAME\(\),/);
+    expect(w).toMatch(/g_http_last_success,\n\s+last_sync,\n\s+g_cache_state,\n\s+g_cache_bytes,\n\s+g_device_orientation,\n\s+g_orientation_turns,\n\s+POCKET_SVC_STATE_NAME\(\),/);
     for (const l of ["+static void follow_landscape_orientation(int force) {", "+static void apply_landscape_turn(int device_orientation) {", "+  follow_landscape_orientation(0); /* FORK ipad2-ios9 (Fase 4l) */"]) {
       expect(parche).toContain(l);
     }

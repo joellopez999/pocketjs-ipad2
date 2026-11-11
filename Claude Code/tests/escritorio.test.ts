@@ -151,8 +151,8 @@ describe("detalle de evento (modelo)", () => {
     const d = detalleEvento(l, "g-equipo~2026-11-09")!;
     expect(d).toMatchObject({
       titulo: "[F] Reunión de equipo",
-      categoria: "trabajo",
-      nombreCategoria: "Trabajo",
+      categoria: "despacho", // Fase 5 «calendarios reales»: color y nombre del calendario
+      nombreCategoria: "Despacho",
       fecha: ["lunes 9 de noviembre de 2026"],
       horario: "11:00 – 12:00",
       duracion: "1 h",
@@ -371,7 +371,7 @@ describe("toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (ar
     const [abrir, titulo, rotulo, fuera] = s.pasos;
     expect(ultima(abrir!)).toEqual(["evento.abrir", 1]);
     expect(abrir!.nodos).toBeLessThanOrEqual(460); // Fase 4j: base (~380, con el mes fijo) + detalle (~60); en la 4i, 231
-    for (const t of ["Trabajo", "[F] Reunión de equipo", "Fecha", "lunes 9 de noviembre de 2026", "Hora", "11:00 – 12:00", "Duración", "1 h", "Lugar", "Sala 2, edificio imaginario", "Notas", "Participantes", "Ana Ficticia, Luis Inventado, Marta Personaje", "Calendario: ficticio-trabajo"]) {
+    for (const t of ["Despacho", "[F] Reunión de equipo", "Fecha", "lunes 9 de noviembre de 2026", "Hora", "11:00 – 12:00", "Duración", "1 h", "Lugar", "Sala 2, edificio imaginario", "Notas", "Participantes", "Ana Ficticia, Luis Inventado, Marta Personaje", "Calendario: ficticio-trabajo"]) {
       expect(abrir!.textos).toContain(t);
     }
     for (const p of [titulo!, rotulo!]) {

@@ -22,7 +22,8 @@ export function prepararArnes() {
   }, 120000);
   afterAll(() => { if (estado.dir) rmSync(estado.dir, { recursive: true, force: true }); });
   /** `http` (Fase 5): host de red simulado; ver tests/ayudas/arnes-toques.ts. */
-  return (ms: number, toques: string[], http?: { respuesta: string | null; status: number; retraso: number; backend: unknown }) => {
+  /** Fase 5 «calendarios reales»: `cacheDisco` = ruta del texto inicial de la caché en disco simulada (o null: vacía). */
+  return (ms: number, toques: string[], http?: { respuesta: string | null; status: number; retraso: number; backend: unknown; cacheDisco?: string | null }) => {
     const args = [process.execPath, "--no-env-file", "--no-install", r("tests/ayudas/arnes-toques.ts"), estado.js, estado.pak, String(ms), toques.join(",")];
     if (http) args.push(JSON.stringify(http));
     const p = Bun.spawnSync(args, { cwd: RAIZ });
@@ -34,6 +35,7 @@ export function prepararArnes() {
       ops: string[];
       nodos: number;
       http: { url: string; cabeceras: string }[];
+      cacheEscrito: string | null;
     };
   };
 }

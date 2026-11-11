@@ -11,7 +11,7 @@
 // Límites de texto con la misma estimación de 0,55 em por carácter que modelo.js. Altos de línea: los del atlas
 // horneado (LINEA).
 import { claveCivilDe, numeroDeClave, claveDeNumero, numeroDia, diaSemanaDeNumero, fechaDeNumero, semanaISO, MIN } from "../core/civil.js";
-import { agendaDias, agendaTresDias, eventosDelDia, categoriaDe } from "../core/eventos.js";
+import { agendaDias, agendaTresDias, eventosDelDia, calendarioDe } from "../core/eventos.js";
 import { DIAS, MESES, TEXTOS, INICIALES_DIAS, mayuscula, horaCorta, fechaCompleta, rangoDias, mesAnioDias, mesAnio, duracionTexto } from "../core/es.js";
 import { envolver, maxCaracteres } from "./escena.js";
 import { apilar } from "./desplazamiento.js";
@@ -49,7 +49,8 @@ export const DISENO_ESCRITORIO = {
   celdaMesAlto: 38,
 };
 
-const NOMBRES_CATEGORIA = { trabajo: "Trabajo", clases: "Clases", audiencias: "Audiencias", personal: "Personal" };
+// Fase 5 «calendarios reales»: el color y el nombre del detalle son los del CALENDARIO (utm, despacho, personal).
+const NOMBRES_CATEGORIA = { utm: "UTM", despacho: "Despacho", personal: "Personal" };
 
 // Fila del panel de hoy (Fase 4l): 328 − p-4 (32) − pulgar 8 − px-2 (16) − barra 4 − gap 8 − hora 44 − gap 8 = 208 px
 // a text-sm (14 px) → 27 car.; sin hora (todo el día) 208 + 52 = 260 px → 33 car. Una sola línea.
@@ -110,7 +111,7 @@ export function panelHoy(eventos, hoy, cubierto = true) {
     items: d.items.map((it, i) => ({
       id: it.evento.id,
       todoElDia: it.todoElDia,
-      categoria: categoriaDe(it.evento),
+      categoria: calendarioDe(it.evento),
       hora: it.todoElDia ? "" : it.continuaAntes ? "…" : horaCorta(it.desdeMs),
       linea: envolver(sinMarca(it.evento.titulo), it.todoElDia ? CAR.hoyTodoDia : CAR.hoy, 1)[0] || "",
       top: pila.tops[i],
@@ -166,7 +167,7 @@ export function modeloEscritorio(ms, eventos, dias = 0, eventosHoy = eventos, ho
         items: d.items.map((it, i) => ({
           id: it.evento.id,
           todoElDia: it.todoElDia,
-          categoria: categoriaDe(it.evento),
+          categoria: calendarioDe(it.evento),
           etiqueta: etiquetaHora(it),
           lineas: lineas[i],
           top: pila.tops[i],
@@ -189,7 +190,7 @@ const ultimoDia = (e) => claveDeNumero(numeroDeClave(e.finExclusivo) - 1);
 export function detalleEvento(eventos, id) {
   const e = eventos.find((x) => x.id === id);
   if (!e) return null;
-  const categoria = categoriaDe(e);
+  const categoria = calendarioDe(e);
   let fecha, horario, minutos;
   if (e.todoElDia) {
     const dias = numeroDeClave(e.finExclusivo) - numeroDeClave(e.inicio);
@@ -296,7 +297,7 @@ export function cuadriculaMes(anio, mes) {
 export function puntoDelDia(eventos, clave) {
   const cuenta = {};
   for (const it of eventosDelDia(eventos, clave)) {
-    const k = categoriaDe(it.evento);
+    const k = calendarioDe(it.evento);
     cuenta[k] = (cuenta[k] || 0) + 1;
   }
   const orden = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]);

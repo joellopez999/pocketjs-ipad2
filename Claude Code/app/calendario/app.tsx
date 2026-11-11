@@ -23,6 +23,11 @@
 //   sincronización en el pie. Sin `globalThis.http` + `__CALENDARIO_BACKEND` (lo instala el host desde
 //   «red host Fase5» solo con archivo de configuración) la app usa ficticios y el indicador lo dice.
 //
+// FASE 5 «calendarios reales» (2026-11-11): tres calendarios (UTM, despacho, personal) del backend v2, un color
+//   por calendario y su leyenda en el pie; caché en DISCO del host (globalThis.cacheCalendario) para ver lo
+//   último sin conexión («Sin conexión, datos de HH:MM»); refresco al abrir, al volver a primer plano, al
+//   cambiar de mes y cada 15 min; ventana = mes mostrado ± 1 mes. Con configuración nunca hay ficticios.
+//
 // FASE 4j (2026-11-09): nuevo diseño (esquema con medidas en Resultado.md, «Nuevo diseño Fase 4j»).
 //   - Cabecera de 80 px: mes/año + rango/relativa a la izquierda, píldoras de 44 px, HORA text-5xl a la derecha.
 //   - Panel izquierdo: MES FIJO (antes, selector flotante «Mes») y los 3 días SIGUIENTES a los visibles
@@ -66,14 +71,14 @@ import { reportAppAction } from "@pocketjs/framework/host";
 import { crearReloj } from "../../src/core/reloj.js";
 import { claveCivilDe, claveDeNumero, numeroDeClave } from "../../src/core/civil.js";
 import { ficticiosParaRango } from "../../src/data/ficticios.js";
-import { crearFuente, detectarHttp, leerConfig } from "../../src/data/fuente.js";
+import { crearFuente, detectarAlmacen, detectarHttp, leerConfig } from "../../src/data/fuente.js";
 import type { Fuente } from "../../src/data/fuente.js";
 import { DIAS_CONSULTA, cubre, ventanaConsulta } from "../../src/data/contrato.js";
 import { modeloSinHora } from "../../src/ui/modelo.js";
 import { modeloEscritorio, detalleEvento, modeloMes, mesMostrado, cuadriculaMes, valorMes, deslizarMes, DISENO_ESCRITORIO as D } from "../../src/ui/escritorio.js";
 import { ACCIONES, ACCIONES_PANEL, LIMITE_MESES, navegar, claveInicio, diasHasta } from "../../src/ui/navegacion.js";
 import type { AccionNavegacion } from "../../src/ui/navegacion.js";
-import { CLASES as C, CATEGORIAS_TEMA, ORDEN_CATEGORIAS, TEXTO_TODO_DIA, temaCategoria } from "../../src/ui/tema.ts";
+import { CLASES as C, CALENDARIOS_TEMA, ORDEN_CALENDARIOS, TEXTO_TODO_DIA, temaCategoria } from "../../src/ui/tema.ts";
 import type { VistaError } from "../../src/ui/modelo.js";
 import type { Escritorio, ColumnaDia, PanelHoy, Renglon } from "../../src/ui/escritorio.js";
 
@@ -278,13 +283,16 @@ export default function Calendario() {
 
   // --- fuente de eventos (Fase 5): remota → caché → ficticios ---
   // Sin API de red del host (o sin archivo de configuración) la fuente es FICTICIOS y tick() no hace nada.
-  const fuente = crearFuente({ http: detectarHttp(), config: leerConfig(), ficticios: ficticiosParaRango });
+  const fuente = crearFuente({ http: detectarHttp(), config: leerConfig(), ficticios: ficticiosParaRango, almacen: detectarAlmacen() });
   const [version, setVersion] = createSignal(0);
   const ventana = () => {
     const hoy = claveCivilDe(ms());
     const m = mostrado();
-    return ventanaConsulta(hoy, claveInicio(hoy, dias()), cuadriculaMes(m.anio, m.mes));
+    return ventanaConsulta(hoy, claveInicio(hoy, dias()), m, cuadriculaMes(m.anio, m.mes));
   };
+  // Fase 5 «calendarios reales»: cambiar de mes (« », deslizar, Hoy, o navegar días a otro mes) refresca.
+  const mesClave = createMemo(() => mostrado().anio * 100 + mostrado().mes);
+  createEffect(on(mesClave, () => fuente.refrescar(), { defer: true }));
   if (fuente.remota) {
     onFrame(() => {
       try {
@@ -476,11 +484,11 @@ export default function Calendario() {
                 <Text class={sync().modo === "error" || sync().modo === "copia" ? C.syncTextoError : C.syncTexto}>{sync().texto}</Text>
               </View>
               <View class={C.leyenda}>
-                <For each={ORDEN_CATEGORIAS}>
+                <For each={ORDEN_CALENDARIOS}>
                   {(k) => (
                     <View class={C.leyendaItem}>
-                      <View class={CATEGORIAS_TEMA[k].muestra} />
-                      <Text class={C.leyendaTexto}>{CATEGORIAS_TEMA[k].nombre}</Text>
+                      <View class={CALENDARIOS_TEMA[k].muestra} />
+                      <Text class={C.leyendaTexto}>{CALENDARIOS_TEMA[k].nombre}</Text>
                     </View>
                   )}
                 </For>

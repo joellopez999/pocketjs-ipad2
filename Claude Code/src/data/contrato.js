@@ -1,49 +1,54 @@
-// Contrato JSON backend → iPad (Fase 5, Google Calendar UTM en SOLO LECTURA). Puro: sin red, sin PocketJS.
-// Documentado en docs/CONTRATO_BACKEND_CALENDARIO.md. El iPad NUNCA habla con Google: pide
+// Contrato JSON backend → iPad, v2 (Fase 5 «calendarios reales»: UTM, despacho y personal, SOLO LECTURA).
+// Puro: sin red, sin PocketJS. Documentado en docs/CONTRATO_BACKEND_CALENDARIO.md. El iPad NUNCA habla con
+// Google: pide
 //   GET <url>?desde=YYYY-MM-DD&hasta=YYYY-MM-DD      (hasta EXCLUSIVO, días civiles de America/Guayaquil)
-//   Authorization: Bearer <token iPad→backend>       (opaco y rotativo; NO es un token de Google)
+//   Authorization: Bearer <clave del iPad>           (la pone el HOST desde su archivo de configuración)
 // y recibe
-//   { "version": 1, "zona": "America/Guayaquil", "desde": "...", "hasta": "...", "generadoMs": n,
-//     "eventos": [ { id, calendarId, titulo, todoElDia, inicio+finExclusivo | inicioMs+finMs,
-//                    categoria?, colorId?, ubicacion?, descripcion?, participantes?[] } ] }
-// Los campos del evento son los del modelo 4i (src/core/eventos.js), así que aquí solo se sanea: glifos
-// horneados, longitudes máximas, marca origen:"remoto". Un evento inválido se DESCARTA (se cuenta) en vez
-// de tumbar toda la sincronización; una respuesta con otra versión, zona o forma se rechaza entera.
-import { numeroDeClave, claveDeNumero } from "../core/civil.js";
-import { CATEGORIAS, CAMPOS_TEXTO_OPCIONALES, validarEvento } from "../core/eventos.js";
+//   { "version": 2, "zona": "America/Guayaquil", "desde", "hasta", "generado": RFC 3339, "fallidos": [cal],
+//     "avisos": n, "eventos": [ { id, calendario, titulo, inicio, fin, todoElDia, lugar?, descripcion? } ] }
+//   con hora: inicio/fin RFC 3339 con desfase; todo el día: "AAAA-MM-DD" con fin EXCLUSIVO.
+// Aquí se pasa al modelo 4i (src/core/eventos.js) y se sanea: glifos horneados, longitudes máximas, marca
+// origen:"remoto". Un evento inválido se DESCARTA (se cuenta) en vez de tumbar toda la sincronización; una
+// respuesta con otra versión, zona o forma se rechaza entera.
+import { numeroDeClave, claveDeNumero, numeroDia } from "../core/civil.js";
+import { CALENDARIOS, validarEvento } from "../core/eventos.js";
 
-export const VERSION_CONTRATO = 1;
+export const VERSION_CONTRATO = 2;
 export const ZONA_CONTRATO = "America/Guayaquil";
 
-/** Ventana pedida al backend: desde 7 días antes de lo visible hasta 30 días después (encargo Fase 5). */
-export const VENTANA = { antes: 7, despues: 30, maxDias: 120 };
+/** Tope de la ventana pedida al backend, en días (lo comprueban el backend y normalizarRespuesta). */
+export const VENTANA = { maxDias: 120 };
 
 /** Días que la app lee de UNA lista desde el primer día visible: 3 visibles + 3 siguientes (Fase 4j). */
 export const DIAS_CONSULTA = 6;
 
 /** Topes de saneado: protegen la memoria de QuickJS en el iPad 2 y el presupuesto de nodos. */
-export const TOPES = { eventos: 600, titulo: 200, ubicacion: 200, descripcion: 1000, participantes: 30, participante: 80, id: 256 };
+// La descripción llega ya recortada a 200 por el backend v2; aquí el tope es solo defensivo.
+export const TOPES = { eventos: 1500, titulo: 200, ubicacion: 200, descripcion: 1000, id: 64 };
 
 /**
- * Ventana de consulta [desde, hasta) en claves civiles: cubre los 3 días visibles y los 3 SIGUIENTES
- * (panel izquierdo, Fase 4j), la cuadrícula del mes fijo si se pasa ({ inicio, dias }) y, si cabe en
- * VENTANA.maxDias, también hoy. Si la vista está tan lejos de hoy que no cabe, hoy se queda fuera.
+ * Ventana de consulta [desde, hasta) en claves civiles (Fase 5 calendarios reales): el MES MOSTRADO ± 1 mes
+ * (del día 1 del mes anterior al último día del siguiente), más los 3 días centrales y hoy. Si la unión no
+ * cabe en VENTANA.maxDias se prueba, por orden: mes ± 1 + días centrales; cuadrícula del mes + días
+ * centrales; solo la cuadrícula (lo que se ve en el panel manda).
+ * @param {string} hoy  @param {string} inicioVista primer día central
+ * @param {{ anio: number, mes: number }} mes   mes mostrado
+ * @param {{ inicio: string, dias: number }} [cuadricula]  cuadrícula de 42 días del mes mostrado
  */
-export function ventanaConsulta(hoy, inicioVista, cuadricula) {
-  let a = numeroDeClave(inicioVista);
-  let b = a + DIAS_CONSULTA;
-  if (cuadricula) {
-    a = Math.min(a, numeroDeClave(cuadricula.inicio));
-    b = Math.max(b, numeroDeClave(cuadricula.inicio) + cuadricula.dias);
-  }
+export function ventanaConsulta(hoy, inicioVista, mes, cuadricula) {
+  const antes = mes.mes === 1 ? numeroDia(mes.anio - 1, 12, 1) : numeroDia(mes.anio, mes.mes - 1, 1);
+  const despues = mes.mes >= 11 ? numeroDia(mes.anio + 1, mes.mes - 10, 1) : numeroDia(mes.anio, mes.mes + 2, 1);
+  const v = numeroDeClave(inicioVista);
   const h = numeroDeClave(hoy);
-  const a2 = Math.min(a, h);
-  const b2 = Math.max(b, h + 1);
-  if (b2 - a2 + VENTANA.antes + VENTANA.despues <= VENTANA.maxDias) {
-    a = a2;
-    b = b2;
-  }
-  return { desde: claveDeNumero(a - VENTANA.antes), hasta: claveDeNumero(b + VENTANA.despues) };
+  const g = cuadricula ? [numeroDeClave(cuadricula.inicio), numeroDeClave(cuadricula.inicio) + cuadricula.dias] : [antes, despues];
+  const opciones = [
+    [Math.min(antes, g[0], v, h), Math.max(despues, g[1], v + 3, h + 1)],
+    [Math.min(antes, g[0], v), Math.max(despues, g[1], v + 3)],
+    [Math.min(g[0], v), Math.max(g[1], v + 3)],
+    g,
+  ];
+  for (const [a, b] of opciones) if (b - a <= VENTANA.maxDias) return { desde: claveDeNumero(a), hasta: claveDeNumero(b) };
+  return { desde: claveDeNumero(g[0]), hasta: claveDeNumero(g[0] + Math.min(VENTANA.maxDias, g[1] - g[0])) };
 }
 
 /** ¿La ventana `cubierta` contiene por completo a [desde, hasta)? */
@@ -77,44 +82,47 @@ export function aGlifos(texto) {
 
 const recorta = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 
-/** Un evento del contrato → evento del modelo (origen:"remoto"), o lanza si no es válido. */
+/** RFC 3339 con desfase ("2026-11-11T09:30:00-05:00", "…Z") → instante UTC (ms); NaN si no encaja. */
+export function instanteRfc3339(t) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|([+-])(\d{2}):(\d{2}))$/.exec(String(t));
+  if (!m) return NaN;
+  const base = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+  const desfase = m[7] === "Z" ? 0 : (m[8] === "-" ? -1 : 1) * (+m[9] * 60 + +m[10]);
+  return base - desfase * 60000;
+}
+
+/** Un evento del contrato v2 → evento del modelo (origen:"remoto"), o lanza si no es válido. */
 export function normalizarEvento(x) {
   if (!x || typeof x !== "object") throw new TypeError("evento remoto inválido");
   if (typeof x.id !== "string" || !x.id || x.id.length > TOPES.id) throw new TypeError("evento remoto sin id válido");
+  if (CALENDARIOS.indexOf(x.calendario) < 0) throw new RangeError("calendario desconocido: " + x.id);
   const titulo = typeof x.titulo === "string" ? recorta(aGlifos(x.titulo), TOPES.titulo) : "";
-  const e = { id: x.id, titulo: titulo || "(Sin título)", origen: "remoto" };
+  const e = { id: x.id, titulo: titulo || "(Sin título)", origen: "remoto", calendario: x.calendario };
   if (x.todoElDia === true) {
     e.todoElDia = true;
     e.inicio = x.inicio;
-    e.finExclusivo = x.finExclusivo;
+    e.finExclusivo = x.fin;
   } else if (x.todoElDia === false) {
     e.todoElDia = false;
-    e.inicioMs = x.inicioMs;
-    e.finMs = x.finMs;
+    e.inicioMs = instanteRfc3339(x.inicio);
+    e.finMs = instanteRfc3339(x.fin);
   } else {
     throw new TypeError("todoElDia debe ser booleano: " + x.id);
   }
-  if (typeof x.categoria === "string" && CATEGORIAS.indexOf(x.categoria) >= 0) e.categoria = x.categoria;
-  for (const campo of CAMPOS_TEXTO_OPCIONALES) {
-    if (typeof x[campo] !== "string") continue;
-    const tope = campo === "descripcion" ? TOPES.descripcion : TOPES.ubicacion;
-    const v = recorta(aGlifos(x[campo]), tope);
-    if (v) e[campo] = v;
+  if (typeof x.lugar === "string") {
+    const v = recorta(aGlifos(x.lugar), TOPES.ubicacion);
+    if (v) e.ubicacion = v;
   }
-  if (Array.isArray(x.participantes)) {
-    const p = x.participantes
-      .filter((s) => typeof s === "string")
-      .map((s) => recorta(aGlifos(s), TOPES.participante))
-      .filter((s) => s.length > 0)
-      .slice(0, TOPES.participantes);
-    if (p.length) e.participantes = p;
+  if (typeof x.descripcion === "string") {
+    const v = recorta(aGlifos(x.descripcion), TOPES.descripcion);
+    if (v) e.descripcion = v;
   }
   return validarEvento(e, { origen: "remoto" });
 }
 
 /**
  * Respuesta completa del backend (objeto ya parseado o texto JSON) → { desde, hasta, generadoMs,
- * eventos, descartados }. Lanza si la respuesta no cumple el contrato.
+ * fallidos, eventos, descartados }. Lanza si la respuesta no cumple el contrato.
  */
 export function normalizarRespuesta(entrada) {
   const r = typeof entrada === "string" ? JSON.parse(entrada) : entrada;
@@ -142,7 +150,8 @@ export function normalizarRespuesta(entrada) {
   return {
     desde: r.desde,
     hasta: r.hasta,
-    generadoMs: Number.isFinite(r.generadoMs) ? r.generadoMs : NaN,
+    generadoMs: instanteRfc3339(r.generado),
+    fallidos: Array.isArray(r.fallidos) ? r.fallidos.filter((c) => CALENDARIOS.indexOf(c) >= 0) : [],
     eventos,
     descartados,
   };

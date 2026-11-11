@@ -1,9 +1,10 @@
 // Tipos de src/ui/escritorio.js para el chequeo TypeScript que hace `pocket compile`.
-import type { Categoria } from "./modelo.js";
+/** Fase 5 «calendarios reales»: el color de cada ítem es el de su calendario. */
+export type Calendario = "utm" | "despacho" | "personal";
 /** Fase 4k: todos los ítems llevan su posición en el lienzo desplazable (px lógicos). */
-export interface ItemDia { id: string; todoElDia: boolean; categoria: Categoria; etiqueta: string; lineas: string[]; top: number; alto: number }
+export interface ItemDia { id: string; todoElDia: boolean; categoria: Calendario; etiqueta: string; lineas: string[]; top: number; alto: number }
 /** Fila del panel del día actual (Fase 4l). */
-export interface ItemHoy { id: string; todoElDia: boolean; categoria: Categoria; hora: string; linea: string; top: number; alto: number }
+export interface ItemHoy { id: string; todoElDia: boolean; categoria: Calendario; hora: string; linea: string; top: number; alto: number }
 export interface PanelHoy { clave: string; titulo: string; vacio: string; total: number; contenido: number; items: ItemHoy[] }
 export interface ColumnaDia { clave: string; diaNombre: string; numero: string; etiqueta: string; esHoy: boolean; total: number; contenido: number; items: ItemDia[] }
 export interface Renglon { key: string; tipo: "titulo" | "rotulo" | "valor" | "cuerpo" | "calendario"; texto: string; top: number; alto: number; x: number; ancho: number }
@@ -24,14 +25,14 @@ export interface Escritorio {
   zona: string;
 }
 export interface DetalleEvento {
-  id: string; titulo: string; tituloLineas: string[]; categoria: Categoria; nombreCategoria: string;
+  id: string; titulo: string; tituloLineas: string[]; categoria: Calendario; nombreCategoria: string;
   fecha: string[]; horario: string; duracion: string; ubicacion: string; descripcionLineas: string[];
   participantes: string[]; participantesLineas: string[]; calendario: string; ubicacionLineas: string[];
   /** Cuerpo desplazable (Fase 4k). */
   renglones: Renglon[]; contenido: number; altoCuerpo: number;
 }
 export interface Mes { anio: number; mes: number }
-export interface CeldaMes { clave: string; numero: string; delMes: boolean; esHoy: boolean; enVista: boolean; punto: "" | "varios" | Categoria }
+export interface CeldaMes { clave: string; numero: string; delMes: boolean; esHoy: boolean; enVista: boolean; punto: "" | "varios" | Calendario }
 export interface ModeloMes { titulo: string; anio: number; mes: number; iniciales: string[]; semanas: { id: string; dias: CeldaMes[] }[] }
 export declare const DISENO_ESCRITORIO: {
   ancho: number; alto: number; densidad: number; cabeceraAlto: number; pieAlto: number; panelAncho: number;
@@ -52,6 +53,6 @@ export declare function detalleEvento(eventos: readonly unknown[], id: string): 
 export declare function mesDe(clave: string): Mes;
 export declare function moverMes(m: Mes, delta: number): Mes;
 export declare function cuadriculaMes(anio: number, mes: number): { inicio: string; dias: number };
-export declare function puntoDelDia(eventos: readonly unknown[], clave: string): "" | "varios" | Categoria;
+export declare function puntoDelDia(eventos: readonly unknown[], clave: string): "" | "varios" | Calendario;
 export declare function modeloMes(hoy: string, m: Mes, eventos: readonly unknown[], inicioVista?: string): ModeloMes;
 export declare function valorMes(m: Mes): number;

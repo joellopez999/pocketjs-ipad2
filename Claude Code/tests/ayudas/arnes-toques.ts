@@ -21,6 +21,8 @@
 // suelta; luego corren 240 fotogramas (4 s a 60 Hz) para que la inercia y el tope elástico asienten. Lo
 // reconocen createGesture (gesture-core.ts) y createScroller (kinetics-core.ts) REALES del bundle.
 // Fase 4l: «↔etiqueta:dx[:dy]» arrastra en HORIZONTAL (deslizamiento del mes fijo).
+// Fase 5 «calendarios reales»: con `cacheDisco` en el JSON de http (texto o null) se instala también la caché en
+// disco SIMULADA del host (globalThis.cacheCalendario); lo que la app escriba sale en `cacheEscrito`.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -64,8 +66,13 @@ const pak = readFileSync(pakRuta);
 g.__pak = pak.buffer.slice(pak.byteOffset, pak.byteOffset + pak.byteLength);
 g.__CALENDARIO_MS_FIJO = Number(msTexto);
 const peticiones: { url: string; cabeceras: string }[] = [];
+let cacheEscrito: string | null = null;
 if (httpTexto) {
-  const cfg = JSON.parse(httpTexto) as { respuesta: string | null; status: number; retraso: number; backend: unknown };
+  const cfg = JSON.parse(httpTexto) as { respuesta: string | null; status: number; retraso: number; backend: unknown; cacheDisco?: string | null };
+  if ("cacheDisco" in cfg) {
+    const inicial = cfg.cacheDisco ? readFileSync(cfg.cacheDisco, "utf8") : null;
+    g.cacheCalendario = { leer: () => inicial, escribir: (t: string) => { cacheEscrito = t; return true; } };
+  }
   const cuerpo = cfg.respuesta ? readFileSync(cfg.respuesta, "utf8") : "";
   const pendientes = new Map<number, number>();
   g.__CALENDARIO_BACKEND = cfg.backend;
@@ -165,4 +172,4 @@ for (const etiqueta of guion ? guion.split(",") : []) {
   frame([p], [id]); frame([p], [id]); frame(); frame();
   pasos.push({ toque: etiqueta, ...estado(), acciones: acciones.slice(), textos: textos(), nodos: nodosMontados() });
 }
-console.log(JSON.stringify({ inicial, textosIniciales, pasos, ops: [...usadas].sort(), nodos: nodosMontados(), http: peticiones }));
+console.log(JSON.stringify({ inicial, textosIniciales, pasos, ops: [...usadas].sort(), nodos: nodosMontados(), http: peticiones, cacheEscrito }));

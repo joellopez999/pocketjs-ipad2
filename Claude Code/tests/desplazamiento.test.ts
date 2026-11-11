@@ -20,7 +20,7 @@ const RAIZ = resolve(import.meta.dir, "..");
 const r = (p: string) => resolve(RAIZ, p);
 const LUNES_9 = Date.UTC(2026, 10, 9, 15, 0); // lunes 9 de noviembre de 2026, 10:00 en Guayaquil
 const HOY = "2026-11-09";
-const MUCHOS = r("tests/fixtures/respuesta-muchos-v1.json");
+const MUCHOS = r("tests/fixtures/respuesta-muchos-v2.json");
 const muchos = () => normalizarRespuesta(readFileSync(MUCHOS, "utf8")).eventos;
 const MIN = 60000;
 
@@ -29,11 +29,13 @@ function diaLleno(clave: string, n: number, pref: string) {
   const [a, m, d] = clave.split("-").map(Number) as [number, number, number];
   const base = Date.UTC(a, m - 1, d, 12, 0); // 07:00 en Guayaquil
   return Array.from({ length: n }, (_, i) => ({
-    id: pref + i, titulo: pref + " " + (i + 1), todoElDia: false, inicioMs: base + i * 40 * MIN, finMs: base + i * 40 * MIN + 30 * MIN, categoria: "trabajo",
+    id: pref + i, titulo: pref + " " + (i + 1), todoElDia: false, inicio: iso(base + i * 40 * MIN), fin: iso(base + i * 40 * MIN + 30 * MIN), calendario: "despacho",
   }));
 }
+/** Instante → RFC 3339 en −05:00 (contrato v2, Fase 5 «calendarios reales»). */
+const iso = (ms: number) => new Date(ms - 5 * 3600000).toISOString().slice(0, 19) + "-05:00";
 const remota = (eventos: unknown[]) =>
-  normalizarRespuesta(JSON.stringify({ version: 1, zona: "America/Guayaquil", desde: "2026-11-01", hasta: "2027-01-31", generadoMs: 1, eventos })).eventos;
+  normalizarRespuesta(JSON.stringify({ version: 2, zona: "America/Guayaquil", desde: "2026-11-01", hasta: "2027-01-31", generado: "2026-11-09T10:00:00-05:00", fallidos: [], avisos: 0, eventos })).eventos;
 
 describe("matemática de desplazamiento (src/ui/desplazamiento.js)", () => {
   test("apilar, máximo y ventana de montaje (viewport ± overscan, referencias conservadas)", () => {
@@ -116,7 +118,7 @@ describe("modelo: se exponen TODOS los eventos (Fase 4k)", () => {
     expect(d.altoCuerpo).toBe(D.detalleCuerpoMax);
     const textos = d.renglones.map((x) => x.texto);
     expect(textos.slice(0, 2)).toEqual(["Sesión larga con notas (ficticia)", "Fecha"]);
-    expect(textos.at(-1)).toBe("Calendario: utm-ficticio-carga");
+    expect(textos.at(-1)).toBe("Fin de las notas."); // Fase 5 v2: sin calendarId ni participantes; las notas cierran el cuerpo
     for (let i = 1; i < d.renglones.length; i++) expect(d.renglones[i]!.top).toBeGreaterThanOrEqual(d.renglones[i - 1]!.top);
     expect(new Set(d.renglones.map((x) => x.key)).size).toBe(d.renglones.length);
     const ult = d.renglones.at(-1)!;
@@ -206,7 +208,7 @@ describe("arrastres sobre el bundle compilado (arnés; sin iPad ni red)", () => 
     expect(panel(arrastre!.textos)).toEqual(panel(s.textosIniciales)); // el panel de hoy no se movió
     expect(arrastre!.acciones).toEqual([]); // arrastrar no pulsa nada
     expect(abrir!.acciones.at(-1)).toEqual(["evento.abrir", 1]);
-    for (const x of ["Fecha", "Hora", "15:45 – 16:15", "Calendario: utm-ficticio-carga"]) expect(abrir!.textos).toContain(x);
+    for (const x of ["Fecha", "Hora", "15:45 – 16:15", "UTM"]) expect(abrir!.textos).toContain(x);
     expect(cerrar!.acciones.at(-1)).toEqual(["evento.cerrar", 0]);
     expect(cerrar!.textos).toEqual(arrastre!.textos);
     expect(ev(cols(volver!.textos))[0]).toBe("Evento 02"); // de vuelta arriba (tope superior)
@@ -231,15 +233,15 @@ describe("arrastres sobre el bundle compilado (arnés; sin iPad ni red)", () => 
     const [abrir, bajar, cerrar, abrir2, bajar2, velo] = s.pasos;
     expect(abrir!.acciones.at(-1)).toEqual(["evento.abrir", 1]);
     expect(abrir!.textos).toContain("Sesión larga con notas (ficticia)");
-    expect(abrir!.textos).not.toContain("Calendario: utm-ficticio-carga"); // fuera del cuerpo de 520 + overscan
-    expect(bajar!.textos).toContain("Calendario: utm-ficticio-carga");
-    expect(bajar!.textos).toContain("Inventado 12"); // final de la última línea de participantes
+    // Fase 5 v2 (sin participantes ni calendarId): lugar largo + notas; con el overscan el final ya está montado al abrir.
+    // Que se desplaza lo demuestra el título, que sale por arriba al bajar.
+    expect(bajar!.textos).toContain("Fin de las notas.");
     expect(bajar!.textos).not.toContain("Sesión larga con notas (ficticia)"); // el título se fue arriba
-    for (const p of [abrir!, bajar!]) for (const x of ["Trabajo", "×", "Toca fuera para cerrar"]) expect(p.textos).toContain(x);
+    for (const p of [abrir!, bajar!]) for (const x of ["Despacho", "×", "Toca fuera para cerrar"]) expect(p.textos).toContain(x);
     expect(bajar!.acciones.length).toBe(abrir!.acciones.length); // desplazar no cierra ni pulsa
     expect(cerrar!.acciones.at(-1)).toEqual(["evento.cerrar", 0]);
     expect(abrir2!.textos).toContain("Sesión larga con notas (ficticia)"); // un detalle nuevo empieza arriba
-    expect(bajar2!.textos).toContain("Calendario: utm-ficticio-carga");
+    expect(bajar2!.textos).toContain("Fin de las notas.");
     expect(velo!.acciones.at(-1)).toEqual(["evento.cerrar", 0]);
     expect(velo!.textos).toEqual(s.textosIniciales);
   }, 60000);

@@ -148,7 +148,7 @@ export const CLASES = Object.freeze({
   hoyVacioTexto: "text-sm text-[#6B4F3A]",
   hoyPista: "w-full h-[18] text-sm font-bold text-[#6B4F3A]",
 
-  // Pie 32 px: aviso de datos ficticios + leyenda de categorías.
+  // Pie 32 px: aviso (datos ficticios o «solo lectura») + sincronización + leyenda de calendarios (Fase 5).
   pie: "w-full h-[32] flex-row items-center gap-4 px-4 bg-[#3B2A20]",
   pieAviso: "flex-1 text-sm font-bold text-[#FDE68A]",
   leyenda: "flex-row items-center gap-3",
@@ -271,9 +271,21 @@ export const ORDEN_CATEGORIAS: readonly Categoria[] = Object.freeze(["trabajo", 
 export type Categoria = "trabajo" | "clases" | "audiencias" | "personal";
 export type TemaCategoria = (typeof CATEGORIAS_TEMA)[Categoria];
 
-/** Clases de una categoría; una desconocida cae en "personal" (el modelo ya la valida). */
+/**
+ * Fase 5 «calendarios reales»: un color por CALENDARIO, con tres paletas de la 4h que ya pasan la prueba de
+ * contraste: UTM = verde azulado («clases»), Despacho = azul («trabajo»), Personal = la de «personal».
+ */
+export type Calendario = "utm" | "despacho" | "personal";
+export const CALENDARIOS_TEMA = Object.freeze({
+  utm: Object.freeze({ ...CATEGORIAS_TEMA.clases, nombre: "UTM" }),
+  despacho: Object.freeze({ ...CATEGORIAS_TEMA.trabajo, nombre: "Despacho" }),
+  personal: CATEGORIAS_TEMA.personal,
+});
+export const ORDEN_CALENDARIOS: readonly Calendario[] = Object.freeze(["utm", "despacho", "personal"] as const);
+
+/** Clases de un calendario (o de una categoría 4h); uno desconocido cae en "personal" (el modelo ya lo valida). */
 export function temaCategoria(categoria: string): TemaCategoria {
-  return (CATEGORIAS_TEMA as Record<string, TemaCategoria>)[categoria] ?? CATEGORIAS_TEMA.personal;
+  return (CALENDARIOS_TEMA as unknown as Record<string, TemaCategoria>)[categoria] ?? (CATEGORIAS_TEMA as Record<string, TemaCategoria>)[categoria] ?? CATEGORIAS_TEMA.personal;
 }
 
 /**

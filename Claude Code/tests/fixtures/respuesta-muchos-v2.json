@@ -1,0 +1,165 @@
+{
+  "version": 2,
+  "zona": "America/Guayaquil",
+  "desde": "2026-10-19",
+  "hasta": "2027-01-06",
+  "generado": "2026-11-09T06:00:00-05:00",
+  "fallidos": [],
+  "avisos": 0,
+  "eventos": [
+    {
+      "id": "mx01",
+      "calendario": "despacho",
+      "titulo": "Sesión larga con notas (ficticia)",
+      "inicio": "2026-11-09T06:00:00-05:00",
+      "fin": "2026-11-09T06:30:00-05:00",
+      "todoElDia": false,
+      "descripcion": "Punto 1 del orden del día ficticio: revisar, comentar y acordar. Punto 2 del orden del día ficticio: revisar, comentar y acordar. Punto 3 del orden del día ficticio: revisar, comentar y acordar. Punto 4 del orden del día ficticio: revisar, comentar y acordar. Punto 5 del orden del día ficticio: revisar, comentar y acordar. Punto 6 del orden del día ficticio: revisar, comentar y acordar. Punto 7 del orden del día ficticio: revisar, comentar y acordar. Punto 8 del orden del día ficticio: revisar, comentar y acordar. Punto 9 del orden del día ficticio: revisar, comentar y acordar. Punto 10 del orden del día ficticio: revisar, comentar y acordar. Punto 11 del orden del día ficticio: revisar, comentar y acordar. Punto 12 del orden del día ficticio: revisar, comentar y acordar. Punto 13 del orden del día ficticio: revisar, comentar y acordar. Punto 14 del orden del día ficticio: revisar, comentar y acordar. Punto 15 del orden del día ficticio: revisar, comentar y acordar. Fin de las notas.",
+      "lugar": "Sala de reuniones grande del tercer piso, edificio imaginario de la facultad, junto a la biblioteca ficticia; entrar por la puerta lateral de la calle inventada y subir por la escalera B"
+    },
+    {
+      "id": "mx02",
+      "calendario": "utm",
+      "titulo": "Evento 02",
+      "inicio": "2026-11-09T06:45:00-05:00",
+      "fin": "2026-11-09T07:15:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx03",
+      "calendario": "despacho",
+      "titulo": "Evento 03",
+      "inicio": "2026-11-09T07:30:00-05:00",
+      "fin": "2026-11-09T08:00:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx04",
+      "calendario": "personal",
+      "titulo": "Evento 04",
+      "inicio": "2026-11-09T08:15:00-05:00",
+      "fin": "2026-11-09T08:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx05",
+      "calendario": "despacho",
+      "titulo": "Evento 05",
+      "inicio": "2026-11-09T09:00:00-05:00",
+      "fin": "2026-11-09T09:30:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx06",
+      "calendario": "utm",
+      "titulo": "Evento 06",
+      "inicio": "2026-11-09T09:45:00-05:00",
+      "fin": "2026-11-09T10:15:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx07",
+      "calendario": "despacho",
+      "titulo": "Evento 07",
+      "inicio": "2026-11-09T10:30:00-05:00",
+      "fin": "2026-11-09T11:00:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx08",
+      "calendario": "personal",
+      "titulo": "Evento 08",
+      "inicio": "2026-11-09T11:15:00-05:00",
+      "fin": "2026-11-09T11:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx09",
+      "calendario": "despacho",
+      "titulo": "Evento 09",
+      "inicio": "2026-11-09T12:00:00-05:00",
+      "fin": "2026-11-09T12:30:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx10",
+      "calendario": "utm",
+      "titulo": "Evento 10",
+      "inicio": "2026-11-09T12:45:00-05:00",
+      "fin": "2026-11-09T13:15:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx11",
+      "calendario": "despacho",
+      "titulo": "Evento 11",
+      "inicio": "2026-11-09T13:30:00-05:00",
+      "fin": "2026-11-09T14:00:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx12",
+      "calendario": "personal",
+      "titulo": "Evento 12",
+      "inicio": "2026-11-09T14:15:00-05:00",
+      "fin": "2026-11-09T14:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx13",
+      "calendario": "despacho",
+      "titulo": "Evento 13",
+      "inicio": "2026-11-09T15:00:00-05:00",
+      "fin": "2026-11-09T15:30:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "mx14",
+      "calendario": "utm",
+      "titulo": "Evento 14",
+      "inicio": "2026-11-09T15:45:00-05:00",
+      "fin": "2026-11-09T16:15:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "jx01",
+      "calendario": "utm",
+      "titulo": "Jueves 01",
+      "inicio": "2026-11-12T08:00:00-05:00",
+      "fin": "2026-11-12T08:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "jx02",
+      "calendario": "despacho",
+      "titulo": "Jueves 02",
+      "inicio": "2026-11-12T09:00:00-05:00",
+      "fin": "2026-11-12T09:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "jx03",
+      "calendario": "personal",
+      "titulo": "Jueves 03",
+      "inicio": "2026-11-12T10:00:00-05:00",
+      "fin": "2026-11-12T10:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "jx04",
+      "calendario": "despacho",
+      "titulo": "Jueves 04",
+      "inicio": "2026-11-12T11:00:00-05:00",
+      "fin": "2026-11-12T11:45:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "jx05",
+      "calendario": "utm",
+      "titulo": "Jueves 05",
+      "inicio": "2026-11-12T12:00:00-05:00",
+      "fin": "2026-11-12T12:45:00-05:00",
+      "todoElDia": false
+    }
+  ]
+}
