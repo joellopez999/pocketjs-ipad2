@@ -132,7 +132,7 @@ describe("corrección N4g en host.c: sin GL fuera del primer plano (autorizada p
     // orden: lifecycle va justo después de window_us (los campos http_* de la Fase 5 van detrás, antes de svc)
     expect(args).toMatch(/g_window_us,\n\s+g_foreground \? "active" : "paused",\n\s+g_lifecycle_pauses,\n/);
     expect(args.indexOf("g_lifecycle_pauses")).toBeLessThan(args.indexOf("POCKET_SVC_STATE_NAME()"));
-    expect(w).toContain("char record[1536];"); // ~40 bytes más: sigue sobrando sitio (snprintf recorta)
+    expect(w).toContain("char record[2048];"); // Fase 5 calendarios reales: 1536 → 2048 por los campos http_ultima_sync y cache_disco*
   });
 
   test("host.c.patch está regenerado con la corrección; sin #ifdef nuevos ni cambios fuera del host", () => {

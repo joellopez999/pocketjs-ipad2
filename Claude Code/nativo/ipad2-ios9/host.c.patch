@@ -1,5 +1,5 @@
 diff --git a/programs/ipodtouch4/host.c b/programs/ipad2-ios9/host.c
-index bf0cd59..0b5d045 100644
+index bf0cd59..2eadc9e 100644
 --- a/programs/ipodtouch4/host.c
 +++ b/programs/ipad2-ios9/host.c
 @@ -15,12 +15,34 @@ static PocketQjsProgram *g_program;
@@ -105,7 +105,7 @@ index bf0cd59..0b5d045 100644
  
  static int32_t g_drawable_width;
  static int32_t g_drawable_height;
-@@ -232,6 +267,24 @@ static unsigned long g_window_start_frame;
+@@ -232,6 +267,29 @@ static unsigned long g_window_start_frame;
  static unsigned long g_window_frames;
  static unsigned long g_window_us;
  static unsigned long g_observed_action_sequence;
@@ -127,19 +127,44 @@ index bf0cd59..0b5d045 100644
 +static unsigned long g_http_last_bytes;
 +static long g_http_last_attempt;
 +static long g_http_last_success;
++/* FORK ipad2-ios9 (Fase 5 calendarios reales): resultado de la última petición terminada (0 ninguna,
++ * 1 ok, 2 error) para «http=pendiente|ok|error», y estado de la caché en disco del guest. */
++static int g_http_last_result;
++static const char *g_cache_state = "sin-archivo";
++static unsigned long g_cache_bytes;
  
  static int touch_live_count(void) {
    int count = 0;
-@@ -275,7 +328,7 @@ static unsigned long now_us(void) {
+@@ -274,8 +332,27 @@ static unsigned long now_us(void) {
+ }
  
  /* Best-effort, device-local proof fetched through the scoped USB SSH helper. */
++/* FORK ipad2-ios9 (Fase 5 calendarios reales): «http=» del status. Sin configuración válida, el estado de la
++ * configuración (absent, sin-config, config-invalida); con ella, el resultado de la última petición. */
++static const char *http_status_name(void) {
++  if (g_http_state[0] != 'p') return g_http_state;
++  return g_http_last_result == 1 ? "ok" : g_http_last_result == 2 ? "error" : "pendiente";
++}
++
++/* HH:MM (hora local del iPad) del último 200; vacío si aún no hay. */
++static const char *http_last_sync_text(void) {
++  static char text[8];
++  struct tm local;
++  time_t when = (time_t)g_http_last_success;
++  text[0] = '\0';
++  if (g_http_last_success <= 0 || localtime_r(&when, &local) == NULL) return text;
++  (void)strftime(text, sizeof text, "%H:%M", &local);
++  return text;
++}
++
  static void write_acceptance_record(void) {
 -  char record[896];
-+  char record[1536];
++  char record[2048];
++  const char *last_sync = http_last_sync_text(); /* FORK ipad2-ios9 (Fase 5 calendarios reales) */
    unsigned long next_heartbeat = g_status_heartbeat + 1;
    time_t written_at = time(NULL);
    const char *state = g_state == POCKET_STATE_RUNNING
-@@ -286,7 +339,8 @@ static void write_acceptance_record(void) {
+@@ -286,7 +363,8 @@ static void write_acceptance_record(void) {
    int length = snprintf(
      record,
      sizeof(record),
@@ -149,13 +174,14 @@ index bf0cd59..0b5d045 100644
      "guest_frames=%lu\ntouch_sequences=%lu\ncompleted_touch_sequences=%lu\n"
      "touch_max_contacts=%d\nuikit_touch_events=%lu\n"
      "touch_down=%d\nlast_touch_x=%d\nlast_touch_y=%d\nlast_touch_hit=%d\n"
-@@ -294,12 +348,21 @@ static void write_acceptance_record(void) {
+@@ -294,12 +372,22 @@ static void write_acceptance_record(void) {
      "renderer=%s\nclock=%s\nraster_density=%d\ndrawable_width=%ld\ndrawable_height=%ld\n"
      "frame_us=%lu\nsubmit_us=%lu\npresent_us=%lu\n"
      "window_frames=%lu\nwindow_us=%lu\n"
 +    "lifecycle=%s\nlifecycle_pauses=%lu\n"
 +    "http=%s\nhttp_ok=%lu\nhttp_fallos=%lu\nhttp_rechazadas=%lu\nhttp_ultimo_status=%d\n"
 +    "http_ultimo_bytes=%lu\nhttp_ultimo_intento=%ld\nhttp_ultimo_exito=%ld\n"
++    "http_ultima_sync=%s\ncache_disco=%s\ncache_disco_bytes=%lu\n"
 +    "orientation=%d\norientation_turns=%lu\n"
      "svc=%s\nerror=%s\n",
      POCKET_BUILD_ID,
@@ -171,13 +197,13 @@ index bf0cd59..0b5d045 100644
      g_guest_frames,
      g_touch_sequences,
      g_completed_touch_sequences,
-@@ -321,6 +384,18 @@ static void write_acceptance_record(void) {
+@@ -321,6 +409,21 @@ static void write_acceptance_record(void) {
      g_present_us_mean,
      g_window_frames,
      g_window_us,
 +    g_foreground ? "active" : "paused",
 +    g_lifecycle_pauses,
-+    g_http_state,
++    http_status_name(),
 +    g_http_ok,
 +    g_http_failures,
 +    g_http_rejected,
@@ -185,12 +211,15 @@ index bf0cd59..0b5d045 100644
 +    g_http_last_bytes,
 +    g_http_last_attempt,
 +    g_http_last_success,
++    last_sync,
++    g_cache_state,
++    g_cache_bytes,
 +    g_device_orientation,
 +    g_orientation_turns,
      POCKET_SVC_STATE_NAME(),
      g_state == POCKET_STATE_FAILED ? g_status_message : ""
    );
-@@ -490,7 +565,7 @@ static void draw_status(CGContextRef context, CGRect bounds) {
+@@ -490,7 +593,7 @@ static void draw_status(CGContextRef context, CGRect bounds) {
    CGContextFillRect(context, fill);
  
    CGContextSetRGBFillColor(context, 0.25f, 0.85f, 1.0f, 1.0f);
@@ -199,7 +228,7 @@ index bf0cd59..0b5d045 100644
  
    if (g_state == POCKET_STATE_FAILED) {
      CGContextSetRGBFillColor(context, 1.0f, 0.45f, 0.38f, 1.0f);
-@@ -501,7 +576,7 @@ static void draw_status(CGContextRef context, CGRect bounds) {
+@@ -501,7 +604,7 @@ static void draw_status(CGContextRef context, CGRect bounds) {
      CGContextSetRGBFillColor(context, 0.9f, 0.95f, 1.0f, 1.0f);
      draw_text(context, 18.0f, fill.size.height - 82.0f, "Starting embedded demo...", 20.0f);
      CGContextSetRGBFillColor(context, 0.52f, 0.68f, 0.82f, 1.0f);
@@ -208,7 +237,7 @@ index bf0cd59..0b5d045 100644
    }
  }
  
-@@ -512,6 +587,8 @@ static void stop_timer(void) {
+@@ -512,6 +615,8 @@ static void stop_timer(void) {
    }
  }
  
@@ -217,7 +246,7 @@ index bf0cd59..0b5d045 100644
  static void fail_runtime(const char *message) {
    copy_status_message(message);
    g_state = POCKET_STATE_FAILED;
-@@ -520,10 +597,15 @@ static void fail_runtime(const char *message) {
+@@ -520,10 +625,15 @@ static void fail_runtime(const char *message) {
    g_program = NULL;
    g_drawable_width = 0;
    g_drawable_height = 0;
@@ -234,7 +263,7 @@ index bf0cd59..0b5d045 100644
  }
  
  static void logical_touch_point(CGPoint point, int *out_x, int *out_y) {
-@@ -670,7 +752,7 @@ static char g_package_error[192] = "app.pocket was not read";
+@@ -670,7 +780,7 @@ static char g_package_error[192] = "app.pocket was not read";
  /*
   * Read app.pocket beside the executable, admit the variant this program's
   * profile facts satisfy (footer hash included), and take the surface from its plan:
@@ -243,7 +272,7 @@ index bf0cd59..0b5d045 100644
   * Every failure leaves one line in g_package_error for the screen and the
   * acceptance record.
   */
-@@ -723,13 +805,12 @@ static void load_bundle_package(const char *executable) {
+@@ -723,13 +833,12 @@ static void load_bundle_package(const char *executable) {
      );
      return;
    }
@@ -260,7 +289,7 @@ index bf0cd59..0b5d045 100644
        (unsigned)g_package.view_width,
        (unsigned)g_package.view_height,
        (unsigned)g_package.raster_density
-@@ -967,11 +1048,95 @@ static int present_gl(unsigned long *submitted_us) {
+@@ -967,11 +1076,95 @@ static int present_gl(unsigned long *submitted_us) {
    ) ? 1 : 0;
  }
  
@@ -358,7 +387,7 @@ index bf0cd59..0b5d045 100644
  
  #ifdef POCKET_PACKAGE_RUNTIME
    /* No embedded sections: the game is the bundle's app.pocket. */
-@@ -992,15 +1157,19 @@ static int boot_embedded_runtime(void) {
+@@ -992,15 +1185,19 @@ static int boot_embedded_runtime(void) {
      java_script_length -= 1;
    }
    if (java_script == NULL || java_script_length == 0) {
@@ -381,7 +410,7 @@ index bf0cd59..0b5d045 100644
    if (!pocket_qjs_program_boot(g_program,
      (const char *)java_script,
      java_script_length,
-@@ -1014,17 +1183,28 @@ static int boot_embedded_runtime(void) {
+@@ -1014,17 +1211,28 @@ static int boot_embedded_runtime(void) {
      POCKET_RASTER_DENSITY
  #endif
    )) {
@@ -411,7 +440,7 @@ index bf0cd59..0b5d045 100644
      if (pocket_qjs_program_gl_initialize(g_program)) {
        g_renderer = "gles1";
        copy_status_message("Running on OpenGL ES 1.1");
-@@ -1033,12 +1213,654 @@ static int boot_embedded_runtime(void) {
+@@ -1033,13 +1241,799 @@ static int boot_embedded_runtime(void) {
      }
    }
    if (!g_gl_ready) {
@@ -420,13 +449,13 @@ index bf0cd59..0b5d045 100644
 +    snprintf(detail, sizeof detail, "OpenGL ES 1.1 drawable unavailable or GL init failed (drawable %ldx%ld, expected %dx%d)",
 +      (long)g_drawable_width, (long)g_drawable_height, POCKET_LOGICAL_WIDTH * POCKET_RASTER_DENSITY, POCKET_LOGICAL_HEIGHT * POCKET_RASTER_DENSITY);
 +    fail_boot(g_boot_stage, detail);
-+    return 0;
-+  }
+     return 0;
+   }
 +  g_boot_stage = "running";
-+  return 1;
-+}
-+
-+
+   return 1;
+ }
+ 
+ 
 +/* ===========================================================================
 + * FORK ipad2-ios9 (Fase 5): puente HTTP(S) de SOLO LECTURA para el calendario.
 + * Diseño, superficie y riesgos: Resultado.md («Red host Fase5») y docs/CONTRATO_BACKEND_CALENDARIO.md §5.
@@ -438,6 +467,8 @@ index bf0cd59..0b5d045 100644
 + *   - El token se lee de un archivo 600 fuera del bundle; NUNCA se escribe en el status ni en logs, y el
 + *     guest solo recibe un marcador.
 + *   - Fuera del primer plano (N4h) se cancelan las peticiones y get() devuelve 0.
++ *   - Fase 5 calendarios reales: cabecera opcional x-vercel-protection-bypass (campo "bypass" del archivo),
++ *     caché en disco globalThis.cacheCalendario, y status http=pendiente|ok|error + http_ultima_sync=HH:MM.
 + * ======================================================================== */
 +#define POCKET_HTTP_CONFIG_PATH "/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json"
 +#define POCKET_HTTP_CONFIG_MAX 4096
@@ -451,6 +482,14 @@ index bf0cd59..0b5d045 100644
 +#define POCKET_HTTP_TIMEOUT_RESOURCE 35.0
 +#define POCKET_HTTP_TLS12 8 /* kTLSProtocol12 de Security/SecureTransport.h */
 +#define POCKET_HTTP_GUEST_TOKEN "gestionado-por-el-host"
++/* FORK ipad2-ios9 (Fase 5 calendarios reales): secreto OPCIONAL «Protection Bypass for Automation» de Vercel
++ * (campo "bypass" del mismo archivo). Se envía como cabecera x-vercel-protection-bypass; nunca al guest ni al status. */
++#define POCKET_HTTP_BYPASS_MIN 16
++#define POCKET_HTTP_BYPASS_MAX 128
++/* Caché en disco del guest (globalThis.cacheCalendario): fuera del bundle, 600, escritura atómica. */
++#define POCKET_CACHE_PATH "/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json"
++#define POCKET_CACHE_TMP_PATH "/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json.tmp"
++#define POCKET_CACHE_MAX (1024U * 1024U)
 +
 +typedef enum {
 +  POCKET_HTTP_FREE = 0,
@@ -481,6 +520,7 @@ index bf0cd59..0b5d045 100644
 +static char g_http_base[POCKET_HTTP_BASE_MAX + 1];
 +static size_t g_http_base_length;
 +static char g_http_authorization[POCKET_HTTP_TOKEN_MAX + 8];
++static char g_http_bypass[POCKET_HTTP_BYPASS_MAX + 1];
 +static double g_http_interval_min = 15.0;
 +static id g_http_session;
 +static int32_t g_http_next_handle = 1;
@@ -620,8 +660,10 @@ index bf0cd59..0b5d045 100644
 +  if (status >= 200 && status < 300) {
 +    g_http_ok += 1;
 +    g_http_last_success = (long)time(NULL);
++    g_http_last_result = 1;
 +  } else {
 +    g_http_failures += 1;
++    g_http_last_result = 2;
 +  }
 +}
 +
@@ -734,6 +776,7 @@ index bf0cd59..0b5d045 100644
 +  JSValue url_value;
 +  JSValue token_value;
 +  JSValue interval_value;
++  JSValue bypass_value;
 +  int descriptor = open(POCKET_HTTP_CONFIG_PATH, O_RDONLY | O_NOFOLLOW);
 +  if (descriptor < 0) return "sin-config";
 +  if (fstat(descriptor, &info) != 0 || !S_ISREG(info.st_mode) || info.st_uid != getuid() ||
@@ -761,6 +804,7 @@ index bf0cd59..0b5d045 100644
 +  url_value = JS_GetPropertyStr(context, config, "url");
 +  token_value = JS_GetPropertyStr(context, config, "token");
 +  interval_value = JS_GetPropertyStr(context, config, "intervaloMin");
++  bypass_value = JS_GetPropertyStr(context, config, "bypass");
 +  if (JS_IsString(url_value) && JS_IsString(token_value)) {
 +    size_t url_length = 0;
 +    size_t token_length = 0;
@@ -783,6 +827,27 @@ index bf0cd59..0b5d045 100644
 +      g_http_interval_min = minutes;
 +    }
 +  }
++  /* FORK ipad2-ios9 (Fase 5 calendarios reales): "bypass" es opcional; si está y no es válido, la config entera
++   * se rechaza (mejor «config-invalida» que un 401 de Vercel difícil de diagnosticar). */
++  if (!JS_IsUndefined(bypass_value) && result[0] == 'p') {
++    size_t bypass_length = 0;
++    const char *bypass = JS_IsString(bypass_value) ? JS_ToCStringLen(context, &bypass_length, bypass_value) : NULL;
++    size_t index;
++    int valid = bypass != NULL && bypass_length >= POCKET_HTTP_BYPASS_MIN && bypass_length <= POCKET_HTTP_BYPASS_MAX;
++    for (index = 0; valid && index < bypass_length; index += 1) {
++      if (!http_token_char(bypass[index])) valid = 0;
++    }
++    if (valid) {
++      for (index = 0; index < bypass_length; index += 1) g_http_bypass[index] = bypass[index];
++      g_http_bypass[bypass_length] = '\0';
++    } else {
++      g_http_base_length = 0;
++      http_wipe(g_http_authorization, sizeof g_http_authorization);
++      result = "config-invalida";
++    }
++    if (bypass != NULL) JS_FreeCString(context, bypass);
++  }
++  JS_FreeValue(context, bypass_value);
 +  JS_FreeValue(context, interval_value);
 +  JS_FreeValue(context, token_value);
 +  JS_FreeValue(context, url_value);
@@ -849,6 +914,7 @@ index bf0cd59..0b5d045 100644
 +  send_void_bool(request, "setHTTPShouldHandleCookies:", NO);
 +  http_set_header(request, "Accept", "application/json");
 +  http_set_header(request, "Authorization", g_http_authorization);
++  if (g_http_bypass[0] != '\0') http_set_header(request, "x-vercel-protection-bypass", g_http_bypass);
 +  slot->body = (uint8_t *)malloc(POCKET_HTTP_BODY_MAX);
 +  if (slot->body == NULL) return JS_NewInt32(context, 0);
 +  task = send_id_object(g_http_session, "dataTaskWithRequest:", request);
@@ -916,6 +982,104 @@ index bf0cd59..0b5d045 100644
 +  return JS_UNDEFINED;
 +}
 +
++/*
++ * FORK ipad2-ios9 (Fase 5 calendarios reales): caché en disco del guest. El runtime nativo no monta el módulo
++ * «fs» de PocketJS, así que sin esto el guest no puede ver lo último descargado sin conexión.
++ *   cacheCalendario.leer()        -> texto | null   (null: no hay archivo, o no es regular/propio/600/<= 1 MiB)
++ *   cacheCalendario.escribir(txt) -> true | false   (<= 1 MiB; temporal 600 + rename: nunca un archivo a medias)
++ * Ruta fija fuera del bundle; O_NOFOLLOW (sin enlaces simbólicos). El contenido son eventos ya normalizados
++ * (sin URL ni clave). El status solo dice cache_disco=sin-archivo|ok|error y cache_disco_bytes.
++ */
++static JSValue cache_js_leer(JSContext *context, JSValueConst this_value, int argc, JSValueConst *argv) {
++  struct stat info;
++  char *buffer;
++  size_t total = 0;
++  ssize_t count;
++  JSValue result;
++  int descriptor;
++  (void)this_value;
++  (void)argc;
++  (void)argv;
++  descriptor = open(POCKET_CACHE_PATH, O_RDONLY | O_NOFOLLOW);
++  if (descriptor < 0) {
++    g_cache_state = "sin-archivo";
++    return JS_NULL;
++  }
++  if (fstat(descriptor, &info) != 0 || !S_ISREG(info.st_mode) || info.st_uid != getuid() ||
++      (info.st_mode & 077) != 0 || info.st_size < 2 || (size_t)info.st_size > POCKET_CACHE_MAX) {
++    (void)close(descriptor);
++    g_cache_state = "error";
++    return JS_NULL;
++  }
++  buffer = (char *)malloc((size_t)info.st_size);
++  if (buffer == NULL) {
++    (void)close(descriptor);
++    g_cache_state = "error";
++    return JS_NULL;
++  }
++  while (total < (size_t)info.st_size) {
++    count = read(descriptor, buffer + total, (size_t)info.st_size - total);
++    if (count <= 0) break;
++    total += (size_t)count;
++  }
++  (void)close(descriptor);
++  if (total != (size_t)info.st_size) {
++    free(buffer);
++    g_cache_state = "error";
++    return JS_NULL;
++  }
++  result = JS_NewStringLen(context, buffer, total);
++  free(buffer);
++  g_cache_state = "ok";
++  g_cache_bytes = (unsigned long)total;
++  return result;
++}
++
++static JSValue cache_js_escribir(JSContext *context, JSValueConst this_value, int argc, JSValueConst *argv) {
++  size_t length = 0;
++  size_t written = 0;
++  ssize_t count;
++  const char *text;
++  int descriptor;
++  int ok;
++  (void)this_value;
++  if (argc < 1 || !JS_IsString(argv[0])) return JS_FALSE;
++  text = JS_ToCStringLen(context, &length, argv[0]);
++  if (text == NULL) {
++    JS_FreeValue(context, JS_GetException(context));
++    return JS_FALSE;
++  }
++  if (length < 2 || length > POCKET_CACHE_MAX) {
++    JS_FreeCString(context, text);
++    g_cache_state = "error";
++    return JS_FALSE;
++  }
++  descriptor = open(POCKET_CACHE_TMP_PATH, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600);
++  if (descriptor < 0) {
++    JS_FreeCString(context, text);
++    g_cache_state = "error";
++    return JS_FALSE;
++  }
++  ok = fchmod(descriptor, 0600) == 0;
++  while (ok && written < length) {
++    count = write(descriptor, text + written, length - written);
++    if (count <= 0) ok = 0;
++    else written += (size_t)count;
++  }
++  if (ok && fsync(descriptor) != 0) ok = 0;
++  if (close(descriptor) != 0) ok = 0;
++  JS_FreeCString(context, text);
++  if (ok && rename(POCKET_CACHE_TMP_PATH, POCKET_CACHE_PATH) != 0) ok = 0;
++  if (!ok) {
++    (void)unlink(POCKET_CACHE_TMP_PATH);
++    g_cache_state = "error";
++    return JS_FALSE;
++  }
++  g_cache_state = "ok";
++  g_cache_bytes = (unsigned long)length;
++  return JS_TRUE;
++}
++
 +static int32_t http_extension_boot(JSContext *context, const uint8_t *pak, size_t pak_length,
 +                                   int32_t viewport_width, int32_t viewport_height) {
 +  JSValue global;
@@ -930,6 +1094,7 @@ index bf0cd59..0b5d045 100644
 +  if (g_http_session == NULL) {
 +    g_http_base_length = 0;
 +    http_wipe(g_http_authorization, sizeof g_http_authorization);
++    http_wipe(g_http_bypass, sizeof g_http_bypass);
 +  }
 +  global = JS_GetGlobalObject(context);
 +  http = JS_NewObject(context);
@@ -943,15 +1108,22 @@ index bf0cd59..0b5d045 100644
 +    status |= JS_SetPropertyStr(context, backend, "token", JS_NewString(context, POCKET_HTTP_GUEST_TOKEN));
 +    status |= JS_SetPropertyStr(context, backend, "intervaloMin", JS_NewFloat64(context, g_http_interval_min));
 +    status |= JS_SetPropertyStr(context, global, "__CALENDARIO_BACKEND", backend);
++    /* FORK ipad2-ios9 (Fase 5 calendarios reales): caché en disco, solo con configuración válida. */
++    {
++      JSValue cache = JS_NewObject(context);
++      status |= JS_SetPropertyStr(context, cache, "leer", JS_NewCFunction(context, cache_js_leer, "leer", 0));
++      status |= JS_SetPropertyStr(context, cache, "escribir", JS_NewCFunction(context, cache_js_escribir, "escribir", 1));
++      status |= JS_SetPropertyStr(context, global, "cacheCalendario", cache);
++    }
 +  }
 +  JS_FreeValue(context, global);
 +  if (status < 0) {
 +    JS_FreeValue(context, JS_GetException(context));
-     return 0;
-   }
-   return 1;
- }
- 
++    return 0;
++  }
++  return 1;
++}
++
 +static void http_extension_shutdown(int32_t gl_context_current) {
 +  int index;
 +  (void)gl_context_current;
@@ -967,6 +1139,7 @@ index bf0cd59..0b5d045 100644
 +  }
 +  g_http_base_length = 0;
 +  http_wipe(g_http_authorization, sizeof g_http_authorization);
++  http_wipe(g_http_bypass, sizeof g_http_bypass);
 +}
 +
 +static const PocketNativeExtensionV1 g_http_extension = {
@@ -1064,10 +1237,11 @@ index bf0cd59..0b5d045 100644
 +  apply_landscape_turn(orientation);
 +  g_orientation_turns += 1;
 +}
- 
++
  static void pocket_tick(id self, SEL command, id timer) {
    PocketContactSnapshot snapshot;
-@@ -1053,6 +1875,10 @@ static void pocket_tick(id self, SEL command, id timer) {
+   int completed_touch;
+@@ -1053,6 +2047,10 @@ static void pocket_tick(id self, SEL command, id timer) {
    (void)command;
    (void)timer;
  
@@ -1078,7 +1252,7 @@ index bf0cd59..0b5d045 100644
    if (g_state == POCKET_STATE_STARTING) {
      if (!boot_embedded_runtime()) {
        return;
-@@ -1061,6 +1887,7 @@ static void pocket_tick(id self, SEL command, id timer) {
+@@ -1061,6 +2059,7 @@ static void pocket_tick(id self, SEL command, id timer) {
    if (g_state != POCKET_STATE_RUNNING) {
      return;
    }
@@ -1086,7 +1260,7 @@ index bf0cd59..0b5d045 100644
  
    pocket_contacts_sample(&g_contacts, &snapshot, POCKET_LOGICAL_WIDTH, POCKET_LOGICAL_HEIGHT,
      POCKET_LOGICAL_WIDTH, POCKET_LOGICAL_HEIGHT);
-@@ -1146,6 +1973,29 @@ static void pocket_draw_rect(id self, SEL command, CGRect rect) {
+@@ -1146,6 +2145,29 @@ static void pocket_draw_rect(id self, SEL command, CGRect rect) {
    draw_status(context, bounds);
  }
  
@@ -1116,7 +1290,7 @@ index bf0cd59..0b5d045 100644
  static PocketTouchSlot *touch_slot_for(id touch) {
    int index;
    if (touch == NULL) return NULL;
-@@ -1399,6 +2249,23 @@ static void launch_application(id self, id application) {
+@@ -1399,6 +2421,23 @@ static void launch_application(id self, id application) {
      copy_status_message("UIKit could not create the PocketJS window");
      return;
    }
@@ -1140,7 +1314,7 @@ index bf0cd59..0b5d045 100644
    if (landscape) {
      /* CGAffineTransformMakeRotation(+pi/2): a = cos, b = sin, c = -sin,
       * d = cos. The view's centre moves to the window's centre; bounds stay
-@@ -1413,6 +2280,16 @@ static void launch_application(id self, id application) {
+@@ -1413,6 +2452,16 @@ static void launch_application(id self, id application) {
        quarter_turn
      );
      ((void (*)(id, SEL, CGPoint))objc_msgSend)(g_view, sel_registerName("setCenter:"), window_centre);
@@ -1157,7 +1331,7 @@ index bf0cd59..0b5d045 100644
    }
  
    if (POCKET_RASTER_DENSITY > 1) {
-@@ -1436,7 +2313,8 @@ static void launch_application(id self, id application) {
+@@ -1436,7 +2485,8 @@ static void launch_application(id self, id application) {
    if (responds_to(g_view, "setMultipleTouchEnabled:")) {
      send_void_bool(g_view, "setMultipleTouchEnabled:", YES);
    }
@@ -1167,7 +1341,7 @@ index bf0cd59..0b5d045 100644
    send_void(g_window, "makeKeyAndVisible");
    send_void(g_view, "setNeedsDisplay");
  
-@@ -1535,6 +2413,57 @@ static Class register_view_class(void) {
+@@ -1535,6 +2585,57 @@ static Class register_view_class(void) {
    return cls;
  }
  
@@ -1225,7 +1399,7 @@ index bf0cd59..0b5d045 100644
  static Class register_delegate_class(void) {
    Class cls = objc_allocateClassPair(objc_getClass("NSObject"), "PocketJSRuntimeDelegate", 0);
    BOOL methods_added;
-@@ -1552,6 +2481,24 @@ static Class register_delegate_class(void) {
+@@ -1552,6 +2653,24 @@ static Class register_delegate_class(void) {
        sel_registerName("applicationWillTerminate:"),
        (void (*)(void))pocket_application_will_terminate_with_application,
        "v@:@"
@@ -1250,7 +1424,7 @@ index bf0cd59..0b5d045 100644
      );
    if (!methods_added) {
      return NULL;
-@@ -1565,7 +2512,8 @@ int main(int argc, char **argv) {
+@@ -1565,7 +2684,8 @@ int main(int argc, char **argv) {
    id delegate_name;
    Class string_class;
  

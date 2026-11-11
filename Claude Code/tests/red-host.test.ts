@@ -125,7 +125,9 @@ describe("solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 5
     const base = "https://calendario.ejemplo.invalid/api/calendario";
     for (let d = -400; d <= 400; d += 37) {
       const inicio = claveDeNumero(numeroDeClave("2026-11-09") + d);
-      const url = urlConsulta(base, ventanaConsulta("2026-11-09", inicio, d % 2 ? { inicio, dias: 42 } : undefined));
+      const f = new Date(Date.UTC(2026, 10, 9) + d * 86400000);
+      const mes = { anio: f.getUTCFullYear(), mes: f.getUTCMonth() + 1 };
+      const url = urlConsulta(base, ventanaConsulta("2026-11-09", inicio, mes, d % 2 ? { inicio, dias: 42 } : undefined));
       expect(url.startsWith(base + "?")).toBe(true);
       expect(url.length).toBeLessThanOrEqual(1024);
       for (const ch of url.slice(base.length + 1)) expect(permitido(ch)).toBe(true);
@@ -171,7 +173,11 @@ describe("token: archivo 600 fuera del bundle; nunca en status, logs ni guest", 
 
   test("el token solo entra en g_http_authorization; no está en el status, ni en logs, ni en el guest (recibe un marcador)", () => {
     const usos = [...H.matchAll(/g_http_authorization/g)].length;
-    expect(usos).toBe(8); // declaración; snprintf al cargar (destino + sizeof); cabecera en get; 2 borrados (puntero + sizeof)
+    // declaración; snprintf al cargar (destino + sizeof); cabecera en get; 2 borrados (puntero + sizeof);
+    // Fase 5 calendarios reales: + 1 borrado (puntero + sizeof) si el "bypass" del archivo no es válido.
+    expect(usos).toBe(10);
+    expect(cuerpo("static void write_acceptance_record(void) {")).not.toMatch(/g_http_bypass/); // nunca en el status
+    expect([...H.matchAll(/g_http_bypass/g)].length).toBe(9); // declaración; copia + '\0'; cabecera (2); 2 borrados × (puntero + sizeof)
     const w = cuerpo("static void write_acceptance_record(void) {");
     expect(w).not.toMatch(/g_http_authorization|g_http_base|token/);
     expect(H).not.toMatch(/NSLog|syslog|fprintf\(stderr/);
@@ -251,7 +257,7 @@ function hostComoElReal(respuesta: { status: number; body: string }) {
 
 describe("guest frente a las respuestas posibles del host (sin red)", () => {
   const config = { url: "https://calendario.ejemplo.invalid/api/calendario", token: "gestionado-por-el-host", intervaloMin: 15 };
-  const ventana = () => ventanaConsulta("2026-11-09", "2026-11-09");
+  const ventana = () => ventanaConsulta("2026-11-09", "2026-11-09", { anio: 2026, mes: 11 });
   const estadoTras = (respuesta: { status: number; body: string }) => {
     const f = crearFuente({ http: hostComoElReal(respuesta), config, ficticios: ficticiosParaRango });
     f.tick(LUNES_9, ventana); // get
@@ -260,21 +266,22 @@ describe("guest frente a las respuestas posibles del host (sin red)", () => {
     return f;
   };
 
-  test("status 0 (red, TLS, timeout, cuerpo > 512 KiB, cancelada en segundo plano) → «Sin red» y ficticios", () => {
+  // Fase 5 «calendarios reales»: con configuración NUNCA hay ficticios; sin datos todavía, el calendario sale vacío.
+  test("status 0 (red, TLS, timeout, cuerpo > 512 KiB, cancelada en segundo plano) → «Sin conexión, sin datos todavía», vacío", () => {
     const f = estadoTras({ status: 0, body: "" });
-    expect(f.estado(LUNES_9).texto).toBe("Sin red");
-    expect(f.estado(LUNES_9).aviso).toBe(TEXTOS.aviso);
-    expect(f.eventos("2026-11-09", 1)).toEqual(ficticiosParaRango("2026-11-09", 1));
+    expect(f.estado(LUNES_9).texto).toBe("Sin conexión, sin datos todavía");
+    expect(f.estado(LUNES_9).aviso).toBe(TEXTOS.avisoRemoto);
+    expect(f.eventos("2026-11-09", 1)).toEqual([]);
   });
-  test("401 → «Token rechazado»; 502 → «Error HTTP 502»; 302 sin seguir → «Error HTTP 302»; siempre ficticios", () => {
-    expect(estadoTras({ status: 401, body: '{"error":"token"}' }).estado(LUNES_9).texto).toBe("Token rechazado");
-    expect(estadoTras({ status: 502, body: '{"error":"google"}' }).estado(LUNES_9).texto).toBe("Error HTTP 502");
+  test("401 → «Clave rechazada»; 502 y 302 sin seguir → «Error del servidor»; nunca ficticios", () => {
+    expect(estadoTras({ status: 401, body: '{"error":"clave"}' }).estado(LUNES_9).texto).toBe("Clave rechazada, sin datos todavía");
+    expect(estadoTras({ status: 502, body: '{"error":"calendarios"}' }).estado(LUNES_9).texto).toBe("Error del servidor, sin datos todavía");
     const f = estadoTras({ status: 302, body: "" });
-    expect(f.estado(LUNES_9).texto).toBe("Error HTTP 302");
-    expect(f.eventos("2026-11-09", 1)).toEqual(ficticiosParaRango("2026-11-09", 1));
+    expect(f.estado(LUNES_9).texto).toBe("Error del servidor, sin datos todavía");
+    expect(f.eventos("2026-11-09", 1)).toEqual([]);
   });
   test("200 con la fixture del contrato → datos remotos con el marcador de token (el host pone el Bearer real)", () => {
-    const f = estadoTras({ status: 200, body: readFileSync(r("tests/fixtures/respuesta-backend-v1.json"), "utf8") });
+    const f = estadoTras({ status: 200, body: readFileSync(r("tests/fixtures/respuesta-backend-v2.json"), "utf8") });
     expect(f.estado(LUNES_9).texto).toBe("Sync 10:00");
     expect((f.eventos("2026-11-09", 1) as unknown[]).length).toBe(5);
   });
@@ -282,11 +289,13 @@ describe("guest frente a las respuestas posibles del host (sin red)", () => {
 
 describe("bundle compilado con el `http` que instala el host (arnés; sin red)", () => {
   const arnes = prepararArnes();
-  test("config del host (marcador de token) + 502: el pie dice «Error HTTP 502», la app sigue con ficticios", () => {
+  test("config del host (marcador de token) + 502: el pie dice «Error del servidor…», calendario vacío (sin ficticios)", () => {
     const s = arnes(LUNES_9, [], { respuesta: null, status: 502, retraso: 0, backend: { url: "https://calendario.ejemplo.invalid/api/calendario", token: "gestionado-por-el-host", intervaloMin: 15 } });
     expect(s.http.length).toBe(1);
-    expect(s.http[0]!.url).toBe("https://calendario.ejemplo.invalid/api/calendario?desde=2026-10-19&hasta=2027-01-06"); // mes fijo + 3 siguientes (Fase 4j)
-    expect(s.textosIniciales).toContain("Error HTTP 502");
-    expect(s.textosIniciales).toContain(TEXTOS.aviso);
+    expect(s.http[0]!.url).toBe("https://calendario.ejemplo.invalid/api/calendario?desde=2026-10-01&hasta=2027-01-01"); // mes mostrado ± 1 mes (Fase 5)
+    expect(s.textosIniciales).toContain("Error del servidor, sin datos todavía");
+    expect(s.textosIniciales).toContain(TEXTOS.avisoRemoto);
+    expect(s.textosIniciales).not.toContain(TEXTOS.aviso);
+    expect(s.textosIniciales.some((t) => t.startsWith("[F]"))).toBe(false);
   }, 120000);
 });

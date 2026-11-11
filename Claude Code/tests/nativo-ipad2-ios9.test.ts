@@ -824,7 +824,7 @@ describe("N4d: error detallado en pocketjs.status y visible en pantalla (código
   test("status schema 3 con etapa, desplazamiento, tamaños y vista de error", () => {
     expect(H).toContain('"schema=3\\nbuild_id=%s');
     expect(H).toContain('"boot_stage=%s\\nimage_slide=0x%lx\\njs_bytes=%lu\\npak_bytes=%lu\\nerror_view=%s\\n"');
-    expect(H).toContain("char record[1536];");
+    expect(H).toContain("char record[2048];"); // Fase 5 calendarios reales: antes 1536
     expect(H).toContain("#define POCKET_STATUS_CAPACITY 512");
   });
   test("cada etapa del arranque tiene nombre y el fallo de Rust ya no es el texto genérico", () => {

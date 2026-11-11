@@ -285,6 +285,11 @@ static int g_http_last_status;
 static unsigned long g_http_last_bytes;
 static long g_http_last_attempt;
 static long g_http_last_success;
+/* FORK ipad2-ios9 (Fase 5 calendarios reales): resultado de la última petición terminada (0 ninguna,
+ * 1 ok, 2 error) para «http=pendiente|ok|error», y estado de la caché en disco del guest. */
+static int g_http_last_result;
+static const char *g_cache_state = "sin-archivo";
+static unsigned long g_cache_bytes;
 
 static int touch_live_count(void) {
   int count = 0;
@@ -327,8 +332,27 @@ static unsigned long now_us(void) {
 }
 
 /* Best-effort, device-local proof fetched through the scoped USB SSH helper. */
+/* FORK ipad2-ios9 (Fase 5 calendarios reales): «http=» del status. Sin configuración válida, el estado de la
+ * configuración (absent, sin-config, config-invalida); con ella, el resultado de la última petición. */
+static const char *http_status_name(void) {
+  if (g_http_state[0] != 'p') return g_http_state;
+  return g_http_last_result == 1 ? "ok" : g_http_last_result == 2 ? "error" : "pendiente";
+}
+
+/* HH:MM (hora local del iPad) del último 200; vacío si aún no hay. */
+static const char *http_last_sync_text(void) {
+  static char text[8];
+  struct tm local;
+  time_t when = (time_t)g_http_last_success;
+  text[0] = '\0';
+  if (g_http_last_success <= 0 || localtime_r(&when, &local) == NULL) return text;
+  (void)strftime(text, sizeof text, "%H:%M", &local);
+  return text;
+}
+
 static void write_acceptance_record(void) {
-  char record[1536];
+  char record[2048];
+  const char *last_sync = http_last_sync_text(); /* FORK ipad2-ios9 (Fase 5 calendarios reales) */
   unsigned long next_heartbeat = g_status_heartbeat + 1;
   time_t written_at = time(NULL);
   const char *state = g_state == POCKET_STATE_RUNNING
@@ -351,6 +375,7 @@ static void write_acceptance_record(void) {
     "lifecycle=%s\nlifecycle_pauses=%lu\n"
     "http=%s\nhttp_ok=%lu\nhttp_fallos=%lu\nhttp_rechazadas=%lu\nhttp_ultimo_status=%d\n"
     "http_ultimo_bytes=%lu\nhttp_ultimo_intento=%ld\nhttp_ultimo_exito=%ld\n"
+    "http_ultima_sync=%s\ncache_disco=%s\ncache_disco_bytes=%lu\n"
     "orientation=%d\norientation_turns=%lu\n"
     "svc=%s\nerror=%s\n",
     POCKET_BUILD_ID,
@@ -386,7 +411,7 @@ static void write_acceptance_record(void) {
     g_window_us,
     g_foreground ? "active" : "paused",
     g_lifecycle_pauses,
-    g_http_state,
+    http_status_name(),
     g_http_ok,
     g_http_failures,
     g_http_rejected,
@@ -394,6 +419,9 @@ static void write_acceptance_record(void) {
     g_http_last_bytes,
     g_http_last_attempt,
     g_http_last_success,
+    last_sync,
+    g_cache_state,
+    g_cache_bytes,
     g_device_orientation,
     g_orientation_turns,
     POCKET_SVC_STATE_NAME(),
@@ -1235,6 +1263,8 @@ static int boot_embedded_runtime(void) {
  *   - El token se lee de un archivo 600 fuera del bundle; NUNCA se escribe en el status ni en logs, y el
  *     guest solo recibe un marcador.
  *   - Fuera del primer plano (N4h) se cancelan las peticiones y get() devuelve 0.
+ *   - Fase 5 calendarios reales: cabecera opcional x-vercel-protection-bypass (campo "bypass" del archivo),
+ *     caché en disco globalThis.cacheCalendario, y status http=pendiente|ok|error + http_ultima_sync=HH:MM.
  * ======================================================================== */
 #define POCKET_HTTP_CONFIG_PATH "/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json"
 #define POCKET_HTTP_CONFIG_MAX 4096
@@ -1248,6 +1278,14 @@ static int boot_embedded_runtime(void) {
 #define POCKET_HTTP_TIMEOUT_RESOURCE 35.0
 #define POCKET_HTTP_TLS12 8 /* kTLSProtocol12 de Security/SecureTransport.h */
 #define POCKET_HTTP_GUEST_TOKEN "gestionado-por-el-host"
+/* FORK ipad2-ios9 (Fase 5 calendarios reales): secreto OPCIONAL «Protection Bypass for Automation» de Vercel
+ * (campo "bypass" del mismo archivo). Se envía como cabecera x-vercel-protection-bypass; nunca al guest ni al status. */
+#define POCKET_HTTP_BYPASS_MIN 16
+#define POCKET_HTTP_BYPASS_MAX 128
+/* Caché en disco del guest (globalThis.cacheCalendario): fuera del bundle, 600, escritura atómica. */
+#define POCKET_CACHE_PATH "/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json"
+#define POCKET_CACHE_TMP_PATH "/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json.tmp"
+#define POCKET_CACHE_MAX (1024U * 1024U)
 
 typedef enum {
   POCKET_HTTP_FREE = 0,
@@ -1278,6 +1316,7 @@ static PocketHttpSlot g_http_slots[POCKET_HTTP_SLOTS];
 static char g_http_base[POCKET_HTTP_BASE_MAX + 1];
 static size_t g_http_base_length;
 static char g_http_authorization[POCKET_HTTP_TOKEN_MAX + 8];
+static char g_http_bypass[POCKET_HTTP_BYPASS_MAX + 1];
 static double g_http_interval_min = 15.0;
 static id g_http_session;
 static int32_t g_http_next_handle = 1;
@@ -1417,8 +1456,10 @@ static void http_slot_finish(PocketHttpSlot *slot, int status) {
   if (status >= 200 && status < 300) {
     g_http_ok += 1;
     g_http_last_success = (long)time(NULL);
+    g_http_last_result = 1;
   } else {
     g_http_failures += 1;
+    g_http_last_result = 2;
   }
 }
 
@@ -1531,6 +1572,7 @@ static const char *http_load_config(JSContext *context) {
   JSValue url_value;
   JSValue token_value;
   JSValue interval_value;
+  JSValue bypass_value;
   int descriptor = open(POCKET_HTTP_CONFIG_PATH, O_RDONLY | O_NOFOLLOW);
   if (descriptor < 0) return "sin-config";
   if (fstat(descriptor, &info) != 0 || !S_ISREG(info.st_mode) || info.st_uid != getuid() ||
@@ -1558,6 +1600,7 @@ static const char *http_load_config(JSContext *context) {
   url_value = JS_GetPropertyStr(context, config, "url");
   token_value = JS_GetPropertyStr(context, config, "token");
   interval_value = JS_GetPropertyStr(context, config, "intervaloMin");
+  bypass_value = JS_GetPropertyStr(context, config, "bypass");
   if (JS_IsString(url_value) && JS_IsString(token_value)) {
     size_t url_length = 0;
     size_t token_length = 0;
@@ -1580,6 +1623,27 @@ static const char *http_load_config(JSContext *context) {
       g_http_interval_min = minutes;
     }
   }
+  /* FORK ipad2-ios9 (Fase 5 calendarios reales): "bypass" es opcional; si está y no es válido, la config entera
+   * se rechaza (mejor «config-invalida» que un 401 de Vercel difícil de diagnosticar). */
+  if (!JS_IsUndefined(bypass_value) && result[0] == 'p') {
+    size_t bypass_length = 0;
+    const char *bypass = JS_IsString(bypass_value) ? JS_ToCStringLen(context, &bypass_length, bypass_value) : NULL;
+    size_t index;
+    int valid = bypass != NULL && bypass_length >= POCKET_HTTP_BYPASS_MIN && bypass_length <= POCKET_HTTP_BYPASS_MAX;
+    for (index = 0; valid && index < bypass_length; index += 1) {
+      if (!http_token_char(bypass[index])) valid = 0;
+    }
+    if (valid) {
+      for (index = 0; index < bypass_length; index += 1) g_http_bypass[index] = bypass[index];
+      g_http_bypass[bypass_length] = '\0';
+    } else {
+      g_http_base_length = 0;
+      http_wipe(g_http_authorization, sizeof g_http_authorization);
+      result = "config-invalida";
+    }
+    if (bypass != NULL) JS_FreeCString(context, bypass);
+  }
+  JS_FreeValue(context, bypass_value);
   JS_FreeValue(context, interval_value);
   JS_FreeValue(context, token_value);
   JS_FreeValue(context, url_value);
@@ -1646,6 +1710,7 @@ static JSValue http_js_get(JSContext *context, JSValueConst this_value, int argc
   send_void_bool(request, "setHTTPShouldHandleCookies:", NO);
   http_set_header(request, "Accept", "application/json");
   http_set_header(request, "Authorization", g_http_authorization);
+  if (g_http_bypass[0] != '\0') http_set_header(request, "x-vercel-protection-bypass", g_http_bypass);
   slot->body = (uint8_t *)malloc(POCKET_HTTP_BODY_MAX);
   if (slot->body == NULL) return JS_NewInt32(context, 0);
   task = send_id_object(g_http_session, "dataTaskWithRequest:", request);
@@ -1713,6 +1778,104 @@ static JSValue http_js_cancel(JSContext *context, JSValueConst this_value, int a
   return JS_UNDEFINED;
 }
 
+/*
+ * FORK ipad2-ios9 (Fase 5 calendarios reales): caché en disco del guest. El runtime nativo no monta el módulo
+ * «fs» de PocketJS, así que sin esto el guest no puede ver lo último descargado sin conexión.
+ *   cacheCalendario.leer()        -> texto | null   (null: no hay archivo, o no es regular/propio/600/<= 1 MiB)
+ *   cacheCalendario.escribir(txt) -> true | false   (<= 1 MiB; temporal 600 + rename: nunca un archivo a medias)
+ * Ruta fija fuera del bundle; O_NOFOLLOW (sin enlaces simbólicos). El contenido son eventos ya normalizados
+ * (sin URL ni clave). El status solo dice cache_disco=sin-archivo|ok|error y cache_disco_bytes.
+ */
+static JSValue cache_js_leer(JSContext *context, JSValueConst this_value, int argc, JSValueConst *argv) {
+  struct stat info;
+  char *buffer;
+  size_t total = 0;
+  ssize_t count;
+  JSValue result;
+  int descriptor;
+  (void)this_value;
+  (void)argc;
+  (void)argv;
+  descriptor = open(POCKET_CACHE_PATH, O_RDONLY | O_NOFOLLOW);
+  if (descriptor < 0) {
+    g_cache_state = "sin-archivo";
+    return JS_NULL;
+  }
+  if (fstat(descriptor, &info) != 0 || !S_ISREG(info.st_mode) || info.st_uid != getuid() ||
+      (info.st_mode & 077) != 0 || info.st_size < 2 || (size_t)info.st_size > POCKET_CACHE_MAX) {
+    (void)close(descriptor);
+    g_cache_state = "error";
+    return JS_NULL;
+  }
+  buffer = (char *)malloc((size_t)info.st_size);
+  if (buffer == NULL) {
+    (void)close(descriptor);
+    g_cache_state = "error";
+    return JS_NULL;
+  }
+  while (total < (size_t)info.st_size) {
+    count = read(descriptor, buffer + total, (size_t)info.st_size - total);
+    if (count <= 0) break;
+    total += (size_t)count;
+  }
+  (void)close(descriptor);
+  if (total != (size_t)info.st_size) {
+    free(buffer);
+    g_cache_state = "error";
+    return JS_NULL;
+  }
+  result = JS_NewStringLen(context, buffer, total);
+  free(buffer);
+  g_cache_state = "ok";
+  g_cache_bytes = (unsigned long)total;
+  return result;
+}
+
+static JSValue cache_js_escribir(JSContext *context, JSValueConst this_value, int argc, JSValueConst *argv) {
+  size_t length = 0;
+  size_t written = 0;
+  ssize_t count;
+  const char *text;
+  int descriptor;
+  int ok;
+  (void)this_value;
+  if (argc < 1 || !JS_IsString(argv[0])) return JS_FALSE;
+  text = JS_ToCStringLen(context, &length, argv[0]);
+  if (text == NULL) {
+    JS_FreeValue(context, JS_GetException(context));
+    return JS_FALSE;
+  }
+  if (length < 2 || length > POCKET_CACHE_MAX) {
+    JS_FreeCString(context, text);
+    g_cache_state = "error";
+    return JS_FALSE;
+  }
+  descriptor = open(POCKET_CACHE_TMP_PATH, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600);
+  if (descriptor < 0) {
+    JS_FreeCString(context, text);
+    g_cache_state = "error";
+    return JS_FALSE;
+  }
+  ok = fchmod(descriptor, 0600) == 0;
+  while (ok && written < length) {
+    count = write(descriptor, text + written, length - written);
+    if (count <= 0) ok = 0;
+    else written += (size_t)count;
+  }
+  if (ok && fsync(descriptor) != 0) ok = 0;
+  if (close(descriptor) != 0) ok = 0;
+  JS_FreeCString(context, text);
+  if (ok && rename(POCKET_CACHE_TMP_PATH, POCKET_CACHE_PATH) != 0) ok = 0;
+  if (!ok) {
+    (void)unlink(POCKET_CACHE_TMP_PATH);
+    g_cache_state = "error";
+    return JS_FALSE;
+  }
+  g_cache_state = "ok";
+  g_cache_bytes = (unsigned long)length;
+  return JS_TRUE;
+}
+
 static int32_t http_extension_boot(JSContext *context, const uint8_t *pak, size_t pak_length,
                                    int32_t viewport_width, int32_t viewport_height) {
   JSValue global;
@@ -1727,6 +1890,7 @@ static int32_t http_extension_boot(JSContext *context, const uint8_t *pak, size_
   if (g_http_session == NULL) {
     g_http_base_length = 0;
     http_wipe(g_http_authorization, sizeof g_http_authorization);
+    http_wipe(g_http_bypass, sizeof g_http_bypass);
   }
   global = JS_GetGlobalObject(context);
   http = JS_NewObject(context);
@@ -1740,6 +1904,13 @@ static int32_t http_extension_boot(JSContext *context, const uint8_t *pak, size_
     status |= JS_SetPropertyStr(context, backend, "token", JS_NewString(context, POCKET_HTTP_GUEST_TOKEN));
     status |= JS_SetPropertyStr(context, backend, "intervaloMin", JS_NewFloat64(context, g_http_interval_min));
     status |= JS_SetPropertyStr(context, global, "__CALENDARIO_BACKEND", backend);
+    /* FORK ipad2-ios9 (Fase 5 calendarios reales): caché en disco, solo con configuración válida. */
+    {
+      JSValue cache = JS_NewObject(context);
+      status |= JS_SetPropertyStr(context, cache, "leer", JS_NewCFunction(context, cache_js_leer, "leer", 0));
+      status |= JS_SetPropertyStr(context, cache, "escribir", JS_NewCFunction(context, cache_js_escribir, "escribir", 1));
+      status |= JS_SetPropertyStr(context, global, "cacheCalendario", cache);
+    }
   }
   JS_FreeValue(context, global);
   if (status < 0) {
@@ -1764,6 +1935,7 @@ static void http_extension_shutdown(int32_t gl_context_current) {
   }
   g_http_base_length = 0;
   http_wipe(g_http_authorization, sizeof g_http_authorization);
+  http_wipe(g_http_bypass, sizeof g_http_bypass);
 }
 
 static const PocketNativeExtensionV1 g_http_extension = {
