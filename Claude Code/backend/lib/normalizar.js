@@ -25,6 +25,15 @@ export function textoPlano(html) {
     .trim();
 }
 
+/**
+ * Fase 5 «calendarios reales» (2026-11-11): la UTM usa su dirección iCal PÚBLICA, que solo trae libre/ocupado
+ * (SUMMARY «Busy»/«Ocupado», o sin SUMMARY). Esos eventos se muestran como «Ocupado», sin lugar ni notas.
+ */
+export const TITULO_OCUPADO = "Ocupado";
+const RE_OCUPADO = /^(busy|ocupado|occupied|besetzt|occupé|occupato)$/i;
+/** Calendarios cuyo feed es solo libre/ocupado: un evento sin título también es «Ocupado». */
+export const SOLO_OCUPADO = ["utm"];
+
 export function recortar(s, n) {
   return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
 }
@@ -35,7 +44,8 @@ export function idCorto(calendario, uid, instancia) {
 
 /**
  * @param {{ eventos: any[], zonas: Record<string, number|null> }} ical   resultado de analizarIcal
- * @param {{ calendario: string, desde: string, hasta: string, correo?: string }} o
+ * @param {{ calendario: string, desde: string, hasta: string, correo?: string, soloOcupado?: boolean }} o
+ *   soloOcupado (por defecto: calendario en SOLO_OCUPADO): un evento sin título es «Ocupado».
  * @returns {{ eventos: object[], avisos: number }}
  */
 export function normalizarIcal(ical, o) {
@@ -45,6 +55,7 @@ export function normalizarIcal(ical, o) {
   const desdeDia = paredDeClave(o.desde) / DIA;
   const hastaDia = paredDeClave(o.hasta) / DIA;
   const correo = (o.correo || "").trim().toLowerCase();
+  const soloOcupado = o.soloOcupado === undefined ? SOLO_OCUPADO.indexOf(o.calendario) >= 0 : !!o.soloOcupado;
 
   /** Zona de un DATE-TIME: IANA, desfase fijo (número) o UTC (0). */
   function zonaDe(f) {
@@ -68,7 +79,9 @@ export function normalizarIcal(ical, o) {
     if (inicio.dia !== undefined) {
       if (!(inicio.dia < hastaDia && fin.finDia > desdeDia)) return;
     } else if (!(inicio.ms < hastaMs && fin.finMs > desdeMs)) return;
-    const titulo = recortar(textoPlano(ev.resumen), TOPES_V2.titulo) || "(Sin título)";
+    const resumen = textoPlano(ev.resumen);
+    const ocupado = RE_OCUPADO.test(resumen) || (!resumen && soloOcupado);
+    const titulo = ocupado ? TITULO_OCUPADO : recortar(resumen, TOPES_V2.titulo) || "(Sin título)";
     const e = { id: idCorto(o.calendario, uid, instancia), calendario: o.calendario, titulo };
     if (inicio.dia !== undefined) {
       e.inicio = claveFecha(dePared(inicio.dia * DIA));
@@ -78,6 +91,10 @@ export function normalizarIcal(ical, o) {
       e.inicio = isoSalida(inicio.ms);
       e.fin = isoSalida(fin.finMs);
       e.todoElDia = false;
+    }
+    if (ocupado) {
+      salida.push(e); // libre/ocupado: ni lugar ni notas
+      return;
     }
     const lugar = recortar(textoPlano(ev.lugar), TOPES_V2.lugar);
     if (lugar) e.lugar = lugar;

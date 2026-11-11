@@ -247,3 +247,15 @@ describe("piezas de Vercel", () => {
     }
   });
 });
+
+describe("UTM por dirección iCal pública (libre/ocupado)", () => {
+  test("el feed público de la UTM sale como «Ocupado» junto a los detalles de despacho y personal", async () => {
+    const publico = ics(["BEGIN:VEVENT", "UID:b1@ejemplo.invalid", "DTSTART:20261110T140000Z", "DTEND:20261110T160000Z", "SUMMARY:Busy", "END:VEVENT"].join("\r\n"), ["BEGIN:VEVENT", "UID:b2@ejemplo.invalid", "DTSTART:20261111T140000Z", "DTEND:20261111T150000Z", "END:VEVENT"].join("\r\n"));
+    const manejar = crearManejador({ entorno: ENTORNO, ahora: () => AHORA, registrar: () => {}, descargar: async (url) => (url === URLS.utm ? publico : FEEDS[url]!) });
+    const r = await manejar({ method: "GET", url: "/api/calendario?desde=2026-11-01&hasta=2026-12-01", headers: { authorization: "Bearer " + CLAVE } });
+    const ev = JSON.parse(r.body).eventos as { calendario: string; titulo: string }[];
+    expect(ev.filter((e) => e.calendario === "utm").map((e) => e.titulo)).toEqual(["Ocupado", "Ocupado"]);
+    expect(ev.filter((e) => e.calendario === "despacho").map((e) => e.titulo)).toEqual(["Audiencia ficticia"]);
+    expect(normalizarRespuesta(r.body).eventos.filter((e) => e.calendario === "utm").every((e) => e.titulo === "Ocupado")).toBe(true);
+  });
+});

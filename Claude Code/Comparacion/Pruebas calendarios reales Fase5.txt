@@ -38,10 +38,10 @@ bun test v1.4.2 (744846f84)
 tests\navegacion.test.ts:
 nodos montados en la vista de 3 días: 366
 
- 397 pass
+ 401 pass
  0 fail
- 6330 expect() calls
-Ran 397 tests across 20 files. [76.23s]
+ 6342 expect() calls
+Ran 401 tests across 20 files. [67.76s]
 
 === 5. Oráculo Python (stdlib + tzdata si está en PYTHONPATH)
 

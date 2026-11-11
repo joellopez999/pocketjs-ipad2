@@ -91,7 +91,7 @@ git -C upstream/pocketjs status --short     # debe salir vacío
 (cd upstream/pocketjs && bun install --frozen-lockfile --ignore-scripts)
 
 # 2. Regresión y comprobaciones sin compilar.
-bun test --no-env-file ./tests                                   # se esperan 397 pass (… + 28 de escritorio §14/§16 + 18 de fuente §15/§19 + 11 del cierre N4g + 20 de red host + 14 de desplazamiento §17 + 14 de «dia actual y mes» §18 + 48 de «calendarios reales» §19, Resultado.md)
+bun test --no-env-file ./tests                                   # se esperan 401 pass (… + 28 de escritorio §14/§16 + 18 de fuente §15/§19 + 11 del cierre N4g + 20 de red host + 14 de desplazamiento §17 + 14 de «dia actual y mes» §18 + 52 de «calendarios reales» §19, Resultado.md)
 bun --no-env-file nativo/herramientas/generar_toolchain.ts --check
 
 # 3. Compilación nativa (lo primero que crea un objeto de PocketJS para iOS 9).
@@ -999,12 +999,14 @@ Solo usa POSIX (`fchmod`, `fsync`, `rename`, `unlink`, `localtime_r`, `strftime`
 **TLS medido desde Windows (no desde el iPad):**
 - La cadena de `*.vercel.app` es Google Trust Services WR1 → GTS Root R1 → firma cruzada de **GlobalSign Root CA**, una raíz de 1998 presente en iOS 9. Esa firma cruzada vence el 2028-01-28.
 - Acepta TLS 1.2 con ECDHE-RSA-AES-GCM y curvas P-256 y P-384.
-- La prueba definitiva se hace con Safari en el iPad (Resultado.md, G4).
+- Joel lo confirmó en Safari del iPad el 2026-11-11 (G4).
 
 **Pruebas nuevas:**
 - `tests/ical recurrentes.test.ts` (11);
-- `tests/ical zonas y todo el dia.test.ts` (13);
-- `tests/backend calendarios.test.ts` (12);
+- `tests/ical zonas y todo el dia.test.ts` (16, con 3 de la UTM libre/ocupado);
+- `tests/backend calendarios.test.ts` (13);
 - `tests/calendarios reales.test.ts` (12).
 
-`tests/fuente.test.ts` está reescrita para v2 (18). La suite completa da 397 pass.
+`tests/fuente.test.ts` está reescrita para v2 (18). La suite completa da 401 pass.
+
+**Ajuste del 2026-11-11 (decisión de Joel):** la UTM usa su dirección iCal pública (solo libre/ocupado). Sus eventos salen como «Ocupado», sin lugar ni notas (`backend/lib/normalizar.js`, `SOLO_OCUPADO`). El TLS a `*.vercel.app` está confirmado en Safari del iPad.

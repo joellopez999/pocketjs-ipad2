@@ -68,6 +68,7 @@ GET /api/salud → {"ok":true}  (sin clave, sin datos: para comprobar el TLS des
 | Zonas | TZID IANA (vía `Intl`), `…Z` y hora flotante (se toma Guayaquil). Para una TZID no IANA (Outlook), el `VTIMEZONE` de un solo desfase. Las recurrencias se expanden en la hora local de la TZID, así que una reunión de las 9:00 de New York sigue a las 9:00 de New York cuando allí cambia el horario. |
 | Todo el día | `VALUE=DATE`, con fin exclusivo. Sin `DTEND` dura 1 día; `DURATION` en días. |
 | Texto | Se desdoblan las líneas plegadas, se interpretan los escapes `\n \, \; \\` y el HTML pasa a texto. Si falta el título, sale «(Sin título)». `VALARM` se ignora. |
+| UTM libre/ocupado | Decisión de Joel (2026-11-11): la UTM usa su dirección iCal **pública**, que solo trae «Busy»/«Ocupado». Todo evento con ese título (en cualquier calendario), y todo evento **sin título** de la UTM, sale como **«Ocupado»**, sin lugar ni notas. En despacho y personal, un evento sin título sigue siendo «(Sin título)». |
 | Rechazadas | Si existe `CORREO_<CAL>` (opcional), se ocultan las invitaciones con `PARTSTAT=DECLINED` para ese correo. |
 
 **Caché del backend:**
@@ -137,8 +138,7 @@ ssh mobile@<ipad> 'chmod 600 /var/mobile/Library/Preferences/dev.local.calendari
 | 2 | GTS Root R1 (firma cruzada) | **GlobalSign Root CA**, en el almacén de iOS 9 | **2028-01-28** |
 
 - **TLS 1.2:** acepta `ECDHE-RSA-AES128-GCM-SHA256` y `ECDHE-RSA-AES256-GCM-SHA384`, con curvas P-256 y P-384, que es lo que ofrece iOS 9.
-- **Conclusión:** iOS 9 **debería** aceptar el certificado.
-- **Prueba definitiva (G4):** en Safari del iPad, abrir `https://<nombre>.vercel.app/api/salud`, o cualquier subdominio de `vercel.app`. Si sale una página de Vercel, el TLS se aceptó.
+- **Conclusión:** iOS 9 acepta el certificado. **Joel lo CONFIRMÓ en Safari del iPad el 2026-11-11 (G4).**
 - **Riesgos:**
   - Vercel cambia de emisor al renovar, por ejemplo a Let's Encrypt, cuya raíz ISRG Root X1 no está en iOS 9;
   - la firma cruzada de GlobalSign caduca en 2028.
@@ -151,9 +151,8 @@ ssh mobile@<ipad> 'chmod 600 /var/mobile/Library/Preferences/dev.local.calendari
 ## 7. Qué hace Joel (Claude no hace ninguno de estos pasos)
 
 **Google:**
-- **G1.** Con la cuenta UTM, en calendar.google.com → ⚙ Configuración → tu calendario → «Integrar el calendario», comprobar si aparece la «**Dirección secreta en formato iCal**». Abrirla en una ventana privada y mirar si el `.ics` trae los títulos (`SUMMARY:`) o solo «Ocupado».
-  - Si no aparece, o solo trae «Ocupado», el admin de la UTM la bloqueó. En ese caso, avisar y pasar a la reserva (ruta B, encargo aparte).
-- **G2.** Copiar la dirección secreta de cada cuenta (UTM, despacho y personal). No pegarla en el chat, en el repo ni en documentos.
+- **G1 (resuelto, 2026-11-11).** La UTM usará su **dirección pública en formato iCal**: Configuración → tu calendario → «Integrar el calendario» → «Dirección pública en formato iCal». Solo funciona si el calendario está «disponible públicamente» con «Ver solo información de libre/ocupado». Trae solo «Busy»/«Ocupado», y la app lo muestra como «Ocupado».
+- **G2.** Copiar la dirección **pública** de la UTM y la **secreta** del despacho y de la personal. Aunque la de la UTM es pública, también va solo en Vercel (`ICAL_UTM`). No pegarlas en el chat, en el repo ni en documentos.
 - **G3.** Si una dirección se filtra, pulsar «Restablecer» en esa misma pantalla y actualizar la variable en Vercel.
 
 **Vercel** (cuenta de Joel; solo *preview*, nunca `--prod` sin aprobación expresa):
@@ -164,7 +163,7 @@ ssh mobile@<ipad> 'chmod 600 /var/mobile/Library/Preferences/dev.local.calendari
   - opcionalmente, `CORREO_UTM`, `CORREO_DESPACHO` y `CORREO_PERSONAL`.
 - **V3.** En Settings → Deployment Protection, generar «Protection Bypass for Automation» y ponerlo como `bypass` en el archivo del iPad.
 - **V4.** `npx vercel deploy`, **sin** `--prod`. Después, `npx vercel alias set <url-del-preview> <nombre>.vercel.app` para tener una URL estable.
-- **G4.** La comprobación de TLS de §6.
+- **G4 (hecho, 2026-11-11).** TLS confirmado en Safari del iPad.
 
 **Mac e iPad:**
 - **M1.** Recompilar el host y el `.pocket` (cambió `host.c`), verificar e instalar.

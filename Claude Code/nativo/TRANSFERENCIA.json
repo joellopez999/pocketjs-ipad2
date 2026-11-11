@@ -182,8 +182,8 @@
     },
     {
       "ruta": "backend/lib/normalizar.js",
-      "bytes": 9130,
-      "sha256": "624d3dc031edcd173aa6e176f98c921e5dabaae6ad4dfc8993b23ae923bfb3b2"
+      "bytes": 10078,
+      "sha256": "66921cf27116cd60cce5635bddc25f1628fe303ca63d4e690525594f43affa1d"
     },
     {
       "ruta": "backend/lib/recurrencia.js",
@@ -212,8 +212,8 @@
     },
     {
       "ruta": "docs/CONTRATO_BACKEND_CALENDARIO.md",
-      "bytes": 13780,
-      "sha256": "bc5ddb113dafd4b5896cc187a3bfd843c4feee8f841f84e085ad9f7e1fcc1abb"
+      "bytes": 14060,
+      "sha256": "c00e972fc2552b84f3f7970f2b4f98c499dd6df9d9dd061ed91d06d9968fb16a"
     },
     {
       "ruta": "docs/INFORME_IOS9.md",
@@ -222,8 +222,8 @@
     },
     {
       "ruta": "docs/NATIVO_IPAD2_IOS9.md",
-      "bytes": 66382,
-      "sha256": "6b73686249c02e9a57fde1eb59cf4f9aa1fe1af74ecd7840e73f7baedb53a5ff"
+      "bytes": 66671,
+      "sha256": "31610ef860a617c1c6f6271726b74062926f836961b9a1e3e7735de4cbc3b04d"
     },
     {
       "ruta": "nativo/herramientas/alcance_c.ts",
@@ -467,8 +467,8 @@
     },
     {
       "ruta": "tests/backend calendarios.test.ts",
-      "bytes": 16541,
-      "sha256": "b260e1fce0b87b38189961bf30a72f640e70e248d57e51a0bd992e094f1fc54f"
+      "bytes": 17792,
+      "sha256": "d8c785b3d69f7179c4811c60654c5b25f236a412df4694856dab25c46d119e43"
     },
     {
       "ruta": "tests/calendarios reales.test.ts",
@@ -542,8 +542,8 @@
     },
     {
       "ruta": "tests/ical zonas y todo el dia.test.ts",
-      "bytes": 11697,
-      "sha256": "e35fa6389d4c7d6b1388840940f01a9de631004697d9468d514b7b50c04e858f"
+      "bytes": 13754,
+      "sha256": "2ab30256c44a1a223c0ec8059088226ca3b268d6ad0d2710766646303cf2f889"
     },
     {
       "ruta": "tests/modelo.test.js",

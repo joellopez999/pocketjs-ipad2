@@ -141,3 +141,29 @@ describe("texto, privacidad e identificadores", () => {
     expect(analizarIcal("").eventos).toEqual([]);
   });
 });
+
+describe("UTM con dirección iCal PÚBLICA (solo libre/ocupado, 2026-11-11)", () => {
+  const busy = (uid: string, resumen: string | null, extra: string[] = []) =>
+    ev([`UID:${uid}@ejemplo.invalid`, "DTSTART:20261110T140000Z", "DTEND:20261110T150000Z", ...(resumen === null ? [] : ["SUMMARY:" + resumen]), ...extra]);
+
+  test("«Busy», «Ocupado» o sin título en la UTM → «Ocupado», sin lugar ni notas aunque vinieran", () => {
+    const r = eventos([busy("a", "Busy"), busy("b", "Ocupado", ["LOCATION:Aula 1", "DESCRIPTION:no debería salir"]), busy("c", null), busy("d", "busy")].join("\n"), undefined, undefined, { calendario: "utm" });
+    expect(r.eventos.map((e) => e.titulo)).toEqual(["Ocupado", "Ocupado", "Ocupado", "Ocupado"]);
+    for (const e of r.eventos) expect(Object.keys(e).sort()).toEqual(["calendario", "fin", "id", "inicio", "titulo", "todoElDia"]);
+    expect(r.eventos.map((e) => e.calendario)).toEqual(["utm", "utm", "utm", "utm"]);
+  });
+
+  test("libre/ocupado también en todo el día y en recurrentes; ids distintos por instancia", () => {
+    const r = eventos([
+      ev(["UID:td@ejemplo.invalid", "DTSTART;VALUE=DATE:20261112", "DTEND;VALUE=DATE:20261113", "SUMMARY:Busy"]),
+      ev(["UID:rec@ejemplo.invalid", "DTSTART;TZID=America/Guayaquil:20261102T090000", "DTEND;TZID=America/Guayaquil:20261102T100000", "RRULE:FREQ=WEEKLY;COUNT=2", "SUMMARY:Busy"]),
+    ].join("\n"), undefined, undefined, { calendario: "utm" });
+    expect(r.eventos.map((e) => [e.titulo, e.inicio])).toEqual([["Ocupado", "2026-11-02T09:00:00-05:00"], ["Ocupado", "2026-11-09T09:00:00-05:00"], ["Ocupado", "2026-11-12"]]);
+    expect(new Set(r.eventos.map((e) => e.id)).size).toBe(3);
+  });
+
+  test("en despacho y personal un «Busy» también es «Ocupado», pero un evento sin título sigue siendo «(Sin título)»", () => {
+    const p = eventos([busy("a", "Busy"), busy("b", null), busy("c", "Busy meeting")].join("\n"));
+    expect(p.eventos.map((e) => e.titulo).sort()).toEqual(["(Sin título)", "Busy meeting", "Ocupado"]);
+  });
+});

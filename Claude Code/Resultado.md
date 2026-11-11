@@ -383,6 +383,21 @@ Se borró el stub v1, `backend/manejador.js`; `google.js` queda como reserva B. 
 
 Los pasos manuales de Joel están en §5 y, con más detalle, en `docs/CONTRATO_BACKEND_CALENDARIO.md` §7.
 
+### Ajuste tras las decisiones de Joel (2026-11-11)
+
+Joel decidió: «La UTM usará su dirección iCal pública, que solo trae eventos "Ocupado" o "Busy": muéstralos como Ocupado. TLS en el iPad confirmado en Safari.»
+
+- **UTM libre/ocupado** (`backend/lib/normalizar.js`):
+  - Todo evento titulado «Busy» u «Ocupado», en cualquier calendario, sale como **«Ocupado»**, sin lugar ni notas aunque el feed los trajera.
+  - En la UTM también sale así un evento **sin título**. En despacho y personal sigue siendo «(Sin título)».
+  - Vale igual para los eventos de todo el día y para los recurrentes.
+  - El color sigue siendo el de UTM. No hay cambio de contrato ni en la app ni en el host.
+- **G1 resuelto:** la UTM usa la dirección **pública**. Solo funciona con el calendario «disponible públicamente — ver solo libre/ocupado». También va solo en Vercel, en `ICAL_UTM`.
+- **G4 hecho:** TLS a `*.vercel.app` confirmado en Safari del iPad.
+- **Pruebas:** +4: 3 en `tests/ical zonas y todo el dia.test.ts` y 1 en `tests/backend calendarios.test.ts`.
+- **Validación:** `tools/validar.sh` → **TODO OK**, con 401 pass y 0 fail. La salida reemplaza a la anterior en `Comparacion\Pruebas calendarios reales Fase5.txt`.
+- **Sin cambios:** el `.pocket` y `host.c`, porque el cambio es solo del backend.
+
 ## Día actual, mes deslizable y giro 180° Fase 4l, 2026-11-11 («Encargo dia actual y mes Fase4l.txt»): esquema APROBADO e implementado
 
 Estado: Joel aprobó el esquema (2026-11-11): opción A para el giro, sin quitar los botones « ». Implementado; ver «Qué se aplicó (Fase 4l)» al final de esta sección.
