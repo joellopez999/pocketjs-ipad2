@@ -1,239 +1,191 @@
-# Contrato backend ↔ iPad: Google Calendar UTM en solo lectura (Fase 5, 2026-11-09)
+# Contrato backend ↔ iPad, v2: tres calendarios de Google en solo lectura (Fase 5 «calendarios reales», 2026-11-11)
 
-Estado: **app, contrato, stub de backend con fixtures y puente de red en el host (§5, Fase 5 «red host»)**. No hay proyecto OAuth, ni consola de Google, ni despliegue en Vercel, ni secretos reales. La autorización humana la hace Joel aparte (§7).
+Estado: **implementado y probado sin red** (ruta A, dirección secreta iCal, aprobada por Joel el 2026-11-11). No hay despliegue ni secretos reales: el despliegue *preview* en Vercel y las direcciones iCal los pone Joel (§7). La v1 (2026-11-09, un solo calendario por OAuth) queda sustituida; el adaptador OAuth (`backend/google.js`) se conserva como reserva (ruta B).
 
 ## 1. Reglas
 
-- **Solo lectura.** Scope `https://www.googleapis.com/auth/calendar.readonly` (o `calendar.events.readonly`). Nunca escritura.
-- **Dónde viven las credenciales.** El client secret y el refresh token de Google viven **solo en el backend**, en variables de entorno del proyecto. Nunca en el iPad, en el repo ni en el `.pocket`. Hay una prueba (`tests/fuente.test.ts`, «sin secretos») que busca formatos de credenciales de Google en `backend/`, `src/`, `app/`, `docs/`, `tests/`, `perfiles/`, `nativo/` y en el `.pocket`.
-- **El iPad nunca habla con Google.** Solo llama al endpoint del backend con un **token iPad→backend**: opaco, de al menos 32 caracteres y rotativo. No es un token de Google.
-- **Zona y días.** La zona es `America/Guayaquil`. Los días son civiles, como en `src/core/civil.js`.
-- **Sin red, ficticios.** Si no hay red ni caché, la app muestra los ficticios, que también sirven para las pruebas offline.
+- **Solo lectura.** No se crea, edita ni borra nada.
+- **Calendarios:** `utm` (cuenta Workspace de la universidad), `despacho` (López y Socios) y `personal`.
+- **Secretos** (solo en las variables de entorno de Vercel, tipo *Sensitive*, entorno **Preview**):
+  - `ICAL_UTM`, `ICAL_DESPACHO` y `ICAL_PERSONAL`: las direcciones secretas iCal;
+  - `CLAVE_IPAD`: la clave del iPad, de al menos 32 caracteres.
+
+  Nunca van en el repo, en el `.pocket`, en `Resultado.md`, en las respuestas ni en los registros. Hay pruebas que lo comprueban: `tests/fuente.test.ts` («sin secretos») y `tests/backend calendarios.test.ts`.
+- **El iPad nunca habla con Google.** Solo llama a `GET /api/calendario`. La cabecera `Authorization: Bearer <CLAVE_IPAD>` (y, si hace falta, `x-vercel-protection-bypass`) **la pone el host** desde el archivo de configuración (§5). El guest solo ve un marcador.
+- **Zona y días.** La zona es `America/Guayaquil` (UTC−5 fijo) y los días son civiles.
+- **Sin configuración**, la app muestra los ficticios: es el modo de prueba. **Con configuración, nunca hay ficticios.**
 
 ## 2. Endpoint
 
-```yaml
-openapi: 3.0.3
-info: { title: Calendario iPad — backend de solo lectura, version: "1" }
-paths:
-  /api/calendario:
-    get:
-      security: [{ tokenIpad: [] }]
-      parameters:
-        - { name: desde, in: query, required: true, schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' }, description: primer día civil (incluido) }
-        - { name: hasta, in: query, required: true, schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' }, description: día civil EXCLUSIVO; hasta − desde ∈ [1, 120] }
-      responses:
-        "200": { description: OK, headers: { Cache-Control: { schema: { type: string, enum: [no-store] } } },
-                 content: { application/json: { schema: { $ref: "#/components/schemas/Respuesta" } } } }
-        "400": { description: "fechas o ventana inválidas — {\"error\":\"fechas\"|\"ventana\"}" }
-        "401": { description: "sin token o token distinto — {\"error\":\"token\"}" }
-        "405": { description: "método distinto de GET" }
-        "500": { description: "backend mal configurado (token esperado < 32 caracteres)" }
-        "502": { description: "fallo hablando con Google — {\"error\":\"google\"}, sin detalles" }
-components:
-  securitySchemes:
-    tokenIpad: { type: http, scheme: bearer, description: token iPad→backend, NO de Google }
-  schemas:
-    Respuesta:
-      type: object
-      required: [version, zona, desde, hasta, generadoMs, eventos]
-      properties:
-        version: { type: integer, enum: [1] }
-        zona: { type: string, enum: [America/Guayaquil] }
-        desde: { type: string }
-        hasta: { type: string }
-        generadoMs: { type: number, description: instante UTC en ms }
-        eventos: { type: array, maxItems: 600, items: { $ref: "#/components/schemas/Evento" } }
-    Evento:
-      type: object
-      required: [id, titulo, todoElDia]
-      description: >
-        Todo el día: inicio + finExclusivo (YYYY-MM-DD, fin EXCLUSIVO, igual que end.date de Google).
-        Con hora: inicioMs + finMs (instantes UTC en ms, [inicio, fin)).
-      properties:
-        id: { type: string, maxLength: 256 }
-        calendarId: { type: string }
-        titulo: { type: string }
-        todoElDia: { type: boolean }
-        inicio: { type: string }
-        finExclusivo: { type: string }
-        inicioMs: { type: number }
-        finMs: { type: number }
-        categoria: { type: string, enum: [trabajo, clases, audiencias, personal] }
-        colorId: { type: string }
-        ubicacion: { type: string }
-        descripcion: { type: string, description: texto plano }
-        participantes: { type: array, items: { type: string }, description: nombres visibles, sin correos }
-```
-
-La fixture `tests/fixtures/respuesta-backend-v1.json` es la salida **exacta** del stub para `tests/fixtures/google-events-ficticio.json`, y una prueba lo comprueba. Las dos fixtures son ficticias, con dominio `.invalid`.
-
-## 3. Mapeo Google → contrato → modelo de la app
-
-| Google `events.list` (`singleEvents=true`) | Contrato | Modelo de la app (`src/data/contrato.js`) |
-|---|---|---|
-| `status: "cancelled"` | se omite | — |
-| `id` (las instancias recurrentes ya vienen expandidas) | `id` | `id`; los duplicados se descartan |
-| `summary` | `titulo`, o «(Sin título)» si falta | se pasa a los glifos horneados y se recorta a 200 |
-| `start.date` / `end.date` | `todoElDia: true`, `inicio`, `finExclusivo` | igual |
-| `start.dateTime` / `end.dateTime` (RFC 3339) | `todoElDia: false`, `inicioMs`, `finMs` | igual |
-| `colorId`, calendario | `categoria` según el mapa de configuración del backend (`categoriaPorColor` y luego `categoriaPorCalendario`) | si la categoría es desconocida, se quita y cuenta como «personal» |
-| `location` | `ubicacion` | glifos y tope de 200 |
-| `description` (puede traer HTML) | `descripcion` en texto plano (`backend/google.js` `textoPlano`) | glifos y tope de 1000 |
-| `attendees[]` | `participantes`: `displayName`, o la parte local del correo; nunca el correo completo; sin salas (`resource`) | tope de 30 participantes de 80 caracteres |
-| — | — | `origen: "remoto"`, sin `ficticio` |
-
-- **Glifos.** La fuente del iPad solo tiene U+0020–00FF y `– — · … −` (`app/calendario/fonts.json`).
-  - Las comillas tipográficas pasan a rectas y `•` pasa a `·`.
-  - Los emoji se quitan y cualquier otro carácter pasa a `?`.
-  - Ejemplo: «Tutoría Łukasz» se ve como «Tutoría ?ukasz». Si hiciera falta más cobertura, habría que hornear más glifos, a costa de más memoria.
-- **Validación.** `validarLista(lista, { origen: "remoto" })` exige `origen: "remoto"` y rechaza `ficticio: true`. La validación por defecto sigue exigiendo `ficticio: true`. Las dos clases nunca se mezclan en una lista.
-- **Errores.**
-  - Un evento inválido se descarta y se cuenta en `descartados`.
-  - Una respuesta con otra `version` o `zona`, con una ventana de más de 120 días o con un JSON roto se rechaza entera. En ese caso la app conserva lo que ya tenía.
-
-## 4. Comportamiento de la app (`src/data/fuente.js`)
-
-- **Prioridad de fuentes:** remota, luego caché, luego ficticios.
-  - Sin caché, se muestran los ficticios.
-  - Con caché remota, un rango que la caché no cubre sale **vacío** y se pide su ventana. Nunca se rellena con ficticios.
-  - Se conserva un nivel de caché anterior. Así un mes o un día que ya estaba en caché sigue con datos aunque la vista salte meses adelante.
-- **Ventana pedida:**
-  - Va de 7 días antes a 30 días después de lo visible. Lo visible son los 3 días, los 3 siguientes del panel izquierdo y la cuadrícula de 42 días del mes fijo, que desde la Fase 4j siempre está a la vista.
-  - Incluye hoy si el total cabe en 120 días.
-- **Ritmo de peticiones:**
-  - Refresco cada `intervaloMin`: 15 por defecto, configurable entre 1 y 1440.
-  - Separación mínima de 10 s entre peticiones.
-  - Tras un fallo, se reintenta a los 60 s, 120 s, 240 s… con el intervalo como máximo.
-  - Una petición sin respuesta en 30 s se cancela.
-- **Caché:** hoy vive en memoria. Si el host monta el módulo `fs` de PocketJS (capacidad `data.fs`, spec `contracts/spec/fs.ts` del upstream), el `almacen` opcional la persiste. Una caché dañada se ignora.
-- **Indicador en el pie:** un punto de 8 px y un texto corto, en el tema cálido:
-
-| Modo | Texto | Punto | Aviso de la izquierda del pie |
-|---|---|---|---|
-| `sin-red` (el host no tiene `http`, como el iPad 2 hoy) | «Sin red» | gris | DATOS FICTICIOS… |
-| `sin-backend` (hay `http` pero no configuración) | «Sin backend» | gris | DATOS FICTICIOS… |
-| `sincronizando` (primera petición) | «Sincronizando…» | amarillo | DATOS FICTICIOS… |
-| `al-dia` | «Sync 10:15» (o «Sync 8 nov» si es de otro día) | verde | «Calendario UTM — solo lectura» |
-| `copia` (falló, pero hay caché) | «Sin red · copia 10:15», «Token rechazado · copia …», «Error HTTP 500 · copia …», «Sin respuesta · …», «Respuesta inválida · …» | rojo | «Calendario UTM — solo lectura» |
-| `error` (falló y no hay caché) | «Token rechazado», «Sin red»… | rojo | DATOS FICTICIOS… |
-
-## 5. Puente de red en el host (implementado en la Fase 5, «Encargo red host Fase5»)
-
-`nativo/ipad2-ios9/host.c` instala la API que espera `detectarHttp()`. Lo hace como **extensión nativa** del upstream: `pocket_native_extension_v1`, cuyo `boot` recibe el `JSContext`. El diseño completo y sus riesgos están en Resultado.md, en «Red host Fase5».
-
 ```text
-globalThis.http.get(url, cabeceras) -> handle > 0 | 0   // 0: sin config, URL fuera de la base, 2 en vuelo, segundo plano
-globalThis.http.poll(handle) -> null | { status, body } // status 0 = red/TLS/timeout/cuerpo > 512 KiB/cancelada
-globalThis.http.cancel(handle)
-globalThis.__CALENDARIO_BACKEND = { url, token: "gestionado-por-el-host", intervaloMin }   // solo con config válida
+GET /api/calendario?desde=AAAA-MM-DD&hasta=AAAA-MM-DD      (hasta EXCLUSIVO; 1 ≤ hasta − desde ≤ 120 días)
+Authorization: Bearer <CLAVE_IPAD>
+→ 200 application/json; Cache-Control: no-store
+
+400 {"error":"fechas"|"ventana"}   401 {"error":"clave"} (también si hay un parámetro clave/token/key/auth/bypass en la URL)
+405 {"error":"metodo"}             500 {"error":"configuracion"}   502 {"error":"calendarios","fallidos":[…]} (los tres caídos)
+
+GET /api/salud → {"ok":true}  (sin clave, sin datos: para comprobar el TLS desde Safari del iPad)
 ```
 
-- **La petición:**
-  - Solo GET, con `NSURLSession` efímera, TLS ≥ 1.2 y 30 s de timeout.
-  - El delegado va en la cola principal: nunca bloquea el render.
-  - **Un único origen:** la URL debe ser exactamente la base del archivo de configuración, o la base + `?` + una query con caracteres `[A-Za-z0-9-_.=&%]`.
-  - No sigue redirecciones; el 3xx llega al guest como «Error HTTP 3xx».
-  - Cuerpo de 512 KiB como máximo; si se pasa, `status 0`.
-- **Cabeceras:** el host ignora las del guest y pone `Accept: application/json` y `Authorization: Bearer <token del archivo>`. El guest solo ve el marcador `gestionado-por-el-host`.
-- **Segundo plano:** al perder el primer plano se cancelan las peticiones, que terminan con `status 0`, y `get()` devuelve 0. Al volver, el guest reintenta con su espera.
-- **Status:**
-  - Campos `http=absent|sin-config|config-invalida|present`, `http_ok`, `http_fallos`, `http_rechazadas`, `http_ultimo_status`, `http_ultimo_bytes`, `http_ultimo_intento` y `http_ultimo_exito`.
-  - Nunca incluye la URL, el cuerpo ni el token.
-  - `svc` sigue siendo el estado de svcwire USB (`absent`).
-
-### 5.1 Cómo colocar el archivo de configuración en el iPad (Joel)
-
-El archivo es `/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json`. Está fuera del bundle firmado, fuera del repo y fuera del `.pocket`.
+### Respuesta v2
 
 ```json
-{ "url": "https://<tu-proyecto>.vercel.app/api/calendario", "token": "<IPAD_API_TOKEN, ≥ 32 caracteres [A-Za-z0-9._~+/=-]>", "intervaloMin": 15 }
+{ "version": 2, "zona": "America/Guayaquil", "desde": "2026-10-01", "hasta": "2027-01-01",
+  "generado": "2026-11-11T09:41:00-05:00", "fallidos": [], "avisos": 0,
+  "eventos": [
+    { "id": "9f3c1a7be2d04c55", "calendario": "utm", "titulo": "Derecho Procesal Civil",
+      "inicio": "2026-11-11T09:30:00-05:00", "fin": "2026-11-11T11:00:00-05:00", "todoElDia": false,
+      "lugar": "Aula 204", "descripcion": "Unidad 3: recursos" },
+    { "id": "0b77e1c9a4f2d318", "calendario": "personal", "titulo": "Feriado",
+      "inicio": "2026-11-12", "fin": "2026-11-13", "todoElDia": true } ] }
 ```
 
-- **Requisitos que comprueba el host:**
-  - archivo regular, no un enlace simbólico;
-  - del usuario `mobile`, el mismo que ejecuta la app;
-  - permisos **600** (o 400): ningún bit de grupo ni de otros;
-  - entre 2 B y 4 KiB;
-  - `url` con `https://`, sin `@`, `?` ni `#`, de 512 caracteres como máximo.
+| Campo | Qué es |
+|---|---|
+| `id` | 16 hexadecimales de SHA-256(calendario, UID, instancia). Es estable y no revela el UID de Google. Una excepción movida conserva el id de la instancia original. |
+| `calendario` | `utm`, `despacho` o `personal`. Decide el color en el iPad. |
+| `inicio`, `fin` | Con hora: RFC 3339 en −05:00. Todo el día: `AAAA-MM-DD`, con `fin` **exclusivo** (como `DTEND;VALUE=DATE` y la app). |
+| `lugar`, `descripcion` | Texto plano de una línea, de 200 caracteres como máximo, con «…». Si están vacíos, se omiten. |
+| `fallidos` | Calendarios que no se pudieron actualizar. Si hay una copia buena de menos de 1 h, sus eventos salen igual. El iPad muestra «Sync HH:MM · UTM sin actualizar». |
+| `avisos` | Cuenta lo que no se pudo representar entero: reglas RRULE no admitidas (solo sale la 1.ª instancia), TZID desconocidas (se toma Guayaquil) y recortes por tamaño. |
 
-  Si algo falla, el status dice `http=config-invalida` y la app sigue con los ficticios y «Sin backend».
-- **Cómo copiarlo** (por SSH al iPad, con tu autorización; el token no pasa por el repo ni por los logs):
+**Privacidad:** no salen asistentes, organizador ni correos.
 
-  ```sh
-  scp backend.json mobile@<ipad>:/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json
-  ssh mobile@<ipad> 'chmod 600 /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json'
-  ```
+**Topes:**
+- 1 500 eventos y **480 KiB** de respuesta, porque el host corta a 512 KiB.
+- Si se pasa, se quitan primero las descripciones, después los lugares y, por último, los eventos del final.
 
-- **Cuándo se lee:** solo al arrancar la app. Si cambias el archivo, cierra la app y vuelve a abrirla.
-- **Cómo comprobarlo:** en `pocketjs.status`, `http=present` y, tras la primera sincronización, `http_ok ≥ 1` y `http_ultimo_status=200`.
-- **Rotar el token:** cambia el archivo y el backend a la vez y reinicia la app.
+## 3. Ruta A: del .ics al JSON (`backend/lib/`)
 
-### 5.2 Stub LAN en el ASUS (desarrollo)
+| Caso | Tratamiento |
+|---|---|
+| Recurrentes | `FREQ` DAILY, WEEKLY, MONTHLY o YEARLY; `INTERVAL`, `COUNT`, `UNTIL` (UTC, local o fecha), `BYDAY` (con ordinal: `2TU`, `-1FR`), `BYMONTHDAY` (también negativo), `BYMONTH`, `BYSETPOS` y `WKST`. La primera instancia es siempre el DTSTART. Sin `COUNT`, salta directo a la ventana. Tope: 10 000 periodos (si se alcanza, suma un aviso). |
+| No admitidas | `BYHOUR`, `BYMINUTE`, `BYWEEKNO`, `BYYEARDAY`, HOURLY…: solo la primera instancia y un aviso. |
+| `EXDATE` / `RDATE` | Pueden ser varias y con listas. Una EXDATE de solo fecha sobre una serie con hora quita ese día local. |
+| `RECURRENCE-ID` | Sustituye la instancia, con hora, título y lugar nuevos. Una excepción sin maestro sale como evento suelto. |
+| Cancelados | `STATUS:CANCELLED` en el maestro quita la serie entera (con sus excepciones). En una excepción, quita esa instancia. |
+| Zonas | TZID IANA (vía `Intl`), `…Z` y hora flotante (se toma Guayaquil). Para una TZID no IANA (Outlook), el `VTIMEZONE` de un solo desfase. Las recurrencias se expanden en la hora local de la TZID, así que una reunión de las 9:00 de New York sigue a las 9:00 de New York cuando allí cambia el horario. |
+| Todo el día | `VALUE=DATE`, con fin exclusivo. Sin `DTEND` dura 1 día; `DURATION` en días. |
+| Texto | Se desdoblan las líneas plegadas, se interpretan los escapes `\n \, \; \\` y el HTML pasa a texto. Si falta el título, sale «(Sin título)». `VALARM` se ignora. |
+| Rechazadas | Si existe `CORREO_<CAL>` (opcional), se ocultan las invitaciones con `PARTSTAT=DECLINED` para ese correo. |
 
-**Este build no admite HTTP claro:** el host solo acepta bases `https://` y el `Info.plist` no lleva excepción ATS.
-- En iOS 9 las excepciones ATS por dirección IP no son fiables, y `NSAllowsLocalNetworking` llegó en iOS 10.
-- Abrir ATS de forma global (`NSAllowsArbitraryLoads`) está prohibido por el encargo.
+**Caché del backend:**
+- Guarda el .ics ya analizado de cada calendario durante **5 minutos**, en la memoria de la instancia caliente.
+- No se usa la caché CDN de Vercel, porque la respuesta depende de la clave.
 
-Para probar contra el ASUS (192.168.100.35) hace falta **HTTPS** en el stub, con un certificado en el que confíe el iPad. Por ejemplo, una CA de desarrollo instalada como perfil en el iPad y un certificado para `asus-calendario.local`, servido con TLS 1.2. Ejemplo **no ejecutado**:
+## 4. Comportamiento de la app (`src/data/fuente.js`, `src/data/contrato.js`)
+
+- **Ventana pedida:** el mes mostrado ± 1 mes, del día 1 del mes anterior al último día del siguiente.
+  - Se le suman los 3 días centrales y hoy si caben en 120 días.
+  - Si no caben, se prueba con el mes ± 1 y los días centrales, después con la cuadrícula del mes y los días centrales, y por último solo con la cuadrícula.
+- **Refresco:**
+  - al abrir, siempre, aunque la caché en disco esté al día;
+  - al volver a primer plano: el temporizador del host se pausa, así que un salto de más de 5 s entre fotogramas lo delata. Lo que el host canceló al salir se descarta sin contarlo como fallo;
+  - al cambiar de mes: « », deslizar, Hoy o días que cruzan de mes (`refrescar()`);
+  - cada `intervaloMin` (15) con la app activa.
+
+  Siempre una sola petición en vuelo y al menos 10 s entre dos. Tras un fallo, espera creciente (60 s, 120 s…), salvo que haya un refresco forzado.
+- **Caché en disco:** `globalThis.cacheCalendario` (host, §5) guarda la última sincronización. Al abrir sin conexión se ve lo guardado. Una caché dañada, o con ficticios, se ignora.
+- **Pie:**
+
+| Situación | Texto | Aviso de la izquierda |
+|---|---|---|
+| Sin `http` o sin configuración | «Sin red» / «Sin backend» | DATOS FICTICIOS… (modo de prueba) |
+| Primera petición | «Sincronizando…» | «Calendarios reales — solo lectura» |
+| Al día | «Sync 10:15» (o «Sync 8 nov»), más « · UTM sin actualizar» si hay `fallidos` | ídem |
+| Fallo con caché | «Sin conexión, datos de 10:15», «Clave rechazada, datos de …», «Error del servidor, datos de …», «Sin respuesta, …», «Respuesta inválida, …» | ídem |
+| Fallo sin caché | «Sin conexión, sin datos todavía» (calendario vacío, **sin ficticios**) | ídem |
+
+- **Colores:** un color por calendario, con tres paletas de la 4h: UTM verde azulado, Despacho azul, Personal la de «personal». La leyenda está en el pie.
+- **Ficticios:** en el modo de prueba, el calendario de cada ficticio se deduce de su categoría (clases → UTM; trabajo y audiencias → despacho; personal → personal).
+
+## 5. Host (`nativo/ipad2-ios9/host.c`)
+
+Ya existía (Fase 5 «red host»):
+- `http.get/poll/cancel`, solo GET HTTPS a la URL base del archivo, TLS ≥ 1.2, sin redirecciones y con 512 KiB como máximo;
+- `__CALENDARIO_BACKEND`, con el marcador en lugar de la clave.
+
+Nuevo (Fase 5 «calendarios reales»):
+- **a)** `globalThis.cacheCalendario = { leer() → texto|null, escribir(texto) → bool }`, en `/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json`. Archivo 600, `O_NOFOLLOW`, de 1 MiB como máximo, con escritura atómica (temporal y `rename`). Solo existe con configuración válida.
+- **b)** Cabecera `x-vercel-protection-bypass` con el campo opcional `bypass` del archivo. Nunca llega al guest ni al status.
+- **c)** Status: `http=absent|sin-config|config-invalida|pendiente|ok|error`, `http_ultima_sync=HH:MM` (hora local del iPad), `cache_disco=sin-archivo|ok|error` y `cache_disco_bytes`. Sin URL, clave, bypass ni cuerpo.
+
+### 5.1 Archivo de configuración en el iPad (Joel)
+
+`/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json`: fuera del bundle, del repo y del `.pocket`. Debe ser un archivo regular, del usuario `mobile`, con permisos **600** y de 4 KiB como máximo.
+
+```json
+{ "url": "https://<nombre>.vercel.app/api/calendario", "token": "<CLAVE_IPAD>", "intervaloMin": 15, "bypass": "<secreto «Protection Bypass for Automation», opcional>" }
+```
 
 ```sh
-# en el ASUS, con el stub del repo (backend/manejador.js) envuelto en un servidor HTTPS de Bun/Node:
-#   tls: { cert, key }  ·  puerto 8443  ·  tokenEsperado desde una variable de entorno local
-# archivo del iPad: { "url": "https://asus-calendario.local:8443/api/calendario", "token": "…" }
+scp backend.json mobile@<ipad>:/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json
+ssh mobile@<ipad> 'chmod 600 /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json'
 ```
 
-Si se necesitara HTTP claro de verdad, sería un cambio aparte y explícito del `Info.plist` (`perfiles/ipad2-ios9-dev/contrato.ts`), que hay que autorizar y verificar en el dispositivo. La ruta recomendada sigue siendo Vercel.
+- El archivo se lee al arrancar la app: después de cambiarlo, hay que cerrarla y volver a abrirla.
+- `backend.json` está en `.gitignore`.
+- Para comprobarlo, en `pocketjs.status` deben aparecer `http=ok`, `http_ultima_sync=HH:MM` y `cache_disco=ok`.
 
-## 6. Backend recomendado: Vercel (TLS 1.2), con un stub LAN opcional
+## 6. TLS desde iOS 9.3.5 (medido el 2026-11-11 desde Windows, no desde el iPad)
 
-- **Por qué no un servidor en la LAN como ruta principal:** la Mac está en 192.168.10.x y el iPad en 192.168.100.x; son subredes distintas.
-- **Stub en el ASUS (192.168.100.35):** sí alcanzaría el iPad y sirve para probar con HTTP en desarrollo. Pero es frágil:
-  - depende de que el PC esté encendido;
-  - la IP la asigna DHCP;
-  - no hay HTTPS cómodo en iOS 9.
-- **Ruta principal: Vercel con HTTPS.** Una función serverless envuelve `backend/manejador.js`. Ejemplo **no incluido ni desplegado**:
+| Eslabón | Certificado | Emisor | Vence |
+|---|---|---|---|
+| 0 | `CN=*.vercel.app` (RSA 2048) | Google Trust Services WR1 | 2027-01-29 |
+| 1 | WR1 | GTS Root R1 | 2029-02-20 |
+| 2 | GTS Root R1 (firma cruzada) | **GlobalSign Root CA**, en el almacén de iOS 9 | **2028-01-28** |
 
-```js
-// api/calendario.js — EJEMPLO para Vercel (no está en el repo, no se ha desplegado)
-import { crearManejador } from "../backend/manejador.js";
-const manejar = crearManejador({
-  tokenEsperado: process.env.IPAD_API_TOKEN,      // ≥ 32 caracteres aleatorios
-  calendarId: process.env.UTM_CALENDAR_ID,
-  listarEventos: listarConGoogle,                  // refresh token → access token → events.list paginado
-  mapa: { categoriaPorCalendario: { [process.env.UTM_CALENDAR_ID]: "clases" } },
-});
-export default async function (req, res) {
-  const r = await manejar({ method: req.method, url: req.url, headers: req.headers });
-  res.status(r.status);
-  for (const [k, v] of Object.entries(r.headers)) res.setHeader(k, v);
-  res.send(r.body);
-}
-```
+- **TLS 1.2:** acepta `ECDHE-RSA-AES128-GCM-SHA256` y `ECDHE-RSA-AES256-GCM-SHA384`, con curvas P-256 y P-384, que es lo que ofrece iOS 9.
+- **Conclusión:** iOS 9 **debería** aceptar el certificado.
+- **Prueba definitiva (G4):** en Safari del iPad, abrir `https://<nombre>.vercel.app/api/salud`, o cualquier subdominio de `vercel.app`. Si sale una página de Vercel, el TLS se aceptó.
+- **Riesgos:**
+  - Vercel cambia de emisor al renovar, por ejemplo a Let's Encrypt, cuya raíz ISRG Root X1 no está en iOS 9;
+  - la firma cruzada de GlobalSign caduca en 2028.
 
-- **`listarConGoogle`** queda fuera de este repo:
-  - usa `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y el refresh token; mejor guardar el refresh token cifrado;
-  - pide `POST https://oauth2.googleapis.com/token` (`grant_type=refresh_token`);
-  - después pide `GET https://www.googleapis.com/calendar/v3/calendars/{id}/events?timeMin&timeMax&timeZone&singleEvents=true&orderBy=startTime&maxResults=250&pageToken`, pasando por todas las páginas.
-- **Rotación del token del iPad:** una mejora futura es aceptar dos tokens, el actual y el anterior, durante el cambio.
+  Síntoma: `http=error`, `http_ultimo_status=0` y «Sin conexión, datos de HH:MM».
+- **Alternativas:**
+  - Joel instala la raíz correspondiente en el iPad como perfil;
+  - anclaje en el host para el único origen (encargo aparte).
 
-## 7. Qué hace Joel (fuera de Claude)
+## 7. Qué hace Joel (Claude no hace ninguno de estos pasos)
 
-1. Crear el cliente OAuth de Google con `calendar.readonly`, autorizar la cuenta UTM una vez y guardar el refresh token en el backend.
-2. Generar `IPAD_API_TOKEN` y configurarlo en el backend. Más adelante, ponerlo también en el archivo de configuración del iPad, que no se commitea.
-3. Autorizar el **encargo HOST de red** (§5) cuando quiera tráfico real en el iPad.
-4. Decidir si la primera prueba se hace con Vercel o con el stub LAN del ASUS.
+**Google:**
+- **G1.** Con la cuenta UTM, en calendar.google.com → ⚙ Configuración → tu calendario → «Integrar el calendario», comprobar si aparece la «**Dirección secreta en formato iCal**». Abrirla en una ventana privada y mirar si el `.ics` trae los títulos (`SUMMARY:`) o solo «Ocupado».
+  - Si no aparece, o solo trae «Ocupado», el admin de la UTM la bloqueó. En ese caso, avisar y pasar a la reserva (ruta B, encargo aparte).
+- **G2.** Copiar la dirección secreta de cada cuenta (UTM, despacho y personal). No pegarla en el chat, en el repo ni en documentos.
+- **G3.** Si una dirección se filtra, pulsar «Restablecer» en esa misma pantalla y actualizar la variable en Vercel.
+
+**Vercel** (cuenta de Joel; solo *preview*, nunca `--prod` sin aprobación expresa):
+- **V1.** `cd backend && npx vercel link`, para crear o elegir el proyecto con la raíz `backend/`.
+- **V2.** En Settings → Environment Variables, tipo *Sensitive* y **solo Preview**:
+  - `ICAL_UTM`, `ICAL_DESPACHO` y `ICAL_PERSONAL`;
+  - `CLAVE_IPAD`, generada con `openssl rand -base64 33`;
+  - opcionalmente, `CORREO_UTM`, `CORREO_DESPACHO` y `CORREO_PERSONAL`.
+- **V3.** En Settings → Deployment Protection, generar «Protection Bypass for Automation» y ponerlo como `bypass` en el archivo del iPad.
+- **V4.** `npx vercel deploy`, **sin** `--prod`. Después, `npx vercel alias set <url-del-preview> <nombre>.vercel.app` para tener una URL estable.
+- **G4.** La comprobación de TLS de §6.
+
+**Mac e iPad:**
+- **M1.** Recompilar el host y el `.pocket` (cambió `host.c`), verificar e instalar.
+- **M2.** Escribir el archivo de §5.1 y copiarlo con permisos 600.
+- **M3.** Comprobar el status: `http=ok`, `http_ultima_sync` y `cache_disco=ok`.
+- **M4.** Modo avión y volver a abrir: deben verse los datos con «Sin conexión, datos de HH:MM».
 
 ## 8. Archivos
 
+- **Backend:**
+  - `backend/api/calendario.js` y `backend/api/salud.js`;
+  - `backend/lib/{ical,recurrencia,zonas,normalizar,manejador}.js`;
+  - `backend/package.json`, `backend/vercel.json` y `backend/.vercelignore`;
+  - `backend/google.js` (ruta B, en reserva).
 - **App:**
-  - `src/data/contrato.js` y `.d.ts`: contrato, ventana, glifos y normalización.
-  - `src/data/fuente.js` y `.d.ts`: fuente, caché e indicador.
-  - `src/core/eventos.js`: validación por origen.
-  - `src/core/es.js`: textos.
-  - `src/ui/tema.ts`: clases `sync*` y pares de contraste.
-  - `app/calendario/app.tsx`: cableado y pie.
-- **Backend stub:** `backend/google.js` (mapeo) y `backend/manejador.js` (endpoint con dependencias inyectadas).
+  - `src/data/contrato.js` y `src/data/fuente.js`;
+  - `src/core/eventos.js` (`calendarioDe`) y `src/core/es.js`;
+  - `src/ui/tema.ts` (`CALENDARIOS_TEMA`) y `src/ui/escritorio.js`;
+  - `app/calendario/app.tsx`.
+- **Host:** `nativo/ipad2-ios9/host.c` y `host.c.patch`.
 - **Pruebas:**
-  - `tests/fuente.test.ts`: 19 pruebas. Incluye 3 e2e con un host `http` simulado en `tests/ayudas/arnes-toques.ts`.
-  - `tests/fixtures/google-events-ficticio.json` y `tests/fixtures/respuesta-backend-v1.json`.
+  - `tests/ical recurrentes.test.ts`, `tests/ical zonas y todo el dia.test.ts`;
+  - `tests/backend calendarios.test.ts`, `tests/calendarios reales.test.ts`, `tests/fuente.test.ts`;
+  - las fixtures v2 de `tests/fixtures/`.

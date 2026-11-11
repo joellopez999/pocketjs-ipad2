@@ -1,0 +1,67 @@
+
+=== 1. pocket check contra ipodtouch4-dev (SE ESPERA RECHAZO del viewport 1024x768)
+OK: rechazo esperado:
+PocketJS: viewport.logicalUnsupported /app/viewport/fixed/logical: target does not support logical viewport 1024x768
+viewport.nativeMismatch /app/viewport/fixed: native presentation requires the logical viewport to fill the panel
+
+=== 2. compile contra el perfil independiente ipad2-ios9-dev (contrato externo, upstream sin tocar)
+✓ pocket.app.json v2
+✓ ipad2-ios9-dev satisfies pocket.app.json capabilities
+✓ TypeScript (69 app module(s))
+✓ ResolvedBuildPlan sha256:652f9b148e5e27e063ab0e8a103c66e5564ab3b67253ca6f67e3a224e79a9b13
+PocketJS build: calendario-ipad2-main (C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\app\calendario\main.tsx, framework=solid, target=ipad2-ios9-dev, raster=1x, plan=sha256:652f9b148e5e2…)
+  pass 1: 64 module(s), 1098 candidate literal(s), 101 codepoint(s)
+  tailwind: 153 style record(s), 0 baked timeline(s), 153 literal(s) -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\ipad2-ios9-dev/calendario-ipad2-main.styles.ts
+  fonts: 0 fallback face(s), 195 declared characters
+  pak: 13 entries, 1751776 bytes -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\ipad2-ios9-dev/calendario-ipad2-main.pak
+  pass 2: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\ipad2-ios9-dev/calendario-ipad2-main.js (284956 bytes)
+PocketJS build: done
+✓ Package: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\dist\ipad2-ios9-dev\calendario.pocket
+
+=== 3. compile para web-app (conservado de la fase anterior; el test de admisión lo usa como contraejemplo)
+✓ pocket.app.json v2
+✓ web-app satisfies pocket.app.json capabilities
+✓ TypeScript (69 app module(s))
+✓ ResolvedBuildPlan sha256:69a562aa437a04335d624fe78cf4b135a133106006149ace98f4c1df98f4c920
+PocketJS build: calendario-ipad2-main (C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\app\calendario\main.tsx, framework=solid, target=web-app, raster=1x, plan=sha256:69a562aa437a0…)
+  pass 1: 64 module(s), 1098 candidate literal(s), 101 codepoint(s)
+  tailwind: 153 style record(s), 0 baked timeline(s), 153 literal(s) -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\web-app/calendario-ipad2-main.styles.ts
+  fonts: 0 fallback face(s), 195 declared characters
+  pak: 13 entries, 1751776 bytes -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\web-app/calendario-ipad2-main.pak
+  pass 2: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\web-app/calendario-ipad2-main.js (284942 bytes)
+PocketJS build: done
+✓ Package: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\dist\web-app\calendario.pocket
+
+=== 4. bun test (lógica del calendario, contrato ipad2-ios9-dev y fork nativo sin compilar)
+bun test v1.4.2 (744846f84)
+
+tests\navegacion.test.ts:
+nodos montados en la vista de 3 días: 366
+
+ 397 pass
+ 0 fail
+ 6330 expect() calls
+Ran 397 tests across 20 files. [76.23s]
+
+=== 5. Oráculo Python (stdlib + tzdata si está en PYTHONPATH)
+
+Resumen: 38 pasan, 0 fallan, 0 grupo(s) omitido(s)
+
+=== 6. Barrido civil.js frente a tzdata, 1970-2100
+330960 muestras, 47481 inicios de día
+muestras=330960 inicios=47481 discrepancias=0
+
+=== 7. Info.plist del perfil iPad leído con plistlib
+plistlib: 21 claves; discrepancias=0
+
+=== 8. Fork nativo: manifiesto SDK 9.3 desde la evidencia y plan de comandos del Mac (no ejecutado)
+toolchain.json coincide con la evidencia
+plan: C:\Users\lopez\AppData\Local\Temp\calendario-validar\ipad2-ios9\plan-comandos.sh (31 pasos, no ejecutados)
+TRANSFERENCIA.json coincide
+alcance de #ifdef: 3 archivo(s), 0 usos fuera de alcance
+
+=== 9. SHA-256 de los paquetes
+3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf *dist/ipad2-ios9-dev/calendario.pocket
+68a143c865dde213f2837fc48bb3dbabe294bbfcbe093d489fd20f1e8e474981 *dist/web-app/calendario.pocket
+
+=== Resultado: TODO OK  (validación de lógica y contrato; NO de runtime iOS)

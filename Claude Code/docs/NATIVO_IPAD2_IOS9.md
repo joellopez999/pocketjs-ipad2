@@ -91,7 +91,7 @@ git -C upstream/pocketjs status --short     # debe salir vacío
 (cd upstream/pocketjs && bun install --frozen-lockfile --ignore-scripts)
 
 # 2. Regresión y comprobaciones sin compilar.
-bun test --no-env-file ./tests                                   # se esperan 350 pass (… + 28 de escritorio §14/§16 + 19 de fuente §15 + 11 del cierre N4g + 20 de red host + 14 de desplazamiento §17 + 14 de «dia actual y mes» §18, Resultado.md)
+bun test --no-env-file ./tests                                   # se esperan 397 pass (… + 28 de escritorio §14/§16 + 18 de fuente §15/§19 + 11 del cierre N4g + 20 de red host + 14 de desplazamiento §17 + 14 de «dia actual y mes» §18 + 48 de «calendarios reales» §19, Resultado.md)
 bun --no-env-file nativo/herramientas/generar_toolchain.ts --check
 
 # 3. Compilación nativa (lo primero que crea un objeto de PocketJS para iOS 9).
@@ -912,7 +912,7 @@ El esquema con medidas, escrito antes de implementar, está en Resultado.md, en 
   - detalle de 848 caracteres de notas;
   - reglas GLES1 y del contrato;
   - 5 e2e de arrastre: revelar y abrir «Evento 14» y «Jueves 05», detalle largo con × y velo, y vuelta arriba al cambiar de día.
-- Fixture nueva: `tests/fixtures/respuesta-muchos-v1.json`, todo ficticio.
+- Fixture nueva: `tests/fixtures/respuesta-muchos-v2.json`, todo ficticio.
 
 **Sin verificar en el dispositivo:**
 - la sensación del arrastre y la inercia en el iPad 2;
@@ -966,3 +966,45 @@ El arnés suma `«↔etiqueta:dx[:dy]»` (arrastre horizontal) y `«~^etiqueta:d
 - que al voltear el iPad la imagen gire 180° en ≤ 0,25 s (15 fotogramas) y que los toques acierten en las dos posiciones;
 - la imagen de arranque (vertical, sin cambios);
 - la sensación del deslizamiento del mes y del desplazamiento del panel.
+
+## 19. Calendarios reales: UTM, despacho y personal (Fase 5 «calendarios reales», 2026-11-11)
+
+El esquema y su aprobación están en `Resultado.md`, en «Calendarios reales Fase 5». El contrato v2 y los pasos de Joel en Google y Vercel están en `docs/CONTRATO_BACKEND_CALENDARIO.md`. Joel aprobó la ruta A (dirección secreta iCal) y los cambios de host a, b y c.
+
+**Backend (`backend/`, raíz del proyecto de Vercel, sin dependencias npm):**
+- `lib/ical.js` analiza el .ics y `lib/recurrencia.js` expande RRULE, EXDATE, RDATE y RECURRENCE-ID.
+- `lib/zonas.js` convierte la TZID con `Intl` y `lib/normalizar.js` produce el JSON v2.
+- `lib/manejador.js` lleva la clave, el rango, la caché de 5 min por calendario (con una copia buena de menos de 1 h si Google falla) y el presupuesto de 480 KiB.
+- `api/calendario.js` y `api/salud.js` son las funciones Node de Vercel.
+- `google.js` (ruta B) queda en reserva y `.vercelignore` lo excluye.
+
+**App:**
+- **Contrato v2:** `calendario`, y `inicio`/`fin` en RFC 3339 o fecha.
+- **Color:** un color por calendario (`CALENDARIOS_TEMA`), con su leyenda en el pie.
+- **Ventana:** el mes mostrado ± 1 mes.
+- **Refresco:** al abrir, al volver de segundo plano (salto de reloj de más de 5 s), al cambiar de mes y cada 15 min.
+- **Sin ficticios con configuración:** si hay configuración, no se muestran ficticios.
+- **Sin conexión:** el pie muestra «Sin conexión, datos de HH:MM».
+
+**host.c, cambios justificados:**
+
+| Cambio | Qué hace | Por qué hace falta |
+|---|---|---|
+| a) `globalThis.cacheCalendario = { leer, escribir }` | `/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json`. Al leer: `O_NOFOLLOW`, archivo regular, del usuario, permisos 600, como mucho 1 MiB. Al escribir: temporal 600, `fsync` y `rename` (escritura atómica). | El runtime nativo no monta `fs`, así que el guest no puede persistir nada. |
+| b) `x-vercel-protection-bypass` | Campo opcional `bypass` del mismo archivo de configuración: de 16 a 128 caracteres; si no es válido, `config-invalida`. Solo va como cabecera; nunca llega al guest ni al status, y se borra al cerrar. | La protección de los despliegues *preview* de Vercel. |
+| c) Status | `http=pendiente\|ok\|error` (con configuración válida), `http_ultima_sync=HH:MM`, `cache_disco=sin-archivo\|ok\|error` y `cache_disco_bytes`. `record` pasa de 1536 a 2048. | El encargo lo pide. |
+
+Solo usa POSIX (`fchmod`, `fsync`, `rename`, `unlink`, `localtime_r`, `strftime`), sin clases ObjC nuevas. No cambian ni `Info.plist`, ni la firma, ni el empaquetado, ni `toolchain.json`, ni `runtime.c`. **Hay que recompilar en el Mac**: `runtime-sintaxis` con `-Werror` es la primera comprobación real.
+
+**TLS medido desde Windows (no desde el iPad):**
+- La cadena de `*.vercel.app` es Google Trust Services WR1 → GTS Root R1 → firma cruzada de **GlobalSign Root CA**, una raíz de 1998 presente en iOS 9. Esa firma cruzada vence el 2028-01-28.
+- Acepta TLS 1.2 con ECDHE-RSA-AES-GCM y curvas P-256 y P-384.
+- La prueba definitiva se hace con Safari en el iPad (Resultado.md, G4).
+
+**Pruebas nuevas:**
+- `tests/ical recurrentes.test.ts` (11);
+- `tests/ical zonas y todo el dia.test.ts` (13);
+- `tests/backend calendarios.test.ts` (12);
+- `tests/calendarios reales.test.ts` (12).
+
+`tests/fuente.test.ts` está reescrita para v2 (18). La suite completa da 397 pass.

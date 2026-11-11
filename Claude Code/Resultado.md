@@ -1,8 +1,8 @@
 # Resultado
 
-## Calendarios reales Fase 5, 2026-11-11 («Encargo calendarios reales Fase5.txt»): ESQUEMA, pendiente de aprobación
+## Calendarios reales Fase 5, 2026-11-11 («Encargo calendarios reales Fase5.txt»): esquema APROBADO (ruta A y cambios de host a, b y c)
 
-Estado: **solo esquema. No he tocado código, ni Google, ni Vercel, ni el iPad.** Espero la aprobación de Joel antes de escribir una línea. Este documento no contiene ningún secreto: los nombres en MAYÚSCULAS son variables cuyo valor pone Joel.
+Estado: Joel aprobó la ruta A y los cambios de host.c (2026-11-11). Ver «Qué se aplicó (Fase 5 calendarios reales)» al final de esta sección. Este documento no contiene ningún secreto: los nombres en MAYÚSCULAS son variables cuyo valor pone Joel.
 
 Punto de partida, que ya existe y se reutiliza:
 - Puente HTTPS del host: `http.get/poll/cancel`, solo GET a un único origen, TLS ≥ 1.2, Bearer puesto por el host.
@@ -141,19 +141,29 @@ backend/
     - Desactivar la protección de los *preview* de este proyecto. Entonces la única barrera es `CLAVE_IPAD`.
   - **URL cambiante:** cada `vercel deploy` crea una URL nueva. Para no reescribir el archivo del iPad en cada despliegue, usa un alias estable: `npx vercel alias set <url-del-preview> <nombre>.vercel.app`. Un alias no es un despliegue a producción.
 
-**TLS desde iOS 9.3.5: riesgo ALTO, sin verificar aquí (no tengo red).**
-- **Protocolo:** sin problema. Vercel acepta TLS 1.2 con ECDHE y AES-GCM, que Secure Transport de iOS 9 sí tiene, con SNI y con un certificado SHA-256 que cumple ATS.
-- **Cadena de certificados: aquí está el riesgo.**
-  - Los certificados de `*.vercel.app` suelen emitirlos **Let's Encrypt**.
-  - Su raíz **ISRG Root X1** solo está en el almacén de confianza de **iOS 10 en adelante**. En iOS 9 dependía de la firma cruzada de *DST Root CA X3*, que caducó en 2021 y que Let's Encrypt dejó de servir en 2024.
-  - Lo más probable es que **el iPad rechace el certificado**: `status 0`, «Sin conexión».
-- **Comprobación (G4), antes de tocar el iPad:**
-  1. En el Mac: `openssl s_client -connect <nombre>.vercel.app:443 -servername <nombre>.vercel.app </dev/null | grep -E "^ *[si]:"` muestra quién emite.
-  2. En el iPad, en Safari: abre `https://<nombre>.vercel.app/api/salud`. Safari usa el mismo almacén. Si dice «No se puede verificar la identidad del servidor», se confirma el problema.
-- **Alternativas, por orden** (las decides tú después de G4):
-  1. **Instalar la raíz pública ISRG Root X1 en el iPad** como perfil (Ajustes → Perfil). En iOS 9 una raíz instalada así es de confianza sin más pasos. No necesita código, y es la misma raíz en la que confía cualquier dispositivo moderno. Es un cambio de seguridad del iPad: lo haces tú, no yo.
-  2. **Anclaje en el host:** el delegado de `NSURLSession` evalúa la cadena **solo para el único origen permitido** contra ISRG Root X1 y X2, empaquetadas en la app como certificados públicos (`SecTrustSetAnchorCertificates`). No toca el iPad, pero es más código de host y hay que enlazar `Security.framework` en el plan del Mac. Sería un encargo de host aparte.
-  3. Un dominio propio con un certificado de una CA que iOS 9 sí conoce. Tiene coste, así que queda descartado por el encargo.
+**TLS desde iOS 9.3.5 (medido el 2026-11-11 desde el PC de Windows, con `openssl s_client` a un subdominio cualquiera de `vercel.app`; NO medido desde el iPad).**
+
+Corrige lo que decía la primera versión de este esquema: el certificado **no es de Let's Encrypt**.
+
+| Eslabón | Certificado | Emisor | Vence |
+|---|---|---|---|
+| 0 | `CN=*.vercel.app` (RSA 2048, sha256WithRSA) | Google Trust Services **WR1** | 2027-01-29 |
+| 1 | WR1 | **GTS Root R1** | 2029-02-20 |
+| 2 | GTS Root R1 (firma cruzada) | **GlobalSign Root CA** (raíz de 1998, presente en iOS 9) | **2028-01-28** |
+
+- **TLS 1.2:** el servidor acepta `ECDHE-RSA-AES128-GCM-SHA256` y `ECDHE-RSA-AES256-GCM-SHA384`, con las curvas P-256 y P-384. Son cifrados que Secure Transport de iOS 9 ofrece y que ATS exige (forward secrecy). Rechaza los CBC y ECDSA, que no hacen falta. La verificación de la cadena es correcta (`Verify return code: 0`).
+- **Conclusión:** iOS 9 **debería aceptar** el certificado, porque la cadena termina en GlobalSign Root CA. No pude probarlo en el iPad (no tengo acceso a él). La prueba definitiva, de 30 segundos y sin desplegar nada, la hace Joel (G4).
+- **G4:** en Safari del iPad, abre `https://prueba-tls-cal-x7q2.vercel.app`.
+  - Si sale la página **«404: NOT_FOUND»** de Vercel, el TLS fue aceptado: ese subdominio no existe, pero el certificado se validó antes.
+  - Si sale «No se puede verificar la identidad del servidor» o «no puede establecer una conexión segura», el iPad lo rechaza.
+- **Riesgos que quedan:**
+  - **Cambio de emisor:** Vercel renueva el certificado cada unos 90 días y podría cambiar de emisor, por ejemplo a Let's Encrypt, cuya raíz ISRG Root X1 no está en iOS 9.
+  - **Caducidad:** la firma cruzada de GlobalSign vence el **2028-01-28**.
+
+  En cualquiera de los dos casos el síntoma sería `status 0` y «Sin conexión, datos de HH:MM». El status del host lo deja ver con `http=error` y `http_ultimo_status=0`.
+- **Alternativas si llega a fallar:**
+  - instalar la raíz correspondiente en el iPad como perfil (lo decide Joel);
+  - anclaje en el host para el único origen (encargo aparte).
 
 ### 3. App
 
@@ -307,6 +317,71 @@ Todas las fixtures son `.ics` **ficticios** escritos a mano, con dominio `.inval
 2. **Cambios de host a y c**, más **b** solo si mantienes la protección de Vercel. ¿Mantienes la protección con bypass (recomendado) o la desactivas?
 3. Con configuración, sin caché y con fallo, ¿calendario **vacío** en lugar de ficticios? Es mi recomendación.
 4. Quitar `participantes` de los datos reales (privacidad y tamaño). ¿De acuerdo?
+
+**Respuesta de Joel (2026-11-11):** «Apruebo la ruta A y los cambios en host.c. Antes de todo, haz una prueba mínima de conexión HTTPS desde el iPad a *.vercel.app…».
+- Aprobados la ruta A y los cambios de host a, b y c; b mantiene la protección de Vercel.
+- Los puntos 3 y 4 no tuvieron respuesta expresa: apliqué mi recomendación (calendario vacío en lugar de ficticios, sin participantes). Se puede revertir.
+- La prueba HTTPS **desde el iPad** no la pude hacer, porque no tengo acceso al iPad. Medí la cadena y los cifrados desde este PC (§2, TLS) y dejé la prueba de 30 segundos con Safari (G4).
+
+### Qué se aplicó (Fase 5 calendarios reales)
+
+**Backend** (`backend/`, raíz del proyecto de Vercel, JS sin dependencias):
+- `api/calendario.js` y `api/salud.js`;
+- `lib/ical.js`, `lib/recurrencia.js`, `lib/zonas.js`, `lib/normalizar.js` y `lib/manejador.js`;
+- `package.json`, `vercel.json` y `.vercelignore`.
+
+Se borró el stub v1, `backend/manejador.js`; `google.js` queda como reserva B. Respecto al esquema, hay un añadido: un **presupuesto de 480 KiB** por respuesta. Una prueba mostró que 1 500 eventos con títulos, lugares y notas largas ocupaban unos 720 KB y el host habría cortado la respuesta (`status 0`). Ahora, si la respuesta no cabe, se quitan primero las notas, después los lugares y, por último, los eventos del final, y todo lo quitado cuenta en `avisos`.
+
+**App:**
+- `src/data/contrato.js`: contrato v2 y ventana del mes ± 1.
+- `src/data/fuente.js`:
+  - caché en disco y refrescos (al abrir, al volver de segundo plano, al cambiar de mes y cada 15 min);
+  - sin ficticios cuando hay configuración;
+  - nuevos textos del pie.
+- `src/core/eventos.js`: `CALENDARIOS` y `calendarioDe`.
+- `src/core/es.js`: textos nuevos.
+- `src/ui/tema.ts`: `CALENDARIOS_TEMA` y `ORDEN_CALENDARIOS`.
+- `src/ui/escritorio.js` y `.d.ts`: el color y el nombre del detalle son los del calendario.
+- `app/calendario/app.tsx`: `detectarAlmacen()`, la ventana, el refresco al cambiar de mes y la leyenda UTM · Despacho · Personal.
+
+**Host:**
+- `nativo/ipad2-ios9/host.c`, cambios a, b y c, más su `host.c.patch` regenerado:
+  - solo POSIX, sin clases ObjC nuevas;
+  - el `record` del status pasa de 1536 a 2048 bytes;
+  - SHA-256 de `host.c`: `0c5cf5704def385a…`.
+- No cambian `Info.plist`, la firma, el empaquetado, `toolchain.json` ni `runtime.c`.
+- **No está compilado:** aquí no hay clang.
+
+**Otros:**
+- `Claude Code/.gitignore`: `backend.json`, `*.ics`, `.vercel/` y `*.eventos.json`.
+- `docs/CONTRATO_BACKEND_CALENDARIO.md`, reescrito para la v2.
+- `docs/NATIVO_IPAD2_IOS9.md` §19.
+- `nativo/TRANSFERENCIA.json`: coincide.
+
+**Pruebas** (todas sin red, con `.ics` y valores ficticios):
+- **Nuevas:**
+  - `tests/ical recurrentes.test.ts` (11);
+  - `tests/ical zonas y todo el dia.test.ts` (13);
+  - `tests/backend calendarios.test.ts` (12): clave, caché, caídas, tamaño y secretos;
+  - `tests/calendarios reales.test.ts` (12): bundle con caché en disco sin conexión, fallos del backend, leyenda y comprobaciones estáticas de host.c.
+- **Reescrita:** `tests/fuente.test.ts`, para la v2 (18).
+- **Adaptadas:** `red-host`, `desplazamiento`, `escritorio`, `dia actual y mes`, `cierre-n4g` y `nativo-ipad2-ios9`.
+- **Arnés:** la caché en disco simulada (`cacheDisco` / `cacheEscrito`).
+- **Fixtures:** las v1 pasan a v2: `respuesta-backend-v2.json` y `respuesta-muchos-v2.json`. Al evento largo le puse un lugar largo, para que la prueba del 4k siga desplazando el detalle sin participantes.
+
+**Ejecutado en Windows:** `tools/validar.sh` → **TODO OK**, con 397 pass y 0 fail. La salida completa está en `Comparacion\Pruebas calendarios reales Fase5.txt`.
+- Barrido: 0 discrepancias.
+- Plist: 21 claves, 0 discrepancias.
+- `toolchain.json` y `TRANSFERENCIA.json` coinciden.
+- Alcance de `#ifdef`: 0 usos fuera de alcance.
+- `.pocket` del iPad: `3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf`.
+
+**Sin verificar:**
+- la compilación de host.c en el Mac;
+- el TLS desde el iPad;
+- Google, Vercel y datos reales.
+
+Los pasos manuales de Joel están en §5 y, con más detalle, en `docs/CONTRATO_BACKEND_CALENDARIO.md` §7.
 
 ## Día actual, mes deslizable y giro 180° Fase 4l, 2026-11-11 («Encargo dia actual y mes Fase4l.txt»): esquema APROBADO e implementado
 
