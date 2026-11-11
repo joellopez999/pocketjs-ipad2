@@ -1,0 +1,11 @@
+# Fase 5 «calendarios reales» (2026-11-11): secretos y datos reales que NUNCA deben entrar en git.
+# (El .gitignore de la raíz ya excluye .env, .env.*, claves y certificados.)
+# Archivo de configuración del iPad (url + clave + bypass): se escribe a mano y se copia por SSH.
+backend.json
+*.backend.json
+# Exportaciones .ics reales de Google Calendar (las pruebas usan .ics ficticios escritos dentro de los tests).
+*.ics
+# Enlace local del proyecto de Vercel (lo crea «npx vercel link»; puede incluir ids del proyecto).
+.vercel/
+# Caché en disco del iPad copiada para diagnóstico (eventos reales).
+*.eventos.json

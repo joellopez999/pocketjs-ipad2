@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/calendario.js": { "maxDuration": 10 },
+    "api/salud.js": { "maxDuration": 5 }
+  }
+}

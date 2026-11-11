@@ -1,0 +1,4 @@
+# Solo se despliegan api/, lib/, package.json y vercel.json.
+google.js
+*.md
+.env*

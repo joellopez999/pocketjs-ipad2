@@ -1,0 +1,7 @@
+{
+  "name": "calendario-ipad-backend",
+  "private": true,
+  "type": "module",
+  "description": "Backend de solo lectura del Calendario iPad (Fase 5, ruta A: iCal secreto). Sin dependencias.",
+  "engines": { "node": ">=20" }
+}
