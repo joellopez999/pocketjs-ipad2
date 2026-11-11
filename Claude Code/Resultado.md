@@ -1,5 +1,313 @@
 # Resultado
 
+## Calendarios reales Fase 5, 2026-11-11 («Encargo calendarios reales Fase5.txt»): ESQUEMA, pendiente de aprobación
+
+Estado: **solo esquema. No he tocado código, ni Google, ni Vercel, ni el iPad.** Espero la aprobación de Joel antes de escribir una línea. Este documento no contiene ningún secreto: los nombres en MAYÚSCULAS son variables cuyo valor pone Joel.
+
+Punto de partida, que ya existe y se reutiliza:
+- Puente HTTPS del host: `http.get/poll/cancel`, solo GET a un único origen, TLS ≥ 1.2, Bearer puesto por el host.
+- Archivo de configuración del iPad, fuera del bundle.
+- `src/data/fuente.js`, con caché en memoria, reintentos e indicador en el pie.
+- Stub `backend/` con el mapeo de Google `events.list`.
+
+Lo nuevo es el backend real, los tres calendarios, los colores, la caché en disco y los disparadores de refresco.
+
+### 1. Fuente de datos: A (iCal secreto) frente a B (OAuth)
+
+| | **A. Dirección secreta iCal** | **B. OAuth `calendar.readonly`** |
+|---|---|---|
+| Qué guarda Vercel | 3 URLs secretas (`ICAL_UTM`, `ICAL_DESPACHO`, `ICAL_PERSONAL`) | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y 3 refresh tokens (cifrados con `CLAVE_CIFRADO`) |
+| Trabajo de Joel en Google | Copiar 3 URLs (2 minutos por cuenta) | Proyecto en Cloud Console, pantalla de consentimiento, cliente OAuth y autorizar 3 cuentas |
+| Caducidad | No caduca; se invalida solo si Joel la «restablece» | En modo *Testing* los refresh tokens caducan a los **7 días**. Hay que publicar la app en *Producción* sin verificar (aviso «Google no ha verificado esta app», límite de 100 usuarios) |
+| Bloqueo de la UTM | El admin puede **ocultar la dirección secreta** si restringe el uso compartido externo | El admin puede **bloquear apps de terceros no configuradas** (`Error 400: admin_policy_enforced`) |
+| Recurrentes | Las expande el backend (RRULE, EXDATE, RDATE y excepciones RECURRENCE-ID) | Las expande Google (`singleEvents=true`) |
+| Zonas horarias | El backend convierte TZID con `Intl` (Node trae ICU completo) | Google entrega RFC 3339 con desfase |
+| Cancelados | `STATUS:CANCELLED` en el evento o en una excepción | `status: "cancelled"`; con `showDeleted=false` no vienen |
+| Riesgo si se filtra | Quien tenga la URL lee **todo** ese calendario hasta que se restablezca | Quien tenga el refresh token y el client secret lee **todos** los calendarios de la cuenta |
+| Frescura | Google genera el .ics al pedirlo; normalmente refleja cambios en minutos, sin garantía escrita | Inmediata |
+| Código | Analizador iCal y expansor de recurrencias propios, sin dependencias npm | Ya existe el mapeo (`backend/google.js`); faltan el canje del token y la paginación |
+
+**Recomiendo A** para los tres calendarios:
+- no tiene pasos OAuth, no caduca a los 7 días y no hay consola de Google;
+- cada secreto da acceso a un solo calendario, no a una cuenta entera;
+- el backend no depende de ninguna librería externa: lo escribo y lo pruebo aquí, sin red.
+
+**Plan de reserva, solo para la UTM** si su admin ocultó la dirección secreta (se decide después de la comprobación del paso G1):
+1. Si la UTM permite compartir fuera del dominio «con todos los detalles», Joel comparte el calendario UTM con su Gmail personal. El backend lo lee por **B** con la cuenta personal, que no tiene restricciones de admin. Es un único OAuth, de una cuenta Gmail.
+2. Si tampoco lo permite, **B** con la cuenta UTM, lo que requiere que el TI de la UTM marque el cliente OAuth como confiable.
+
+Cualquiera de las dos sería un encargo aparte: hoy **solo implemento A** y dejo el adaptador B como está (stub con pruebas).
+
+**Cómo comprobar si la UTM permite la dirección secreta (G1, Joel, 2 minutos):**
+1. En calendar.google.com, con la cuenta UTM, ve a ⚙ Configuración y, bajo «Configuración de mis calendarios», elige tu calendario. Busca «Integrar el calendario».
+2. Si aparece **«Dirección secreta en formato iCal»** con una URL que termina en `basic.ics`, está habilitada. Si la sección no aparece, o solo aparece la «Dirección pública», el admin la desactivó.
+3. Prueba de contenido: pega esa URL en una ventana privada del navegador. Se descarga un `.ics`; ábrelo con el Bloc de notas y mira si los `SUMMARY:` traen los títulos reales o solo «Ocupado». Si traen «Ocupado», el admin solo permite compartir libre u ocupado y la ruta A no sirve para la UTM.
+
+**Qué cubre A** (el backend, `backend/lib/`):
+- **Recurrentes:**
+  - Admite `FREQ` DAILY, WEEKLY, MONTHLY y YEARLY, con `INTERVAL`, `COUNT`, `UNTIL`, `BYDAY` (también con ordinal: `2TU`, `-1FR`), `BYMONTHDAY` (también negativo), `BYMONTH`, `BYSETPOS` y `WKST`. Es todo lo que genera la interfaz de Google Calendar.
+  - `EXDATE` y `RDATE` (pueden ser varios y con listas). `RECURRENCE-ID` sustituye la instancia que modifica: hora, título o lugar movidos.
+  - Las reglas que no admite (`BYHOUR`, `BYWEEKNO`, HOURLY…) dejan **solo la primera instancia** y suman un aviso en la respuesta. Nunca dan un error.
+  - La expansión se hace en la hora local de la TZID del evento. Así una reunión semanal «9:00 New York» sigue a las 9:00 de New York cuando allí cambia el horario de verano, aunque en Guayaquil pase a ser otra hora.
+  - Tope de 5 000 iteraciones por regla.
+- **Todo el día:** `DTSTART;VALUE=DATE`. El fin es exclusivo, como en Google y en la app; sin `DTEND` vale 1 día. Los de varios días ocupan cada día.
+- **Zona horaria:**
+  - Se admiten `…Z` (UTC), `TZID=<IANA>` y la hora flotante, que se toma como `America/Guayaquil`.
+  - Si la TZID no es IANA (las de Outlook, como «SA Pacific Standard Time») y su `VTIMEZONE` trae un único desfase fijo, se usa ese desfase. Si no, se usa Guayaquil y se suma un aviso.
+  - La salida va siempre en la hora de Guayaquil (UTC−5, sin horario de verano).
+- **Cancelados:** `STATUS:CANCELLED` en el evento base quita toda la serie; en una excepción, quita solo esa instancia.
+- **Además:**
+  - Se desdoblan las líneas plegadas y se interpretan los escapes `\n \, \; \\`.
+  - `DURATION` en lugar de `DTEND`.
+  - Las descripciones HTML pasan a texto plano.
+  - Las invitaciones que Joel rechazó: el .ics no dice de forma fiable cuál es «yo». Siguen apareciendo, salvo que Joel ponga una variable opcional `CORREO_<CAL>`; entonces se ocultan las que tengan `PARTSTAT=DECLINED` para ese correo.
+
+### 2. Backend en Vercel
+
+Es una carpeta autocontenida, `backend/`, que es la raíz del proyecto de Vercel:
+- **JS sin dependencias npm:** no hay `npm install` ni cadena de suministro.
+- **Runtime:** Node.js, la opción por defecto de Vercel.
+- **Imports:** ninguno de fuera de la carpeta, porque Vercel solo sube esa raíz.
+
+```text
+backend/
+  api/calendario.js     GET /api/calendario?desde=AAAA-MM-DD&hasta=AAAA-MM-DD   (con clave)
+  api/salud.js          GET /api/salud → {"ok":true}  (sin clave y sin datos: solo para probar TLS desde Safari)
+  lib/ical.js           análisis del .ics (líneas plegadas, parámetros, escapes)
+  lib/recurrencia.js    expansión RRULE / EXDATE / RDATE / RECURRENCE-ID
+  lib/zonas.js          hora local en TZID → instante, vía Intl
+  lib/normalizar.js     evento → JSON compacto (recorte, texto plano, id corto)
+  lib/manejador.js      autenticación, validación del rango, caché y respuesta (sustituye a manejador.js)
+  google.js             stub B (sin cambios)
+  package.json          {"type":"module","private":true}, sin dependencias
+  vercel.json           solo el límite de la función (maxDuration 10 s); sin rewrites
+```
+
+**Endpoint:**
+- `GET /api/calendario?desde=2026-10-01&hasta=2027-01-01`. `hasta` es exclusivo y la ventana va de 1 a 120 días; la app pide el mes visible ± 1 mes (§3).
+- Respuestas de error, todas con `Cache-Control: no-store` y sin detalles internos:
+  - 400 fechas;
+  - 401 clave;
+  - 405 método;
+  - 500 configuración;
+  - 502 los tres calendarios fallaron.
+
+**JSON compacto (contrato v2):**
+
+```json
+{ "version": 2, "zona": "America/Guayaquil", "desde": "2026-10-01", "hasta": "2027-01-01",
+  "generado": "2026-11-11T09:41:00-05:00", "fallidos": [], "avisos": 0,
+  "eventos": [
+    { "id": "9f3c1a7be2d04c55", "calendario": "utm", "titulo": "Derecho Procesal Civil",
+      "inicio": "2026-11-11T09:30:00-05:00", "fin": "2026-11-11T11:00:00-05:00", "todoElDia": false,
+      "lugar": "Aula 204", "descripcion": "Unidad 3: recursos" },
+    { "id": "0b77e1c9a4f2d318", "calendario": "personal", "titulo": "Feriado",
+      "inicio": "2026-11-12", "fin": "2026-11-13", "todoElDia": true }
+  ] }
+```
+
+- **Campos:**
+  - `id`: 16 hexadecimales, de SHA-256(calendario + UID + instancia). Es estable entre peticiones y no revela el UID de Google.
+  - `calendario`: `utm`, `despacho` o `personal`.
+  - `inicio` y `fin`: si tiene hora, RFC 3339 con −05:00; si es de todo el día, `AAAA-MM-DD` con fin exclusivo.
+  - `lugar` y `descripcion`: se omiten si están vacíos.
+  - `descripcion`: texto plano de una línea, **≤ 200 caracteres** con «…».
+- **Lo que sale del contrato v1:** se quitan `participantes` (correos y nombres de terceros) y `colorId`, por privacidad y tamaño. El detalle 4i ya oculta las filas vacías.
+- **Tope:** 1 500 eventos, unos 300 KB, por debajo de los 512 KiB que acepta el host.
+- **`fallidos`:** si un calendario falla, por ejemplo `["utm"]`, los otros dos llegan igual con 200. La app marca «UTM sin actualizar» en el pie.
+
+**Autenticación del iPad:**
+- La cabecera es `Authorization: Bearer <CLAVE_IPAD>`. La pone **el host** desde el archivo de configuración; ya está implementado y no va en la URL.
+- `CLAVE_IPAD` es una variable *Sensitive* de Vercel de al menos 32 caracteres. Se compara en tiempo constante.
+- Si la clave viene en la query, se responde 401 aunque sea correcta, para que nadie se acostumbre a ponerla en la URL.
+
+**Secretos fuera de la vista:**
+- Las URLs iCal y la clave solo viven en `process.env`.
+- Nunca aparecen en respuestas, en mensajes de error ni en logs: el backend no llama a `console.log` con cabeceras, URLs ni cuerpos; solo registra códigos («utm: 404»).
+- Una prueba busca patrones de URL iCal privada (`/calendar/ical/…/private-…`) y de claves en todo el repo y en el `.pocket`.
+
+**Caché del backend:**
+- En la memoria de la instancia caliente: el .ics ya analizado de cada calendario, durante **5 minutos**.
+- Si Google falla dentro de la primera hora, se sirve la última copia buena de ese calendario y se marca en `fallidos`.
+- No uso la caché CDN de Vercel (`s-maxage`), porque la respuesta depende de la clave y no quiero que un CDN la sirva sin comprobarla.
+- Una instancia fría vuelve a descargar. Son unas 4 descargas por calendario y hora con un solo iPad.
+
+**Despliegue: solo *preview*, y lo haces tú.**
+- Yo no tengo cuenta de Vercel en esta sesión y no instalo herramientas globales.
+- Tú ejecutas `npx vercel deploy` (nunca `--prod`) dentro de `backend/`.
+- Dos detalles de Vercel que afectan al iPad:
+  - **Protección de despliegue:** los *preview* llevan por defecto «Vercel Authentication». El iPad no puede iniciar sesión y recibiría 401 o una redirección, que el host no sigue. Hay dos salidas:
+    - **(recomendada)** generar el secreto «Protection Bypass for Automation» en el proyecto. El host lo envía como cabecera `x-vercel-protection-bypass`, leído del mismo archivo de configuración (§3, cambio de host b). La protección de Vercel sigue activa.
+    - Desactivar la protección de los *preview* de este proyecto. Entonces la única barrera es `CLAVE_IPAD`.
+  - **URL cambiante:** cada `vercel deploy` crea una URL nueva. Para no reescribir el archivo del iPad en cada despliegue, usa un alias estable: `npx vercel alias set <url-del-preview> <nombre>.vercel.app`. Un alias no es un despliegue a producción.
+
+**TLS desde iOS 9.3.5: riesgo ALTO, sin verificar aquí (no tengo red).**
+- **Protocolo:** sin problema. Vercel acepta TLS 1.2 con ECDHE y AES-GCM, que Secure Transport de iOS 9 sí tiene, con SNI y con un certificado SHA-256 que cumple ATS.
+- **Cadena de certificados: aquí está el riesgo.**
+  - Los certificados de `*.vercel.app` suelen emitirlos **Let's Encrypt**.
+  - Su raíz **ISRG Root X1** solo está en el almacén de confianza de **iOS 10 en adelante**. En iOS 9 dependía de la firma cruzada de *DST Root CA X3*, que caducó en 2021 y que Let's Encrypt dejó de servir en 2024.
+  - Lo más probable es que **el iPad rechace el certificado**: `status 0`, «Sin conexión».
+- **Comprobación (G4), antes de tocar el iPad:**
+  1. En el Mac: `openssl s_client -connect <nombre>.vercel.app:443 -servername <nombre>.vercel.app </dev/null | grep -E "^ *[si]:"` muestra quién emite.
+  2. En el iPad, en Safari: abre `https://<nombre>.vercel.app/api/salud`. Safari usa el mismo almacén. Si dice «No se puede verificar la identidad del servidor», se confirma el problema.
+- **Alternativas, por orden** (las decides tú después de G4):
+  1. **Instalar la raíz pública ISRG Root X1 en el iPad** como perfil (Ajustes → Perfil). En iOS 9 una raíz instalada así es de confianza sin más pasos. No necesita código, y es la misma raíz en la que confía cualquier dispositivo moderno. Es un cambio de seguridad del iPad: lo haces tú, no yo.
+  2. **Anclaje en el host:** el delegado de `NSURLSession` evalúa la cadena **solo para el único origen permitido** contra ISRG Root X1 y X2, empaquetadas en la app como certificados públicos (`SecTrustSetAnchorCertificates`). No toca el iPad, pero es más código de host y hay que enlazar `Security.framework` en el plan del Mac. Sería un encargo de host aparte.
+  3. Un dominio propio con un certificado de una CA que iOS 9 sí conoce. Tiene coste, así que queda descartado por el encargo.
+
+### 3. App
+
+**Configuración** (fuera del código versionado): el **mismo archivo que ya lee el host**, `/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json`.
+- Permisos 600, sin enlaces simbólicos, entre 2 B y 4 KiB, y fuera del bundle, del repo y del `.pocket`.
+- Un campo nuevo opcional:
+
+```json
+{ "url": "https://<nombre>.vercel.app/api/calendario", "token": "<CLAVE_IPAD>", "intervaloMin": 15, "bypass": "<secreto de protección de Vercel, opcional>" }
+```
+
+- El guest nunca ve ni la clave ni `bypass`; el host pone las cabeceras.
+- `.gitignore` añade `backend.json`, `*.ics` (salvo las fixtures ficticias de `tests/fixtures/`), `.vercel/` y `.env*`, que ya estaba.
+
+**Un color por calendario.** Reutilizo tres paletas de la Fase 4h, que ya pasan la prueba de contraste:
+- **UTM**: verde azulado (la de «clases»);
+- **Despacho**: azul (la de «trabajo»);
+- **Personal**: la de «personal».
+
+Para los ficticios del modo de prueba, cada categoría se traduce a un calendario (clases → UTM; trabajo y audiencias → despacho; personal → personal), así que se ven igual que los reales. El detalle muestra el nombre del calendario en lugar de la categoría.
+
+**Leyenda pequeña:**
+- En el pie, en lugar de «Calendario UTM — solo lectura», va «Solo lectura · **UTM** · **Despacho** · **Personal**», con cada nombre en su color.
+- Son 3 textos de color: sin cuadraditos, porque `■` no está en los glifos horneados.
+- En modo ficticio se mantiene «DATOS FICTICIOS…».
+
+**Sin conexión: caché en disco.** Necesita el **cambio de host a**.
+- El runtime upstream no monta el módulo `fs` en nativo; lo comprobé en `upstream/`. El guest no tiene dónde escribir.
+- El host añade `globalThis.cacheCalendario = { leer(), escribir(texto) }`, con la misma forma que el `almacen` que `crearFuente` ya acepta.
+- Escribe en `/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json`:
+  - permisos 600, `O_NOFOLLOW` y tope de 1 MiB;
+  - escritura atómica: temporal + `rename`;
+  - solo tras una sincronización correcta, es decir, como mucho cada 15 minutos.
+- Al abrir la app sin red se ven los últimos datos, con la marca discreta **«Sin conexión, datos de HH:MM»** en el pie: punto gris y `text-sm`.
+- Con otros fallos y caché, el texto es «Clave rechazada, datos de HH:MM» o «Error del servidor, datos de HH:MM».
+
+**Cuándo refresca:**
+
+| Momento | Cómo |
+|---|---|
+| Al abrir | Primer fotograma; ya existe. |
+| Al volver a primer plano | El temporizador se pausa en segundo plano. El guest detecta un salto de más de 5 s entre fotogramas y fuerza la petición, sin cambiar el host. Esto también limpia el fallo artificial que deja la cancelación al salir. |
+| Al cambiar de mes | `hojearMes` (« », deslizar) y Hoy llaman a `fuente.refrescar()`. |
+| Cada 15 min con la app activa | `intervaloMin`; ya existe. |
+
+- Todos respetan la separación mínima de 10 s y no apilan peticiones: nunca hay más de una en vuelo.
+- Un refresco forzado ignora la espera creciente de los fallos.
+
+**Ventana pedida:** el mes mostrado ± 1 mes, es decir, desde el día 1 del mes anterior hasta el final del siguiente, unos 92 días.
+- Se le suman los 3 días centrales y hoy si caben en 120 días. Si no caben, prima el mes mostrado.
+- Se mantiene el segundo nivel de caché, `anterior`, para que el panel de hoy siga con datos aunque la vista esté lejos.
+
+**Si el backend falla, la UI no se rompe.** Una respuesta 401, 500 o 502, un timeout, un JSON roto o una versión distinta conservan los datos que había y solo cambian el pie.
+- **Cambio de comportamiento:** con configuración presente, sin caché y con fallo, ahora la app **no** muestra ficticios. Muestra el calendario vacío con «Sin conexión, sin datos todavía», para que nunca se confundan eventos falsos con reales.
+- Los ficticios quedan **solo** para el modo sin configuración (`http=sin-config`), tal como pide el encargo.
+
+**Status del host:**
+- `http=` pasa de `present` a **`pendiente|ok|error`**:
+  - `ok` si la última petición terminada dio 200;
+  - `error` si no.
+- Siguen `absent`, `sin-config` y `config-invalida`.
+- Campo nuevo **`http_ultima_sync=HH:MM`**: la hora local del iPad del último 200, vacía si aún no hay.
+- Campos nuevos `cache_disco=sin-archivo|ok|error` y `cache_disco_bytes`.
+- Ni URL, ni clave, ni cuerpo.
+
+**Cambios de host.c, justificados** (encargo: «no tocar host.c salvo necesidad justificada»):
+- **a) Caché en disco.** Necesaria: sin `fs` en el runtime, el guest no puede persistir nada.
+- **b) Cabecera `x-vercel-protection-bypass` opcional.** Necesaria solo si mantienes la protección de los *preview*. Si prefieres desactivarla en Vercel, este punto no se hace.
+- **c) `http=ok|error` y `http_ultima_sync`.** Los pide el encargo literalmente en el status, y el guest no escribe el status.
+
+No cambian ni la firma, ni el empaquetado, ni `Info.plist`/ATS, ni `toolchain.json`, ni `runtime.c`. Por el cambio del host hay que **recompilar en el Mac**.
+
+**Nodos:** la leyenda sustituye 1 texto por 3, así que son +2. El peor caso de la 4l estaba en 418 de 420. Si al medir pasa de 420, lo compenso en el propio pie (aviso y leyenda en un solo renglón) en lugar de subir el tope.
+
+### 4. Pruebas que añadiré
+
+Todas las fixtures son `.ics` **ficticios** escritos a mano, con dominio `.invalid`. No hay red, ni Google, ni eventos reales.
+
+- **`tests/ical recurrentes.test.ts`:**
+  - semanal con `BYDAY=MO,WE` y `COUNT`;
+  - `UNTIL`;
+  - mensual «segundo martes» y «último viernes»;
+  - anual;
+  - `EXDATE`;
+  - `RDATE`;
+  - excepción movida (`RECURRENCE-ID`);
+  - excepción cancelada;
+  - serie entera cancelada;
+  - regla no admitida, que da solo la primera instancia y un aviso;
+  - tope de iteraciones.
+- **`tests/ical zonas y todo el dia.test.ts`:**
+  - Guayaquil, UTC `Z`, hora flotante, y New York cruzando el cambio de horario de marzo y noviembre;
+  - TZID de Outlook con `VTIMEZONE` fijo;
+  - todo el día de 1 día y de varios días;
+  - sin `DTEND`;
+  - `DURATION`;
+  - líneas plegadas y escapes;
+  - HTML a texto;
+  - recorte a 200 caracteres;
+  - id estable.
+- **`tests/backend calendarios.test.ts`:**
+  - autenticación: sin cabecera, clave incorrecta, clave en la query y clave correcta; config < 32 → 500;
+  - las respuestas y los logs no contienen ni la URL iCal ni la clave;
+  - rango inválido → 400;
+  - caché de 5 min: la segunda llamada no descarga, y pasado el TTL sí;
+  - un calendario caído → `fallidos`, y copia de menos de 1 h;
+  - los tres caídos → 502;
+  - el JSON v2 cabe en 512 KiB con 1 500 eventos.
+- **`tests/calendarios reales.test.ts`** (app y bundle e2e con el `http` simulado):
+  - colores y leyenda por calendario;
+  - ficticios solo sin configuración;
+  - caché en disco: arranque sin red con datos y «Sin conexión, datos de HH:MM»;
+  - caché dañada → se ignora;
+  - fallo del backend (0, 401, 500, 502, timeout, JSON roto) con la UI intacta;
+  - refresco al volver de segundo plano, al cambiar de mes y cada 15 min, sin ráfagas;
+  - ventana del mes ± 1;
+  - presupuesto de nodos.
+- **Estructura de `host.c`:** caché atómica con 600 y tope; `bypass` solo como cabecera y nunca en el status; formato del status.
+- **Se adaptan:** `fuente.test.ts`, `red-host.test.ts` y `cierre-n4g.test.ts`.
+- Al final, la suite completa con `tools/validar.sh`, y su salida en `Comparacion\Pruebas calendarios reales Fase5.txt`.
+
+**Git:**
+- Trabajo en una rama local nueva, `fase5-calendarios`, creada desde `n4l`, con un commit por avance: esquema, backend, app, host, pruebas y cierre.
+- Solo entran rutas de `Claude Code/`. Sin push y sin remotos.
+
+### 5. Pasos manuales de Joel (yo no hago ninguno)
+
+**En Google**, con cada una de las 3 cuentas:
+- **G1.** Con la cuenta UTM, la comprobación de §1. Si falla, me avisas y pasamos al plan de reserva.
+- **G2.** Con cada cuenta (UTM, despacho y personal), en Configuración → tu calendario → Integrar el calendario, copia la **«Dirección secreta en formato iCal»**. No la pegues en el chat, en archivos del repo ni en `Resultado.md`.
+- **G3.** Si alguna vez se filtra, pulsa «Restablecer» en esa misma pantalla y actualiza la variable en Vercel.
+
+**En Vercel**, con tu cuenta:
+- **V1.** Crear el proyecto con la raíz `backend/`: `npx vercel link` dentro de la carpeta.
+- **V2.** Variables de entorno, tipo *Sensitive*, solo en el entorno **Preview**:
+  - `ICAL_UTM`, `ICAL_DESPACHO` y `ICAL_PERSONAL`;
+  - `CLAVE_IPAD`, que puedes generar en el Mac con `openssl rand -base64 33`.
+- **V3.** Deployment Protection: generar «Protection Bypass for Automation», la opción recomendada, o desactivar la protección de los *preview*.
+- **V4.** `npx vercel deploy` (**sin** `--prod`) y `npx vercel alias set <url> <nombre>.vercel.app`.
+- **G4.** La comprobación de TLS de §2, primero con `openssl` en el Mac y después con Safari en el iPad, y decidir la alternativa si falla.
+
+**En el Mac y en el iPad:**
+- **M1.** Recompilar el host y el `.pocket`, verificar e instalar.
+- **M2.** Escribir el archivo de configuración con `url`, `token` = `CLAVE_IPAD` y `bypass`, copiarlo por SSH y aplicarle `chmod 600` (como en el contrato §5.1).
+- **M3.** Comprobar en `pocketjs.status` que aparecen `http=ok`, `http_ultima_sync=HH:MM` y `cache_disco=ok`.
+- **M4.** Modo avión y reabrir: deben verse los datos con «Sin conexión, datos de HH:MM».
+
+### 6. Lo que necesito que decidas
+
+1. **Ruta A** para los tres calendarios, con B solo como reserva de la UTM en un encargo aparte. ¿Aprobado?
+2. **Cambios de host a y c**, más **b** solo si mantienes la protección de Vercel. ¿Mantienes la protección con bypass (recomendado) o la desactivas?
+3. Con configuración, sin caché y con fallo, ¿calendario **vacío** en lugar de ficticios? Es mi recomendación.
+4. Quitar `participantes` de los datos reales (privacidad y tamaño). ¿De acuerdo?
+
 ## Día actual, mes deslizable y giro 180° Fase 4l, 2026-11-11 («Encargo dia actual y mes Fase4l.txt»): esquema APROBADO e implementado
 
 Estado: Joel aprobó el esquema (2026-11-11): opción A para el giro, sin quitar los botones « ». Implementado; ver «Qué se aplicó (Fase 4l)» al final de esta sección.
