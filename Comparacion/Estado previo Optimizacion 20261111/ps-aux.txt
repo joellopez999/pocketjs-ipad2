@@ -1,0 +1,127 @@
+USER             PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND
+mobile           652  59.2  7.4   668012  38204   ??  Us   12:47PM   2:51.76 /Applications/PocketJSiPad2.app/PocketJSiPad2
+mobile           127  30.1  1.9   584332   9792   ??  Rs    6:18AM  42:04.47 /System/Library/PrivateFrameworks/CloudDocsDaemon.framework/bird
+mobile            91   7.9  2.7   583444  13892   ??  Ss    6:18AM  22:34.06 /System/Library/Frameworks/Accounts.framework/accountsd
+root             145   7.1  0.6   549144   3128   ??  Ss    6:18AM   9:19.90 /usr/sbin/filecoordinationd
+mobile            57   6.9  2.5   695172  12940   ??  Rs    6:18AM  26:24.88 /usr/libexec/backboardd
+mobile           348   6.6  1.6   576492   8028   ??  Us    6:21AM   1:33.71 /System/Library/PrivateFrameworks/AggregateDictionary.framework/Support/aggregated
+mobile           222   5.5  1.3   574780   6808   ??  Ss    6:19AM  15:48.26 /System/Library/PrivateFrameworks/CloudServices.framework/Frameworks/EscrowService.framework/XPCServices/com.apple.lakitu.xpc/com.apple.lakitu
+mobile           130   3.4  1.2   574888   6172   ??  Ss    6:18AM   9:22.68 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+root            1389   2.6  0.2   545172   1044   ??  S     1:03PM   0:00.06 /bin/sh /tmp/setup.sh
+_securityd        80   1.9  0.8   576800   4304   ??  Ss    6:18AM  18:08.03 /usr/libexec/securityd
+root            1413   1.5  0.1   535260    632   ??  R     1:03PM   0:00.01 ps aux
+root            1386   0.9  0.3   546652   1640   ??  Ss    1:03PM   0:00.22 sshd: root@notty 
+root              22   0.7  0.2   548292    980   ??  Ss    6:18AM   6:53.87 /usr/sbin/syslogd
+mobile           221   0.5  0.8   548100   4088   ??  Ss    6:19AM   1:44.87 /System/Library/PrivateFrameworks/CloudServices.framework/XPCServices/com.apple.sbd.xpc/com.apple.sbd
+_networkd         92   0.3  0.8   573660   4316   ??  Ss    6:18AM   1:01.46 /usr/libexec/symptomsd
+mobile           106   0.2  0.5   572860   2484   ??  Us    6:18AM   1:01.27 /System/Library/PrivateFrameworks/TCC.framework/tccd
+root               1   0.1  0.7   547816   3484   ??  Ss    6:18AM   2:53.49 /sbin/launchd
+mobile           104   0.1  0.9   575712   4808   ??  Ss    6:18AM  13:02.36 /usr/libexec/nsurlsessiond
+_networkd         81   0.1  0.6   546096   3188   ??  Ss    6:18AM   1:35.29 /usr/libexec/networkd
+root              50   0.1  0.3   547332   1536   ??  Ss    6:18AM   0:29.63 /usr/libexec/fseventsd
+root            1387   0.1  0.2   545172    984   ??  Ss    1:03PM   0:00.02 sh -c chmod 755 /tmp/setup.sh /tmp/comprobar.sh; /tmp/setup.sh; echo RUN_EXIT=$?
+mobile           197   0.0  0.7   545148   3480   ??  Ss    6:18AM   0:01.28 /usr/libexec/languageassetd
+root             194   0.0  0.6   571904   2888   ??  Ss    6:18AM   0:00.22 /usr/libexec/pkd -d/var/db/PlugInKit-Annotations
+mobile           193   0.0  1.5   653088   7872   ??  Ss    6:18AM   0:09.46 /System/Library/PrivateFrameworks/Search.framework/searchd
+mobile           192   0.0  0.8   573228   4252   ??  Ss    6:18AM   0:00.37 /System/Library/PrivateFrameworks/ManagedConfiguration.framework/Support/profiled
+mobile           191   0.0  0.3   545548   1460   ??  SNs   6:18AM   0:00.05 /System/Library/PrivateFrameworks/AppSupport.framework/Support/cplogd
+mobile           190   0.0  0.7   574940   3744   ??  Ss    6:18AM   0:00.86 /System/Library/PrivateFrameworks/Accessibility.framework/Frameworks/AccessibilityUI.framework/XPCServices/com.apple.accessibility.AccessibilityUIServer.xpc/com.apple.accessibility.AccessibilityUIServer
+mobile           189   0.0  0.2   544996    848   ??  Ss    6:18AM   0:00.03 /usr/libexec/misagent
+mobile           186   0.0  0.4   545244   2128   ??  Ss    6:18AM   0:00.08 /System/Library/PrivateFrameworks/CoreFollowUp.framework/followupd
+mobile           185   0.0  1.2   574812   6092   ??  Ss    6:18AM   0:02.82 /System/Library/PrivateFrameworks/GeoServices.framework/geod
+mobile           183   0.0  0.5   545156   2456   ??  Ss    6:18AM   0:00.06 /System/Library/CoreServices/EscrowSecurityAlert.app/EscrowSecurityAlert
+mobile           180   0.0  6.7   722276  34584   ??  Ss    6:18AM   1:55.80 /System/Library/CoreServices/SpringBoard.app/SpringBoard
+root             177   0.0  0.4   545564   2000   ??  Ss    6:18AM   0:00.06 /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/com.apple.MobileSoftwareUpdate.CleanupPreparePathService
+mobile           155   0.0  0.4   545824   2280   ??  Ss    6:18AM   0:00.48 /System/Library/PrivateFrameworks/CloudDocsDaemon.framework/XPCServices/ContainerMetadataExtractor.xpc/ContainerMetadataExtractor
+mobile           134   0.0  0.9   572904   4784   ??  Ss    6:18AM   0:00.56 /System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd
+mobile           132   0.0  0.3   546000   1596   ??  Ss    6:18AM   0:18.87 /usr/libexec/adid
+mobile           131   0.0  0.8   571868   3920   ??  Ss    6:18AM   0:00.49 /usr/libexec/fmfd
+mobile           129   0.0  0.5   571640   2548   ??  Ss    6:18AM   0:13.98 /usr/libexec/SafariCloudHistoryPushAgent
+mobile           128   0.0  0.8   572132   4044   ??  Ss    6:18AM   0:00.54 /System/Library/PrivateFrameworks/iCloudNotification.framework/ind
+mobile           126   0.0  0.8   572448   4176   ??  Ss    6:18AM   0:00.85 /System/Library/PrivateFrameworks/MusicLibrary.framework/Support/medialibraryd
+mobile           124   0.0  0.8   573500   4132   ??  Ss    6:18AM   1:08.19 /System/Library/PrivateFrameworks/AuthKit.framework/akd
+mobile           123   0.0  0.5   571556   2560   ??  Ss    6:18AM   0:00.65 /usr/libexec/DuetHeuristic-BM
+mobile           122   0.0  0.9   572668   4600   ??  Us    6:18AM   0:00.66 /System/Library/PrivateFrameworks/MapsSupport.framework/mapspushd
+mobile           121   0.0  0.8   572876   3920   ??  Ss    6:18AM   0:01.16 /usr/libexec/aosnotifyd
+mobile           120   0.0  0.6   571876   3176   ??  Us    6:18AM   0:00.28 /System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistorySyncHelper
+mobile           119   0.0  0.9   574168   4888   ??  Ss    6:18AM   0:00.96 /usr/libexec/gamed
+mobile           118   0.0  0.9   573460   4604   ??  Ss    6:18AM   0:00.52 /usr/libexec/findmydeviced
+mobile           117   0.0  1.2   575108   6416   ??  Ss    6:18AM   0:04.19 /System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd
+mobile           114   0.0  0.8   571932   4056   ??  Ss    6:18AM   0:02.27 /System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed
+mobile           113   0.0  0.6   545340   3020   ??  Ss    6:18AM   0:00.17 /usr/libexec/limitadtrackingd
+mobile           112   0.0  1.2   575124   6348   ??  Ss    6:18AM   0:01.71 /System/Library/PrivateFrameworks/HomeSharing.framework/Support/itunescloudd
+mobile           111   0.0  0.6   571840   3332   ??  Ss    6:18AM   0:00.41 /System/Library/PrivateFrameworks/StoreBookkeeperClient.framework/Support/storebookkeeperd
+root             109   0.0  0.4   571756   1880   ??  Ss    6:18AM   0:16.22 /usr/libexec/hangtracerd
+mobile           107   0.0  0.7   574116   3748   ??  Ss    6:18AM   0:00.72 /usr/libexec/nsurlstoraged
+mobile           103   0.0  0.2   551676   1144   ??  Ss    6:18AM   0:00.07 /usr/sbin/BlueTool -R
+mobile           100   0.0  1.9   580940   9564   ??  Ss    6:18AM   0:05.81 /System/Library/PrivateFrameworks/iTunesStore.framework/Support/itunesstored
+mobile            99   0.0  0.6   546316   2864   ??  Ss    6:18AM   0:00.29 /System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/IMDPersistenceAgent
+root              97   0.0  0.8   546612   3900   ??  Ss    6:18AM   0:00.19 /System/Library/Frameworks/Security.framework/CloudKeychainProxy.bundle/CloudKeychainProxy
+root              96   0.0  0.3   545084   1632   ??  Ss    6:18AM   0:00.10 /System/Library/Frameworks/Security.framework/IDSKeychainSyncingProxy.bundle/IDSKeychainSyncingProxy
+root              94   0.0  0.5   573504   2560   ??  Ss    6:18AM   0:08.22 /usr/libexec/nehelper
+root              93   0.0  0.1   546584    660   ??  Ss    6:18AM   0:00.05 /System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd
+root              88   0.0  0.2   545548   1016   ??  Ss    6:18AM   0:00.04 /usr/libexec/networkd_privileged
+mobile            87   0.0  0.4   546156   2080   ??  Ss    6:18AM   0:00.12 /usr/libexec/mobileactivationd
+mobile            85   0.0  1.5   574980   7768   ??  Ss    6:18AM   0:38.71 /usr/libexec/coreduetd
+root              84   0.0  0.1   545564    552   ??  Ss    6:18AM   0:00.03 /usr/libexec/pfd -d
+mobile            83   0.0  0.4   545120   1812   ??  Ss    6:18AM   0:00.10 /usr/libexec/MobileGestaltHelper
+mobile            82   0.0  1.1   574856   5792   ??  Ss    6:18AM   0:08.70 /System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+mobile            79   0.0  0.3   546060   1296   ??  Us    6:18AM   0:00.09 /usr/libexec/lockbot
+root              77   0.0  0.3   545556   1344   ??  Ss    6:18AM   0:10.23 aslmanager
+_wireless         75   0.0  0.4   545852   2316   ??  Ss    6:18AM   0:00.94 /System/Library/PrivateFrameworks/WirelessDiagnostics.framework/Support/awdd
+mobile            74   0.0  1.1   572872   5724   ??  Ss    6:18AM   0:10.87 /usr/libexec/lsd
+_distnote         73   0.0  0.2   545028    892   ??  Ss    6:18AM   0:00.19 /usr/sbin/distnoted daemon
+root              72   0.0  0.3   547124   1724   ??  Us    6:18AM   0:05.39 /usr/sbin/cfprefsd daemon
+_wireless         71   0.0  1.0   554020   5176   ??  Ss    6:18AM   0:05.78 /System/Library/Frameworks/CoreTelephony.framework/Support/CommCenterClassic -L
+root              70   0.0  0.6   571252   3228   ??  Ss    6:18AM   0:40.32 /System/Library/PrivateFrameworks/MobileContainerManager.framework/Support/containermanagerd
+root              69   0.0  0.3   546636   1288   ??  Ss    6:18AM   0:30.44 /usr/sbin/notifyd
+root              68   0.0  0.8   574760   4212   ??  Ss    6:18AM   0:08.42 /usr/sbin/wifid
+mobile            67   0.0  0.6   574080   3252   ??  Ss    6:18AM   0:00.28 /usr/sbin/BTServer
+mobile            66   0.0  1.2   574688   6240   ??  Ss    6:18AM   0:01.04 /System/Library/Frameworks/AssetsLibrary.framework/Support/assetsd
+root              63   0.0  1.5   590080   7960   ??  Ss    6:18AM   0:38.55 /usr/libexec/locationd
+mobile            62   0.0  0.3   545652   1512   ??  Ss    6:18AM   0:01.63 /System/Library/PrivateFrameworks/SoftwareBehaviorServices.framework/Support/softwarebehaviorservicesd
+mobile            61   0.0  0.5   571304   2792   ??  Ss    6:18AM   0:00.21 /System/Library/PrivateFrameworks/AskPermission.framework/askpermissiond
+root              58   0.0  0.4   572456   2288   ??  Ss    6:18AM   0:01.36 /usr/libexec/assertiond
+root              56   0.0  0.3   571124   1772   ??  Ss    6:18AM   0:22.32 /System/Library/CoreServices/powerd.bundle/powerd
+mobile            54   0.0  0.5   571104   2364   ??  Ss    6:18AM   0:00.08 /System/Library/Frameworks/HealthKit.framework/healthd
+root              51   0.0  0.4   546284   2176   ??  Ss    6:18AM   0:00.06 /System/Library/CoreServices/AppleIDAuthAgent
+mobile            48   0.0  0.4   571044   2232   ??  Ss    6:18AM   0:00.10 /usr/libexec/tipsd
+mobile            47   0.0  0.6   571172   3304   ??  Ss    6:18AM   0:00.11 /System/Library/PrivateFrameworks/FamilyNotification.framework/familynotificationd
+mobile            46   0.0  0.4   545068   2192   ??  Ss    6:18AM   0:00.09 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+mobile            45   0.0  0.9   576968   4848   ??  Ss    6:18AM   0:03.57 /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd
+mobile            44   0.0  0.6   571896   2936   ??  Ss    6:18AM   0:00.15 /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted
+mobile            43   0.0  0.2   545116   1124   ??  Ss    6:18AM   0:00.04 /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated
+_installd         41   0.0  2.4   575780  12312   ??  Ss    6:18AM   0:28.60 /usr/libexec/installd
+mobile            39   0.0  0.6   572468   3092   ??  Us    6:18AM   0:01.89 /usr/libexec/timed
+mobile            36   0.0  1.1   571388   5688   ??  Ss    6:18AM   0:05.03 /usr/libexec/routined
+mobile            34   0.0  1.2   575008   6220   ??  Ss    6:18AM   0:02.82 /usr/libexec/atc
+mobile            33   0.0  0.6   556772   3160   ??  Ss    6:18AM   0:00.87 /usr/sbin/fairplayd.A1
+mobile            32   0.0  0.6   572276   3232   ??  Us    6:18AM   0:01.49 /System/Library/PrivateFrameworks/IMCore.framework/imagent.app/imagent
+_mdnsresponder    31   0.0  0.4   546308   1888   ??  Ss    6:18AM   0:23.15 /usr/sbin/mDNSResponder
+root              30   0.0  0.5   571524   2628   ??  Ss    6:18AM   0:00.83 /usr/libexec/lockdownd
+root              29   0.0  0.5   575564   2824   ??  Ss    6:18AM   0:01.29 /usr/libexec/configd
+mobile            28   0.0  0.6   572360   3096   ??  Ss    6:18AM   0:02.15 /System/Library/PrivateFrameworks/IAP.framework/Support/iaptransportd
+root              26   0.0  0.2   545740   1104   ??  Ss    6:18AM   0:00.07 /usr/libexec/keybagd -t 15
+root              24   0.0  0.2   545660   1216   ??  Ss    6:18AM   0:00.09 /usr/libexec/misd
+root              23   0.0  1.2   579448   6060   ??  Ss    6:18AM   1:27.07 /usr/libexec/UserEventAgent (System)
+mobile            42   0.0  1.1   595852   5620   ??  Ss    6:18AM   0:03.45 /usr/sbin/mediaserverd
+mobile          1287   0.0  0.7   576680   3456   ??  Ss   12:55PM   0:00.09 /System/Library/PrivateFrameworks/SafariShared.framework/XPCServices/com.apple.Safari.History.xpc/com.apple.Safari.History
+mobile           388   0.0  0.4   545832   2016   ??  Ss    6:36AM   0:00.13 /usr/libexec/swcd
+mobile           347   0.0  0.2   545520   1016   ??  Ss    6:20AM   0:00.03 /System/Library/PrivateFrameworks/DictionaryServices.framework/XPCServices/com.apple.DictionaryServiceHelper.xpc/com.apple.DictionaryServiceHelper
+root             346   0.0  0.8   577380   4068   ??  Ss    6:20AM   1:21.40 /usr/libexec/mobileassetd
+_securityd       344   0.0  0.5   545036   2552   ??  Ss    6:19AM   0:00.07 /usr/libexec/OTAPKIAssetTool
+root             342   0.0  0.3   545548   1708   ??  Ss    6:19AM   0:00.16 /usr/libexec/mmaintenanced
+root             338   0.0  0.5   546400   2792   ??  Ss    6:19AM   0:00.15 /usr/libexec/online-auth-agent
+mobile           236   0.0  0.9   572940   4516   ??  Ss    6:19AM   0:07.26 /System/Library/PrivateFrameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent
+mobile           234   0.0  0.8   572512   4000   ??  Ss    6:19AM   0:00.59 /System/Library/PrivateFrameworks/FoundationODR.framework/ondemandd.bundle/ondemandd
+root             231   0.0  0.5   571748   2684   ??  Ss    6:19AM   0:04.56 /System/Library/PrivateFrameworks/GenerationalStorage.framework/revisiond
+root             213   0.0  0.4   545516   2040   ??  Ss    6:19AM   0:00.89 /System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/com.apple.MobileInstallationHelperService
+mobile           212   0.0  0.3   545472   1496   ??  Ss    6:19AM   0:00.08 /usr/sbin/absd
+mobile           211   0.0  1.1   573264   5568   ??  Ss    6:19AM   0:00.43 /System/Library/PrivateFrameworks/CoreSuggestions.framework/suggestd
+root             210   0.0  0.9   575744   4784   ??  Ss    6:19AM   0:00.21 /usr/libexec/pipelined
+mobile           206   0.0  1.9   587804   9952   ??  Ss    6:18AM   0:02.52 /Applications/MobileMail.app/MobileMail
+mobile           205   0.0  2.3   578336  12036   ??  Ss    6:18AM   0:13.35 /System/Library/PrivateFrameworks/SoftwareUpdateServices.framework/Support/softwareupdateservicesd
+mobile           204   0.0  0.3   545620   1692   ??  Ss    6:18AM   0:00.10 /System/Library/PrivateFrameworks/CacheDelete.framework/deleted
+mobile           203   0.0  0.8   571428   3876   ??  Ss    6:18AM   0:00.72 /System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd
+mobile           201   0.0  0.7   545500   3584   ??  Ss    6:18AM   0:00.23 /Applications/MobileSafari.app/webbookmarksd
+mobile           198   0.0  1.9   603844   9860   ??  Ss    6:18AM   0:08.04 /System/Library/TextInput/kbd

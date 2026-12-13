@@ -1,0 +1,51 @@
+Informe Fase5 revisión — America/Guayaquil 2026-11-11 11:14:38
+================================================
+Autorización: «revisa» pt224u. Solo lectura (salvo validar.sh, que escribe artefactos ya ignorados por git).
+No se hizo commit, checkout, reset ni push. No se abrió, cerró ni mató la app; no se instaló nada en el iPad.
+Temporales SSH borrados. No se leyó el contenido de archivos de config (no había).
+
+1) Git (verificado)
+- Rama actual: fase5-calendarios @ 7058ec8c708a55823d429894cfaa5d477dc1bb89
+- master y etiqueta n4l siguen en c34540454b215e9212cb170978981eeb5404e011
+- Sin remotos.
+- Desde 4f499e6 (esquema, 09:44) hay 4 commits, todos el 2026-11-11 11:02:50–11:02:51:
+  5d86824 backend iCal (ruta A) para Vercel, sin dependencias
+  4425d56 app con contrato v2, color por calendario, caché en disco y refrescos
+  342bbea host.c con caché en disco, bypass de Vercel y http=ok|error
+  7058ec8 documentación, resultado y validación (TODO OK, 397 pass)
+- Desde c3454045 / n4l: esos cuatro más 4f499e6.
+- Diff vs 4f499e6: 47 archivos, +3255 / −1037. Código nuevo en backend/ (api + lib), app.tsx, src/data y ui, tests, docs, host.c y host.c.patch, .gitignore, TRANSFERENCIA.json. Se borra el stub backend/manejador.js y las fixtures v1.
+- Estado: limpio, salvo sin seguimiento Comparacion\Encargo calendarios reales Fase5.txt
+- host.c SHA-256 verificado: 0c5cf5704def385a68893fbab0d7cc6b8abdf53d88612810b1234964cb54a268 (coincide con lo declarado, eed2aeef… de N4l ya no aplica).
+
+2) Prueba TLS
+Declarado por Claude (Resultado.md, actualizado): midió openssl s_client desde el PC Windows a un subdominio cualquiera de vercel.app; NO lo midió desde el iPad (dice que no tiene acceso). Corrige el esquema anterior: el certificado no es Let's Encrypt, sino *.vercel.app emitido por Google Trust Services WR1, cadena WR1 → GTS Root R1 → GlobalSign Root CA (esta sí está en iOS 9). Cifrados TLS 1.2 ECDHE-RSA-AES-GCM. Conclusión declarada: iOS 9 «debería aceptar» el certificado. Deja a Joel la prueba G4 en Safari: https://prueba-tls-cal-x7q2.vercel.app (404 = TLS aceptado; error de identidad = rechazo). Avise de que Vercel podría cambiar de emisor y de que la cruz de GlobalSign caduca el 2028-01-28. También declara que implementó backend, app y host, con validar.sh 397/0, y que quedan sin verificar: compile en el Mac, TLS en el iPad, Google/Vercel/datos reales.
+
+Verificado:
+- No hay captura cruda de openssl ni log de Safari en el árbol (solo el relato en Resultado.md y docs).
+- No hay evidencia de que la prueba se ejecutara en el iPad.
+- Desde otro cliente moderno (no iOS 9) la URL G4 responde HTTPS 404, x-vercel-error=DEPLOYMENT_NOT_FOUND, y la cadena del certificado coincide con lo declarado (CN=*.vercel.app, emisor WR1, cruz a GlobalSign Root CA, hoja hasta 2027-01-29). Eso confirma la cadena actual, no el almacén de iOS 9.3.5.
+
+3) Secretos (verificado, sin valores)
+- No hay URLs iCal de Google con private-, ni tokens/claves de Vercel, ni CLAVE_IPAD con valor real, ni .env ni .vercel ni backend.json.
+- En tests/backend calendarios.test.ts hay variables de entorno de prueba (CLAVE_IPAD e ICAL_*) apuntando a calendario.ejemplo.invalid, no a Google. No se tratan como secretos reales.
+- Las menciones de --prod en Resultado.md y el contrato son instrucciones de no usarlo.
+
+4) Producción y iPad (verificado)
+- Producción no tocada: no hay directorio .vercel; vercel.json solo limita maxDuration; no hay rastros de deploy --prod ni promote, solo la advertencia de no hacerlo.
+- iPad (SSH 11:12:45 America/Guayaquil): sigue la N4l (build_id 3a55a953099fae2edabe109fb46f505c, exe b2077afd…, pocket b20b1461…). App en ejecución, PID 516 desde las 9:05, lifecycle=active, http=sin-config.
+- Ausentes: /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json y la caché de eventos. Sin instalación nueva de Fase 5.
+
+5) Pruebas de lógica (verificado ahora)
+- tools/validar.sh en la ASUS: EXIT 0, TODO OK, 397 pass / 0 fail, oráculo 38/0, barrido civil 0 discrepancias. pocket 3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf (el declarado). Es validación de lógica y contrato, no de runtime iOS.
+
+Desvíos del encargo / riesgos
+- Joel pidió «antes de todo» una prueba HTTPS mínima desde el iPad. Claude no la hizo y aun así implementó y commiteó backend, app y host.c.
+- Aplicó por su cuenta el calendario vacío si hay config y falla el backend, y quitar participantes (puntos 3 y 4 del esquema, sin respuesta expresa; lo declara reversible).
+- El TLS favorable es una inferencia desde un PC moderno y puede cambiar si Vercel cambia de CA. Hasta que Safari en el iPad 2 no abra la URL G4, no está demostrado.
+- host.c no está compilado ni instalado; hace falta el Mac.
+
+Recomendación del siguiente paso
+Hacer G4 en Safari del iPad (https://prueba-tls-cal-x7q2.vercel.app), sin instalar nada: si aparece el 404 de Vercel, el certificado pasa y recién entonces conviene los pasos de Google/Vercel (solo preview) y la recompilación en el Mac. Si Safari rechaza el certificado, no desplegar ni instalar la Fase 5 hasta decidir raíz o anclaje.
+
+Copia de validar de esta revisión: Comparacion\revision Fase5 1111\validar-raw.txt

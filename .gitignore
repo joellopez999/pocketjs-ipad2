@@ -79,3 +79,23 @@ desktop.ini
 *.tmp
 *.temp
 *.lnk
+# --- Entrega a GitHub n6c-calendario (13/12/2026) ---
+# Worktree enlazado, copias de PocketJS y aporte upstream (va aparte)
+/Antigravity N5/
+/Antigravity/upstream-pocketjs/
+/Claude Code/upstream/
+/Antigravity/aporte upstream/
+/Antigravity/Respaldo diseño 14 nov/
+# Scripts de instalacion que pueden llevar la contrasena del iPad
+**/Instalar-*.ps1
+/Comparacion/N4h-entregas/Instalar-N4f-cuando-app-cerrada.ps1
+# Archivos de macOS, registros y llaves
+**/._*
+*.log
+*.crt
+*.cer
+*.jks
+id_*
+*.ppk
+*.sqlite
+*.db

@@ -1,0 +1,54 @@
+Informe Fase5 UTM y Vercel — America/Guayaquil 2026-11-11 12:02:33
+================================================
+Autorización: «verifica» pt230u. Solo lectura (validar.sh solo escribe artefactos ya ignorados por git).
+Sin commit, checkout, reset ni push. No se tocó el iPad.
+
+1) Git (verificado)
+- Rama fase5-calendarios @ 919f158bd99861ad07eca4e95f0babf53a4949ba (11:56:40).
+- Un commit desde 7058ec8: «UTM por dirección iCal pública, sus eventos como Ocupado; TLS confirmado en el iPad».
+- master y etiqueta n4l siguen en c3454045. Sin remotos.
+- Diff: 8 archivos, +97/−26 (normalizar.js, 2 tests, Resultado.md, contrato, NATIVO, TRANSFERENCIA.json, log de pruebas). host.c y el .pocket no cambian.
+- Estado: limpio, con sin seguimiento solo informes/encargos en Comparacion\ (los de revisiones previas).
+
+2) UTM y «Ocupado»
+Declarado: la UTM usa la dirección iCal pública; va solo en Vercel como ICAL_UTM; Busy/Ocupado (y sin título en UTM) se muestran como «Ocupado», sin lugar ni notas; TLS confirmado por Joel en Safari.
+Verificado:
+- La URL no está en el código. El backend lee ICAL_UTM, ICAL_DESPACHO e ICAL_PERSONAL de process.env (https://…). Correcto: variable de entorno, también la pública.
+- normalizar.js: RE_OCUPADO coincide exactamente (Busy, Ocupado, Occupied, etc., sin distinguir mayúsculas) en cualquier calendario; en utm, un evento sin SUMMARY también es «Ocupado»; se omiten lugar y notas. En despacho/personal, sin título sigue «(Sin título)»; «Busy meeting» no se convierte (no es el título entero).
+- Hay pruebas nuevas que cubren eso. validar.sh (esta revisión): EXIT 0, TODO OK, 401 pass / 0 fail. Es lógica, no runtime iOS.
+- El comentario de manejador.js y el §5 de Resultado.md aún hablan a veces de «dirección secreta» para las tres cuentas (texto viejo); el contrato §7 y el ajuste de Resultado sí están al día.
+
+3) Secretos (verificado, sin valores)
+- No hay URLs de Google con private- ni calendar.google.com/calendar/ical, ni tokens, ni .env, ni .vercel. Las menciones de --prod son avisos de no usarlo.
+
+4) Producción: no tocada. No hay despliegue. prueba-tls-cal-x7q2.vercel.app sigue siendo un subdominio inexistente (solo sirvió para la prueba TLS).
+
+5) Pasos V1–V4 para Joel
+Fuente más actualizada: docs/CONTRATO_BACKEND_CALENDARIO.md §7 (el §5 de Resultado.md no se actualizó del todo). Texto fiel, con correcciones marcadas:
+
+- V1. En la carpeta backend, ejecuta: cd backend && npx vercel link
+  Sirve para crear o elegir el proyecto con raíz backend/.
+  Corrección: el proyecto todavía no existe. Hay que crear uno nuevo. No uses el nombre prueba-tls-cal-x7q2: esa URL no es un proyecto, solo dio 404 en la prueba TLS.
+
+- V2. En Settings → Environment Variables, tipo Sensitive y solo Preview: ICAL_UTM, ICAL_DESPACHO, ICAL_PERSONAL, CLAVE_IPAD (generada en el Mac, p. ej. openssl rand -base64 33) y, si quieres, CORREO_UTM / CORREO_DESPACHO / CORREO_PERSONAL.
+  No pegues esos valores en el chat ni en el repo. La pública de la UTM también va en ICAL_UTM.
+  Nota Hobby: las variables solo Preview valen en un deploy de preview (sin --prod). Si más adelante se apuntara el dominio de producción, esas variables no estarían. En Hobby esto funciona si te quedas en preview.
+
+- V3. En Settings → Deployment Protection, generar «Protection Bypass for Automation» y guardarlo como bypass en el archivo de config del iPad (no en el chat).
+  Claude sí contempla el problema: en los preview, Vercel Authentication está activa por defecto y el iPad no puede iniciar sesión (401 o redirección). El host enviará esa cabecera de bypass, o se puede desactivar la protección solo en los preview de este proyecto (entonces queda solo CLAVE_IPAD). En Hobby esa protección existe; hay que elegir una de las dos antes de que el iPad llame al backend.
+
+- V4. npx vercel deploy, sin --prod. Después, según Claude: npx vercel alias set <url-del-preview> <nombre>.vercel.app para una URL estable (dice que un alias no es un deploy a producción).
+  Corrección: no hagas alias a <nombre-del-proyecto>.vercel.app, porque esa suele ser la URL de producción. Usa la URL de preview que imprima el propio deploy (algo como proyecto-xxxx-….vercel.app) y ponla en el archivo del iPad. No uses --prod ni «promote».
+
+Siguiente, en el contrato, son M1–M4: recompilar host y pocket en el Mac, colocar el JSON de config en el iPad (url, token, bypass) con chmod 600, y comprobar http=ok.
+
+Riesgos y desvíos
+- Resultado.md conserva párrafos viejos (G2 «secreta» para la UTM, G4 pendiente, TLS «no medido en el iPad»). El ajuste final y el contrato sí recogen las decisiones de Joel. Conviene guiarse por el contrato §7 más las correcciones de V1/V4.
+- El alias a *.vercel.app es el principal riesgo de pisar producción.
+- Sin ese bypass (V3), el iPad no pasará la autenticación de Vercel en preview.
+- El código de Fase 5 sigue sin estar instalado en el iPad (sigue la N4l); hace falta el Mac.
+
+Recomendación del siguiente paso
+Hacer V1–V4 como arriba (proyecto nuevo, variables solo Preview, bypass o desproteger preview, deploy sin --prod y sin alias de producción), sin pegar secretos en el chat. Luego recompilar en el Mac e instalar solo si la app está cerrada.
+
+Copia de validar de esta revisión: Comparacion\revision Fase5 UTM 1159\validar-raw.txt

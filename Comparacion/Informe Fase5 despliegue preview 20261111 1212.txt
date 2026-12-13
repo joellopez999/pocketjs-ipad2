@@ -1,0 +1,31 @@
+Informe Fase5 despliegue preview — America/Guayaquil 2026-11-11 12:12:10
+================================================
+Autorización: pt236u. Despliegue previsto SOLO preview en la cuenta UTM (team joloba-999, proyecto calendario-ipad). No se modificó la ASUS ni git.
+
+Preparación (verificado)
+- HEAD en la ASUS: 919f158, rama fase5-calendarios.
+- Backend copiado a la box (package.json, vercel.json, .vercelignore, api/, lib/). Excluidos google.js, node_modules, .env* y .vercel.
+- Sin dependencias npm. Sin secretos en esos archivos.
+- El proyecto no tenía ningún despliegue previo (latestDeployment=null).
+- create_deployment se llamó SIN target (la API documenta que, si se omite, es preview). No se usó request_promote ni assign_alias.
+
+Resultado: Vercel forzó el primer despliegue a PRODUCCIÓN
+- id: dpl_F99JTV8g1AeDkMYBrGWZ836xRQ87
+- url: https://calendario-ipad-21i91kb7b-joloba-999.vercel.app
+- target: production (no lo pedí)
+- estado: READY (12:11:31–12:11:39 America/Guayaquil)
+- alias asignados por Vercel: calendario-ipad.vercel.app y calendario-ipad-joloba-999.vercel.app
+- Intenté cancelarlo en cuanto vi target=production; falló con 400 (ya estaba READY, ~8 s).
+- Por la instrucción «si el primer despliegue se fuerza a producción, detente y reporta», NO ejecuté las tres pruebas curl ni seguí con un segundo deploy.
+
+list_deployments (verificado): hay 1 despliegue, y es de producción. No hay ningún preview.
+
+Problemas
+- Es el comportamiento habitual de Vercel en el primer deploy de un proyecto nuevo: aunque no se envíe target, lo marca production y le pone el dominio del proyecto.
+- Las variables ICAL_* y CLAVE_IPAD están solo en Preview; en este deploy de producción probablemente no estén, así que el API podría fallar por configuración. No lo comprobé para no tratar este deploy como la prueba autorizada.
+- Vercel Authentication sigue activa (all_except_custom_domains).
+
+Recomendación
+Hace falta autorización expresa para: 1) un segundo create_deployment sin target, que ahora sí debería salir como preview, y verificar ahí las 3 pruebas; 2) qué hacer con este primer deploy de producción (dejarlo, pausar el proyecto o borrar el alias de producción). No haré ni lo uno ni lo otro sin esa autorización.
+
+No se imprimieron secretos. No se tocó el iPad.

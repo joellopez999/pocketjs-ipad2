@@ -1,0 +1,107 @@
+Lista exacta de daemons a descargar y apps a mover
+Optimizacion 20261111 — America/Guayaquil
+iPad: /var/mobile/Documents/Optimizacion 20261111/
+Metodo: launchctl unload -w PLIST  (reversible con load -w)
+NO se toca iBooks ni daemons con nombre de iBooks.
+NO se descargan plists falsos de sbd/lakitu (jetsamproperties o EscrowSecurityAlert).
+Si aparece un plist cuyo Label sea exactamente com.apple.sbd o com.apple.lakitu, se anadira a la fase 2-g antes de ese grupo.
+
+=== NO TOCAR ===
+  iBooks.app
+  Preferences.app
+  Setup.app
+  Cydia.app
+  PocketJSiPad2.app
+  com.apple.configd
+  com.apple.wifid
+  com.apple.mDNSResponder
+  com.apple.networkd
+  com.apple.nsurlsessiond
+  com.apple.timed
+  com.apple.SpringBoard
+  com.apple.backboardd
+  com.apple.mobile.installd
+  com.apple.lsd
+  com.apple.mobile.lockdown
+  com.openssh.sshd
+  com.saurik.Cydia.Startup
+
+=== PASO 1 (solo bird) ===
+/System/Library/LaunchDaemons/com.apple.bird.plist
+
+=== FASE 1 grupo A (tienda / actualizaciones / cloudkit) ===
+/System/Library/LaunchDaemons/com.apple.softwareupdateservicesd.plist
+/System/Library/LaunchDaemons/com.apple.mobile.softwareupdated.plist
+/System/Library/LaunchDaemons/com.apple.itunesstored.plist
+/System/Library/LaunchDaemons/com.apple.itunescloudd.plist
+/System/Library/LaunchDaemons/com.apple.storebookkeeperd.plist
+/System/Library/LaunchDaemons/com.apple.cloudd.plist
+
+=== FASE 1 grupo B (Spotlight / analitica / duet) ===
+/System/Library/LaunchDaemons/com.apple.searchd.plist
+/System/Library/LaunchDaemons/com.apple.suggestd.plist
+/System/Library/LaunchDaemons/com.apple.routined.plist
+/System/Library/LaunchDaemons/com.apple.aggregated.plist
+/System/Library/LaunchDaemons/com.apple.coreduetd.plist
+/System/Library/LaunchDaemons/com.apple.DuetHeuristic-BM.plist
+
+=== FASE 1 grupo C (Game Center, Tips, Mapas, anuncios, Familia) ===
+/System/Library/LaunchDaemons/com.apple.gamed.plist
+/System/Library/LaunchDaemons/com.apple.tipsd.plist
+/System/Library/LaunchDaemons/com.apple.geod.plist
+/System/Library/LaunchDaemons/com.apple.Maps.pushdaemon.plist
+/System/Library/LaunchDaemons/com.apple.awdd.plist
+/System/Library/LaunchDaemons/com.apple.askpermissiond.plist
+/System/Library/LaunchDaemons/com.apple.familynotificationd.plist
+/System/Library/LaunchDaemons/com.apple.iad.limitadtrackingd.plist
+/System/Library/LaunchDaemons/com.apple.adid.plist
+
+=== FASE 1 grupo D (Safari iCloud, Salud, llamadas, tethering, FileProvider) ===
+/System/Library/LaunchDaemons/com.apple.SafariCloudHistoryPushAgent.plist
+/System/Library/LaunchDaemons/com.apple.WebBookmarks.webbookmarksd.plist
+/System/Library/LaunchDaemons/com.apple.healthd.plist
+/System/Library/LaunchDaemons/com.apple.CallHistorySyncHelper.plist
+/System/Library/LaunchDaemons/com.apple.MobileInternetSharing.plist
+/System/Library/LaunchDaemons/com.apple.followupd.plist
+/System/Library/LaunchDaemons/com.apple.FileProvider.plist
+
+=== FASE 2 grupo E (Find My) ===
+/System/Library/LaunchDaemons/com.apple.icloud.findmydeviced.plist
+/System/Library/LaunchDaemons/com.apple.icloud.fmfd.plist
+/System/Library/LaunchDaemons/com.apple.AOSNotification.plist
+
+=== FASE 2 grupo F (Mail/calendario Apple: dataaccessd, calaccessd) ===
+/System/Library/LaunchDaemons/com.apple.dataaccess.dataaccessd.plist
+/System/Library/LaunchDaemons/com.apple.calaccessd.plist
+
+=== FASE 2 grupo G (llavero iCloud; sbd/lakitu pendientes de plist real) ===
+/System/Library/LaunchDaemons/com.apple.security.cloudkeychainproxy.plist
+
+=== FASE 2 grupo H (Push / iMessage / FaceTime ids) ===
+/System/Library/LaunchDaemons/com.apple.apsd.plist
+/System/Library/LaunchDaemons/com.apple.imagent.plist
+/System/Library/LaunchDaemons/com.apple.identityservicesd.plist
+
+=== FASE 2 grupo I (accountsd, solo; revertir si rompe lo esencial) ===
+/System/Library/LaunchDaemons/com.apple.accountsd.plist
+
+=== APPS A MOVER (no borrar) a .../Apps  — excepto iBooks ===
+  /Applications/Maps.app
+  /Applications/Podcasts.app
+  /Applications/News.app
+  /Applications/MobileNotes.app
+  /Applications/FindMyFriends.app
+  /Applications/FindMyiPhone.app
+  /Applications/Feedback Assistant iOS.app
+  /Applications/Tips.app
+  /Applications/Game Center.app
+  /Applications/GameCenterUIService.app
+  /Applications/Videos.app
+  /Applications/Photo Booth.app
+  /Applications/iPodOut.app
+  /Applications/ServerDocuments.app
+  /Applications/AdSheet.app
+  /Applications/iCloudDriveApp.app
+
+Total plists en esta lista: 39
+Total apps a mover: 16

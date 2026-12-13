@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 2,
+  "estado": "MEDIDO por el coordinador en el Mac M4 el 2026-11-08; contrastado en forma por Claude Code; revisión humana PENDIENTE",
+  "toolchainVersion": "iphoneos-sdk-9.3-xcode-7.3.1-ldclassic-v1",
+  "origen": {
+    "tipo": "apple-xcode-sdk",
+    "xcode": "7.3.1",
+    "descargaOficial": "https://developer.apple.com/download/all/",
+    "contenedor": "dmg",
+    "archivo": "Xcode_7.3.1.dmg",
+    "archivoBytes": 5050193754,
+    "archivoSha256": "cef9a8458a5879e02663068d28190730f3d38d8dea5a7c3da22c03e0d39d0354",
+    "shaContrastadoConDigestOficial": false,
+    "hdiutilVerify": "exit 0, checksum VALID",
+    "firmaContenedor": "ninguna (codesign sobre el DMG: exit 1)",
+    "firmaXcodeApp": {
+      "cadena": [
+        "Software Signing",
+        "Apple Code Signing Certification Authority",
+        "Apple Root CA"
+      ],
+      "codesignVerify": "exit 0, valid on disk, satisfies its Designated Requirement",
+      "notarizacionModerna": "no afirmada"
+    },
+    "sdkRelativoEnXcode": "Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS9.3.sdk",
+    "copia": "solo el SDK, con ditto y cp -P (enlaces simbólicos preservados); Xcode.app no copiado ni ejecutado; DMG desmontado",
+    "rutaEnMac": "$HOME/Library/Caches/PocketJS setup/SDK iOS 9.3/iPhoneOS9.3.sdk",
+    "transferidoFueraDelMac": false
+  },
+  "sdk": {
+    "canonicalName": "iphoneos9.3",
+    "version": "9.3",
+    "maximumDeploymentTarget": "9.3.99",
+    "familias": [
+      1,
+      2
+    ],
+    "sdkSettingsSha256": "3459dfaf7d284bae685adeff87f4d3639894926dbaa8b9e02b4a6ae94e2b40e3",
+    "sdkSettingsBytes": 984
+  },
+  "objetivo": {
+    "productVersion": "9.3.5",
+    "dispositivos": [
+      "iPad2,1",
+      "iPad2,2",
+      "iPad2,3",
+      "iPad2,4"
+    ],
+    "nota": "El SDK 9.3 NO es el firmware 9.3.5: no hay cache dyld ni SystemVersion.plist del iPad en este manifiesto."
+  },
+  "compiler": {
+    "target": "armv7-apple-ios9.0",
+    "minimumVersion": "9.0",
+    "sdkVersion": "9.3",
+    "cabecerasCompilacion": "macOS SDK (xcrun --sdk macosx), como el upstream; el SDK 9.3 solo se usa como -syslibroot",
+    "linker": "ld-classic",
+    "platformVersion": [
+      "ios",
+      "9.0",
+      "9.3"
+    ],
+    "pie": true,
+    "entrada": "LC_MAIN",
+    "csu": {
+      "necesario": false,
+      "motivo": "LC_MAIN: dyld llama a _main; el diagnóstico mínimo del coordinador enlazó sin Csu. No probado aún con QuickJS/Rust."
+    },
+    "crtGlobals": {
+      "enlazar": false,
+      "motivo": "NXArgc/NXArgv/environ/__progname los define crt1.o histórico; con LC_MAIN no se enlaza crt1. Se enlaza solo si nm -u lo exige."
+    },
+    "libgccS": {
+      "enlazar": true,
+      "motivo": "El stub existe en el SDK 9.3 (armv7, armv7s) y el upstream lo enlaza; el informe de símbolos dirá si algo se resuelve solo ahí."
+    },
+    "sysrootFiles": {
+      "System/Library/Frameworks/CoreGraphics.framework/CoreGraphics.tbd": {
+        "sha256": "ac2bfd5294d264334b8dbd63b1367707e9e2e6ddb76045225505b7943de972ea",
+        "bytes": 66602,
+        "archs": [
+          "armv7",
+          "armv7s",
+          "arm64"
+        ],
+        "enlaceSimbolico": false,
+        "formato": "tbd-historico-sin-etiqueta"
+      },
+      "System/Library/Frameworks/Foundation.framework/Foundation.tbd": {
+        "sha256": "34974113f4d53b0052a836ec85094101d150b915fa12e40a202491075e8b5eca",
+        "bytes": 90286,
+        "archs": [
+          "armv7",
+          "armv7s",
+          "arm64"
+        ],
+        "enlaceSimbolico": false,
+        "formato": "tbd-historico-sin-etiqueta"
+      },
+      "System/Library/Frameworks/OpenGLES.framework/OpenGLES.tbd": {
+        "sha256": "712d0592488b4fa2c4885719b5f26f7c82c7401059bec3a2ff7e301d4a0eff70",
+        "bytes": 14396,
+        "archs": [
+          "armv7",
+          "armv7s",
+          "arm64"
+        ],
+        "enlaceSimbolico": false,
+        "formato": "tbd-historico-sin-etiqueta"
+      },
+      "System/Library/Frameworks/UIKit.framework/UIKit.tbd": {
+        "sha256": "fd178d03a8b862601bf7135e261e8fbdd9dd205de41e42ad7b1216ac01c5ebf9",
+        "bytes": 158502,
+        "archs": [
+          "armv7",
+          "armv7s",
+          "arm64"
+        ],
+        "enlaceSimbolico": false,
+        "formato": "tbd-historico-sin-etiqueta"
+      },
+      "usr/lib/libgcc_s.1.tbd": {
+        "sha256": "170a8230ae1976bea0509dfa85a2a4f7e5515135de5db1ac86ab9b9dabf2d161",
+        "bytes": 2907,
+        "archs": [
+          "armv7",
+          "armv7s"
+        ],
+        "enlaceSimbolico": false,
+        "formato": "tbd-historico-sin-etiqueta"
+      },
+      "usr/lib/libobjc.tbd": {
+        "sha256": "3c33845bafbb98be1740e975fbe2adae7ec4e34e5581ca5363b77f5ff583cbc8",
+        "bytes": 11118,
+        "archs": [
+          "armv7",
+          "armv7s",
+          "arm64"
+        ],
+        "enlaceSimbolico": true,
+        "formato": "tbd-historico-sin-etiqueta"
+      },
+      "usr/lib/libSystem.tbd": {
+        "sha256": "ceb0f748e1ebda73887f66ce77bb8ce8b13fe00b02aba2937f859a6b33f781d3",
+        "bytes": 263846,
+        "archs": [
+          "armv7",
+          "armv7s",
+          "arm64"
+        ],
+        "enlaceSimbolico": true,
+        "formato": "tbd-historico-sin-etiqueta"
+      }
+    },
+    "rustToolchain": "nightly-2026-07-02",
+    "rustDeploymentTarget": {
+      "pedido": "9.0",
+      "minimoRustc": "10.0",
+      "fuente": "aviso de rustc medido en N4 (Evidencia fallo enlace minima/N4-compilar.err.txt): «deployment target in IPHONEOS_DEPLOYMENT_TARGET was set to 9.0, but the minimum supported by `rustc` is 10.0»",
+      "efecto": "Los objetos Rust llevan el mínimo de rustc (se mide con otool-rust); el binario final declara 9.0 porque lo fija ld con -platform_version. Que las funciones externas existan en iOS 9.3 lo comprueba ld contra los TBD del SDK 9.3; que el código generado para 10.0 funcione en 9.3.5 NO está demostrado.",
+      "noSeSubeA10": "MinimumOSVersion y LC_VERSION_MIN se quedan en 9.0: el iPad lleva 9.3.5 y un 10.0 lo rechazaría."
+    },
+    "rustTargetSpec": "tools/build/toolchains/ios/armv7-apple-ios.json (upstream fddc5f3)",
+    "quickJsRepository": "https://github.com/pocket-nexus/quickjs-rs.git",
+    "quickJsRevision": "ba5bdd0dc013518768e76cd9e05cd30ed53dd35b",
+    "quickJsVersion": "2026-06-04"
+  },
+  "evidencia": {
+    "diagnosticoMinimo": {
+      "comando": "xcrun ld-classic -arch armv7 -platform_version ios 9.0 9.3 -syslibroot \"$SDK\" -pie -o minimo-armv7-platform93 minimo.o -framework UIKit -framework Foundation -framework CoreGraphics -framework OpenGLES -lobjc -lSystem",
+      "salida": "exit 0; MH_EXECUTE arm_v7; NOUNDEFS DYLDLINK TWOLEVEL PIE; LC_MAIN; LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3",
+      "binarioSha256": "d4aa696b3563ce73aaf119918cc2a1212482705caca113c74351dcd9fbd15ad0",
+      "ejecutado": false,
+      "alcance": "minimo.m de 3 líneas; no es PocketJS, ni QuickJS, ni Rust"
+    },
+    "advertencias": [
+      "El driver clang con -target armv7-apple-ios9.0 escribió LC_VERSION_MIN sdk 9.0 aun con el SDK 9.3.",
+      "-Wl,-sdk_version,9.3 fue ignorado: el driver emite -platform_version y ld avisó la incompatibilidad.",
+      "El enlace directo con ld-classic -platform_version ios 9.0 9.3 dejó sdk 9.3; por eso este fork enlaza con ld-classic directo.",
+      "N4 (2026-11-08) falló antes de ejecutar ld: el lector TBD de este fork rechazó una sección exports armv7k de libSystem.B.dylib. ld64 ignora esas secciones; el lector ahora también."
+    ],
+    "archivos": [
+      "Resultado SDK iOS 9.3.txt",
+      "Evidencia SDK/Hashes stubs SDK.json",
+      "Evidencia SDK/Simbolos seleccionados SDK.json",
+      "Evidencia SDK/Enlace plataforma explicita.txt",
+      "Evidencia fallo enlace minima/N4-compilar.err.txt"
+    ]
+  },
+  "revision": {
+    "medidoPor": "coordinador (Mac M4)",
+    "contrastadoPor": "Claude Code, sesión ffe758df: forma de los hashes, coherencia con el informe y ausencia de hashes iOS 6; no volvió a medir",
+    "revisadoPor": null,
+    "fecha": "2026-11-08"
+  }
+}

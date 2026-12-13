@@ -1,0 +1,51 @@
+Informe Fase5 N5 compilacion e instalacion — America/Guayaquil 2026-11-11 12:41:42
+=================================================================
+Autorización: t240u / pt240u. Commit 919f158, rama fase5-calendarios. No se modificó el código de la app ni git, no hubo deploys ni cambios en Vercel, no se abrió la app, no se reinició el iPad ni se tocó el jailbreak.
+
+1) Config del iPad (verificado)
+- Formato que espera host.c: { "url", "token", "intervaloMin", "bypass" }.
+- url usada (con la ruta que exige el contrato/host): https://calendario-ipad-rgoe09ead-joloba-999.vercel.app/api/calendario
+- intervaloMin=15. token y bypass leídos de la box, no impresos.
+- Instalado en /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json
+- SHA-256 07cd3808be5d4b81ebd0b99ba7e50c361b72c9d71c5c619b5a17646330192d0e
+- Tamaño 197 bytes, JSON válido, dueño mobile:mobile, permisos 600 (-rw-------).
+- HostKey SHA256:+L+gt6jooCWV1o99QXeXorAWRkj6OH+JL9LGHIan3+I verificado. Temporales de SSH y la copia en la ASUS borrados. El archivo fuente queda solo en la box, no en Comparacion.
+
+2) Pruebas (ASUS, verificado)
+- tools/validar.sh: EXIT 0, TODO OK.
+- 401 pass, 0 fail (6342 expect). Oráculo: 38 pasan, 0 fallan. Barrido civil 1970-2100: 330960 muestras, 0 discrepancias.
+- toolchain, TRANSFERENCIA.json y alcance de #ifdef: OK.
+- Salida: Comparacion\Pruebas verificadas Fase5 raw.txt
+- Pocket declarado por validar/N3: 3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf
+
+3) Empaquetado y compile N5 en el Mac (verificado)
+- Zip POSIX: Comparacion\PocketJS-n5-posix.zip
+  SHA-256 981d12a56cff6ad8be1dab64210dcbb1e28c939eb5fb04a478a35e72209cdcc1 (596575 B, 119 entradas; verificado en ASUS, box y Mac).
+- Respaldo Mac previo (árbol N4l): backup-pre-parche-n5-20261111-123853 (566M, host.c eed2aeef… de N4l).
+- Al desembalar quedaron 3 archivos sobrantes de N4l (backend/manejador.js y fixtures respuesta-*-v1.json). No están en el commit 919f158; se quitaron del árbol vivo (siguen en el respaldo) para que N1 --check coincidiera. No se tocó el código fuente de Fase 5.
+- N1 lista --check: coincide. N2 toolchain --check: coincide. N3 plan EXIT 0; pocket 3972b47e… (el esperado).
+- N4 wrapper 12:40:04-12:40:11 -0500 EXIT 0. host.c 0c5cf5704def385a68893fbab0d7cc6b8abdf53d88612810b1234964cb54a268 (coincide con el esperado).
+
+Validación (verificada en el Mac)
+- file: Mach-O executable arm_v7. otool: ARM V7, LC_VERSION_MIN_IPHONEOS version 9.0 sdk 9.3.
+- Info.plist: MinimumOSVersion=9.0, UIDeviceFamily=2, orientación Portrait (el giro lo sigue haciendo el host).
+- codesign --verify --strict: exe suelto, .app, .app de la IPA y exe de la IPA = 0. Sin ._* en .app ni IPA.
+- nm: T _pocket_native_extension_v1 en 0x74b0.
+- strings: ruta de config, gestionado-por-el-host, x-vercel-protection-bypass; sin URL de preview ni iCal privados. (aparece /Users/cristinachancay, igual que en N4l).
+
+SHAs (verificados en Mac y box)
+- IPA      f0a213133076d194602a57c182489d760df66a27e174e60e5b41a72492c28156  6691517 B
+- exe IPA  a7b116e9d15b616b983c2b6ca3a1349edf29b1f73acd1fa89fde2e0d0438b979
+- exe suelto 6a68a1453d802a3e6e0bac0340c15cf8ac165e032e1e7a2c8a444bb9d1022db2  4638960 B  arm_v7
+- app.tar  788324540211d5f765831c9ca8c3c7c872afe50fa92d39f2ca2045c6ab7538d6  6709760 B
+- pocket   3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf  2038728 B
+- host.c   0c5cf5704def385a68893fbab0d7cc6b8abdf53d88612810b1234964cb54a268
+- buildId  6c2e86e149d8439f71d2ba2112f7a547
+
+4) Instalación en el iPad: NO se hizo
+- Verificado: la app SIGUE ABIERTA, PID 516, /Applications/PocketJSiPad2.app/PocketJSiPad2 (usuario mobile, desde las 09:05 America/Guayaquil).
+- No se mató el proceso ni se instaló, como estaba pedido.
+- La IPA y el app.tar quedaron listos en Comparacion\N5-entregas para instalar cuando Joel cierre la app.
+- La config de backend ya está en el iPad (el N4l en marcha no la usa hasta que se instale y se abra la N5).
+
+No se imprimieron secretos.

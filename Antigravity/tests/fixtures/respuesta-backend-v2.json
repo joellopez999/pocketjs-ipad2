@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "zona": "America/Guayaquil",
+  "desde": "2026-11-02",
+  "hasta": "2026-12-12",
+  "generado": "2026-11-09T09:55:00-05:00",
+  "fallidos": [],
+  "avisos": 0,
+  "eventos": [
+    {
+      "id": "fx001",
+      "calendario": "utm",
+      "titulo": "Clase de Derecho Procesal (ficticia)",
+      "inicio": "2026-11-09T08:00:00-05:00",
+      "fin": "2026-11-09T10:00:00-05:00",
+      "todoElDia": false,
+      "lugar": "Aula 204, campus imaginario",
+      "descripcion": "Tema: recursos & plazos. Llevar el código."
+    },
+    {
+      "id": "fx002",
+      "calendario": "despacho",
+      "titulo": "Consejo de Facultad “ordinario” 🎓",
+      "inicio": "2026-11-09T10:30:00-05:00",
+      "fin": "2026-11-09T12:00:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "fx004",
+      "calendario": "despacho",
+      "titulo": "Semana de exámenes (ficticia)",
+      "inicio": "2026-11-10",
+      "fin": "2026-11-13",
+      "todoElDia": true
+    },
+    {
+      "id": "fx005",
+      "calendario": "personal",
+      "titulo": "(Sin título)",
+      "inicio": "2026-11-11T22:00:00-05:00",
+      "fin": "2026-11-12T01:00:00-05:00",
+      "todoElDia": false
+    },
+    {
+      "id": "fx006",
+      "calendario": "utm",
+      "titulo": "Tutoría Łukasz (ficticia)",
+      "inicio": "2026-11-12T11:00:00-05:00",
+      "fin": "2026-11-12T11:30:00-05:00",
+      "todoElDia": false
+    }
+  ]
+}

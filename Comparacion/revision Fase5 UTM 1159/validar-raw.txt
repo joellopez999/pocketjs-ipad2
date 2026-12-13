@@ -1,0 +1,508 @@
+
+=== 1. pocket check contra ipodtouch4-dev (SE ESPERA RECHAZO del viewport 1024x768)
+OK: rechazo esperado:
+PocketJS: viewport.logicalUnsupported /app/viewport/fixed/logical: target does not support logical viewport 1024x768
+viewport.nativeMismatch /app/viewport/fixed: native presentation requires the logical viewport to fill the panel
+
+=== 2. compile contra el perfil independiente ipad2-ios9-dev (contrato externo, upstream sin tocar)
+✓ pocket.app.json v2
+✓ ipad2-ios9-dev satisfies pocket.app.json capabilities
+✓ TypeScript (69 app module(s))
+✓ ResolvedBuildPlan sha256:652f9b148e5e27e063ab0e8a103c66e5564ab3b67253ca6f67e3a224e79a9b13
+PocketJS build: calendario-ipad2-main (C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\app\calendario\main.tsx, framework=solid, target=ipad2-ios9-dev, raster=1x, plan=sha256:652f9b148e5e2…)
+  pass 1: 64 module(s), 1098 candidate literal(s), 101 codepoint(s)
+  tailwind: 153 style record(s), 0 baked timeline(s), 153 literal(s) -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\ipad2-ios9-dev/calendario-ipad2-main.styles.ts
+  fonts: 0 fallback face(s), 195 declared characters
+  pak: 13 entries, 1751776 bytes -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\ipad2-ios9-dev/calendario-ipad2-main.pak
+  pass 2: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\ipad2-ios9-dev/calendario-ipad2-main.js (284956 bytes)
+PocketJS build: done
+✓ Package: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\dist\ipad2-ios9-dev\calendario.pocket
+
+=== 3. compile para web-app (conservado de la fase anterior; el test de admisión lo usa como contraejemplo)
+✓ pocket.app.json v2
+✓ web-app satisfies pocket.app.json capabilities
+✓ TypeScript (69 app module(s))
+✓ ResolvedBuildPlan sha256:69a562aa437a04335d624fe78cf4b135a133106006149ace98f4c1df98f4c920
+PocketJS build: calendario-ipad2-main (C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\app\calendario\main.tsx, framework=solid, target=web-app, raster=1x, plan=sha256:69a562aa437a0…)
+  pass 1: 64 module(s), 1098 candidate literal(s), 101 codepoint(s)
+  tailwind: 153 style record(s), 0 baked timeline(s), 153 literal(s) -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\web-app/calendario-ipad2-main.styles.ts
+  fonts: 0 fallback face(s), 195 declared characters
+  pak: 13 entries, 1751776 bytes -> C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\web-app/calendario-ipad2-main.pak
+  pass 2: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\.pocket-build\web-app/calendario-ipad2-main.js (284942 bytes)
+PocketJS build: done
+✓ Package: C:\Users\lopez\OneDrive\Desktop\Temporal\Calendario iPad\Claude Code\dist\web-app\calendario.pocket
+
+=== 4. bun test (lógica del calendario, contrato ipad2-ios9-dev y fork nativo sin compilar)
+bun test v1.4.2 (744846f84)
+
+tests\backend calendarios.test.ts:
+(pass) autenticación por clave del iPad > sin cabecera, clave ajena, otro esquema o clave en la URL → 401; la clave correcta en «Authorization: Bearer» → 200 [16.04ms]
+(pass) autenticación por clave del iPad > comparación en tiempo constante: misma longitud no basta; tipos raros → false [0.14ms]
+(pass) autenticación por clave del iPad > configuración: clave < 32, sin calendarios, o iCal sin https → 500 «configuracion» (sin decir qué falta) [0.60ms]
+(pass) autenticación por clave del iPad > método distinto de GET → 405; fechas o ventana inválidas → 400 [1.65ms]
+(pass) respuesta v2 > los tres calendarios juntos, ordenados, con recurrentes expandidos y cancelados fuera; la app la acepta tal cual [1.53ms]
+(pass) respuesta v2 > tope de 1 500 eventos y de 480 KiB: sin notas, luego sin lugar, luego menos eventos (todo cuenta como aviso); cabe en los 512 KiB del host [129.30ms]
+(pass) caché del backend y calendarios caídos > caché de 5 minutos por calendario: la 2.ª petición no descarga; pasado el TTL, sí [1.50ms]
+(pass) caché del backend y calendarios caídos > un calendario caído: 200 con los otros dos y fallidos:[cal]; con copia buena de < 1 h se sirve la copia (marcada) [1.57ms]
+(pass) caché del backend y calendarios caídos > los tres caídos (y sin copia) → 502 sin detalles [0.18ms]
+(pass) caché del backend y calendarios caídos > NINGÚN secreto en respuestas ni registros: ni la clave ni las direcciones iCal, ni con errores [2.13ms]
+(pass) piezas de Vercel > descargarIcs: errores reducidos a un código corto (http N, no-ics, red), nunca el mensaje ni la URL [1.15ms]
+(pass) piezas de Vercel > api/salud.js: 200 {"ok":true} sin datos; vercel.json sin rewrites; package.json sin dependencias; .vercelignore deja fuera el stub B [1.00ms]
+(pass) UTM por dirección iCal pública (libre/ocupado) > el feed público de la UTM sale como «Ocupado» junto a los detalles de despacho y personal [0.89ms]
+
+tests\calendarios reales.test.ts:
+(pass) colores y leyenda por calendario (tema) > UTM, Despacho y Personal reutilizan tres paletas de la 4h que ya pasan el contraste [0.16ms]
+(pass) bundle compilado con los tres calendarios (arnés; sin red) > backend 200: leyenda UTM · Despacho · Personal en el pie, «Calendarios reales — solo lectura», sin ficticios; guarda la caché en disco [118.57ms]
+(pass) bundle compilado con los tres calendarios (arnés; sin red) > SIN CONEXIÓN al abrir: se ve lo último guardado en disco con «Sin conexión, datos de 08:00»; nada de ficticios [95.63ms]
+(pass) bundle compilado con los tres calendarios (arnés; sin red) > fallo del backend: 401, 500, 502 o JSON roto, con y sin caché → la UI sigue entera y el pie lo dice [360.67ms]
+(pass) bundle compilado con los tres calendarios (arnés; sin red) > caché en disco dañada: se ignora (sin cuelgue) y la app sincroniza normalmente [90.35ms]
+(pass) bundle compilado con los tres calendarios (arnés; sin red) > un calendario caído en el backend: «Sync 10:00 · UTM sin actualizar» y los demás se ven [89.24ms]
+(pass) bundle compilado con los tres calendarios (arnés; sin red) > sin configuración (modo de prueba): ficticios y DATOS FICTICIOS, como siempre; la caché en disco no se usa [77.14ms]
+(pass) cableado de la app (estático) > caché en disco del host, ventana mes ± 1 y refresco al cambiar de mes [0.10ms]
+(pass) host.c (Fase 5 calendarios reales; comprobación estática, sin compilar) > a) caché en disco: ruta fija fuera del bundle, O_NOFOLLOW, regular/propia/600, ≤ 1 MiB, temporal 600 + fsync + rename [0.54ms]
+(pass) host.c (Fase 5 calendarios reales; comprobación estática, sin compilar) > b) bypass de Vercel: opcional, del mismo archivo 600, validado, solo como cabecera; nunca al guest ni al status; se borra [0.37ms]
+(pass) host.c (Fase 5 calendarios reales; comprobación estática, sin compilar) > c) status: http=pendiente|ok|error con configuración; http_ultima_sync=HH:MM; cache_disco y su tamaño; nº de especificadores = nº de argumentos [0.26ms]
+(pass) host.c (Fase 5 calendarios reales; comprobación estática, sin compilar) > parche regenerado; sin clases ObjC nuevas; Info.plist, firma y toolchain intactos [0.64ms]
+
+tests\cambio-dia.test.js:
+(pass) msHastaCambioDeDia > a las 23:59 civiles falta 1 minuto [0.37ms]
+(pass) msHastaCambioDeDia > a medianoche civil exacta faltan 24 h [0.08ms]
+(pass) msHastaCambioDeDia > a medianoche UTC (19:00 civiles) faltan 5 h [0.05ms]
+(pass) reloj de pared, no de fotogramas > cambio de día detectado al cruzar 00:00 civil a 60 fps [0.97ms]
+(pass) reloj de pared, no de fotogramas > millones de fotogramas sin avance del reloj de pared NO cambian la fecha [129.25ms]
+(pass) reloj de pared, no de fotogramas > suspensión: un salto de 3 días se refleja en el siguiente tick [0.15ms]
+(pass) reloj de pared, no de fotogramas > reloj ajustado hacia atrás se informa y la fecha retrocede [0.06ms]
+(pass) reloj de pared, no de fotogramas > cambio de minuto para refrescar la hora grande [0.05ms]
+
+tests\cierre-n4g.test.ts:
+(pass) evidencia del cierre N4g (sin dispositivo) > los dos crashes: misma excepción en 0x1 dentro del driver GL, llamado desde el render de un tick de CADisplayLink [0.58ms]
+(pass) evidencia del cierre N4g (sin dispositivo) > el crash de las 06:31 es del proceso 945 = N4e2, que no tenía selector «Mes» ni acciones: cerrar el calendario no es la causa [0.43ms]
+(pass) evidencia del cierre N4g (sin dispositivo) > el crash de las 12:23 (N4g): status 2 s antes sin error, a ~60 fps, última acción calendario.cerrar [0.47ms]
+(pass) corrección N4g en host.c: sin GL fuera del primer plano (autorizada por Joel) > el delegado registra los tres eventos de ciclo de vida, con la firma v@:@, además de los dos de N4g [0.17ms]
+(pass) corrección N4g en host.c: sin GL fuera del primer plano (autorizada por Joel) > perder el primer plano pausa el CADisplayLink, cuenta la pausa y termina el trabajo GL con el contexto propio; volver lo reanuda [0.26ms]
+(pass) corrección N4g en host.c: sin GL fuera del primer plano (autorizada por Joel) > pocket_tick no hace nada fuera del primer plano: la guarda va ANTES del arranque, del avance del guest y de present_gl [0.05ms]
+(pass) corrección N4g en host.c: sin GL fuera del primer plano (autorizada por Joel) > el status informa lifecycle=active|paused y lifecycle_pauses; nº de especificadores = nº de argumentos [0.12ms]
+(pass) corrección N4g en host.c: sin GL fuera del primer plano (autorizada por Joel) > host.c.patch está regenerado con la corrección; sin #ifdef nuevos ni cambios fuera del host [1.22ms]
+(pass) regresión e2e: abrir y cerrar paneles flotantes repetidas veces (bundle compilado, arnés) > mes fijo: 10 ciclos de » y « sin nodos huérfanos; vuelve siempre a la vista base [186.09ms]
+(pass) regresión e2e: abrir y cerrar paneles flotantes repetidas veces (bundle compilado, arnés) > detalle de evento: 10 ciclos cerrando con × y con el velo; vuelve siempre a la vista base [148.34ms]
+(pass) regresión e2e: abrir y cerrar paneles flotantes repetidas veces (bundle compilado, arnés) > mes y detalle alternados: » → detalle → cerrar → « → elegir día; nunca dos paneles flotantes [136.08ms]
+
+tests\desplazamiento.test.ts:
+(pass) matemática de desplazamiento (src/ui/desplazamiento.js) > apilar, máximo y ventana de montaje (viewport ± overscan, referencias conservadas) [0.26ms]
+(pass) matemática de desplazamiento (src/ui/desplazamiento.js) > pista «N más abajo» y pulgar (sin pulgar si todo cabe; acotado en la banda elástica) [0.15ms]
+(pass) modelo: se exponen TODOS los eventos (Fase 4k) > un día con 14 eventos: las 14 tarjetas con top/alto; contenido > viewport de 560 [2.75ms]
+(pass) modelo: se exponen TODOS los eventos (Fase 4k) > panel de hoy con 14 eventos (Fase 4l): 14 filas cada 37 px; el viewport de 250 enseña 6 y el resto se alcanza [0.66ms]
+(pass) modelo: se exponen TODOS los eventos (Fase 4k) > cruce de MES y de AÑO: columnas 29–31 dic llenas; el panel de hoy no se mueve; hoy = 31 dic o 1 ene [2.23ms]
+(pass) modelo: se exponen TODOS los eventos (Fase 4k) > detalle con notas largas: nada se recorta con «…»; renglones apilados; cuerpo ≤ 520 y se desplaza [2.36ms]
+(pass) modelo: se exponen TODOS los eventos (Fase 4k) > ficticios (≤ 5 por día): todo cabe y nada cambia de lo visible [1.93ms]
+(pass) presupuesto y reglas GLES1 (Fase 4k) > alturas: columna 60 + 8 + 560 + 8 + 20 = 656; panel de hoy 22 + 4 + 250 + 4 + 18 = 298; detalle 48 + 44 + 12 + 520 = 624 [0.15ms]
+(pass) presupuesto y reglas GLES1 (Fase 4k) > el tema no usa overflow-y/scroll/auto, opacity, animaciones, blur ni sombras; los viewports recortan sin transformar [2.23ms]
+(pass) arrastres sobre el bundle compilado (arnés; sin iPad ni red) > inicio: solo se monta lo visible + overscan; pistas «Desliza: 6 más abajo» (columna) y «Desliza: 8 más abajo» (hoy); nodos ≤ 420 [132.54ms]
+(pass) arrastres sobre el bundle compilado (arnés; sin iPad ni red) > arrastrar la columna hacia arriba muestra «Evento 14» (antes en «+N más») y su toque abre el detalle; × lo cierra sin perder la posición [212.91ms]
+(pass) arrastres sobre el bundle compilado (arnés; sin iPad ni red) > panel de hoy (Fase 4l): arrastrar revela «Evento 14» y su toque abre el MISMO detalle; la columna no se mueve [135.46ms]
+(pass) arrastres sobre el bundle compilado (arnés; sin iPad ni red) > detalle con notas largas: el cuerpo se desplaza; categoría y × quedan fijos; × y velo cierran [136.77ms]
+(pass) arrastres sobre el bundle compilado (arnés; sin iPad ni red) > cambiar de día devuelve la lista arriba; un toque sin arrastre sigue abriendo (sin interferencia del gesto) [131.11ms]
+
+tests\dia actual y mes.test.ts:
+(pass) deslizarMes (modelo puro) > |dx| > 40 y |dx| > |dy|: izquierda → +1, derecha → −1; si no, 0 [0.17ms]
+(pass) mes deslizable sobre el bundle compilado (arnés; createGesture axis x real) > izquierda → mes siguiente, derecha → anterior; un mes por arrastre; la vista de 3 días y el panel no se mueven [123.81ms]
+(pass) mes deslizable sobre el bundle compilado (arnés; createGesture axis x real) > bajo el umbral (30 px), en vertical o en diagonal dominada por y: no cambia el mes ni pulsa el día [102.82ms]
+(pass) mes deslizable sobre el bundle compilado (arnés; createGesture axis x real) > tras deslizar, tocar un día sigue eligiéndolo (la vista empieza en él, el mes no salta); Hoy restablece mes y día [132.39ms]
+(pass) mes deslizable sobre el bundle compilado (arnés; createGesture axis x real) > límites diciembre–enero con hoy = 30 dic 2026: ene 2027 a la izquierda; nov 2026 a la derecha; año en el título [131.46ms]
+(pass) panel del día actual sobre el bundle compilado: 0, pocos y muchos eventos > 0 eventos: «Sin eventos hoy», sin lista ni pista [86.51ms]
+(pass) panel del día actual sobre el bundle compilado: 0, pocos y muchos eventos > pocos (ficticios, 4): todas las filas a la vista, sin «Desliza»; tocar una abre el detalle [82.72ms]
+(pass) panel del día actual sobre el bundle compilado: 0, pocos y muchos eventos > muchos (14): pista «Desliza: 8 más abajo»; arrastrar la revela entera; el panel no cambia al navegar días [124.99ms]
+(pass) panel del día actual sobre el bundle compilado: 0, pocos y muchos eventos > la app ya no tiene días siguientes: ni componente ni clases ni modelo [0.81ms]
+(pass) giro de 180° en horizontal (host.c, opción A; comprobación estática, sin compilar) > UIKit sigue sin rotar: plist solo Portrait, controlador Portrait y shouldAutorotate NO [8.11ms]
+(pass) giro de 180° en horizontal (host.c, opción A; comprobación estática, sin compilar) > dos transforms: +pi/2 para LandscapeLeft (3, el de arranque) y −pi/2 para LandscapeRight (4); nunca vertical [0.15ms]
+(pass) giro de 180° en horizontal (host.c, opción A; comprobación estática, sin compilar) > se activa al arrancar en horizontal y se consulta en cada tick en marcha [0.07ms]
+(pass) giro de 180° en horizontal (host.c, opción A; comprobación estática, sin compilar) > toques: el mapeo es el del upstream, sobre la vista girada (locationInView: invierte su transform) [0.09ms]
+(pass) giro de 180° en horizontal (host.c, opción A; comprobación estática, sin compilar) > status informa orientation y orientation_turns; el parche está regenerado [0.18ms]
+
+tests\escena.test.js:
+(pass) escena > dimensiones de iPad 2 horizontal, densidad 1 [0.03ms]
+(pass) escena > todo elemento cabe en pantalla [0.12ms]
+(pass) escena > panel Hoy usa la fecha civil, no UTC [0.24ms]
+(pass) escena > aviso de DATOS FICTICIOS siempre visible [0.13ms]
+(pass) escena > cabeceras de los 7 días con tildes [0.10ms]
+(pass) escena > con datos generados la escena se construye en cualquier semana [1.27ms]
+(pass) envolver > respeta máximo de caracteres y líneas con elipsis [0.10ms]
+(pass) envolver > texto corto no se altera [0.04ms]
+
+tests\escritorio.test.ts:
+(pass) cabecera con la hora (Fase 4j) > HH:MM en 24 h del reloj de pared (America/Guayaquil), en el modelo del escritorio [2.39ms]
+(pass) cabecera con la hora (Fase 4j) > presupuesto: cabecera 80 + cuerpo 656 + pie 32 = 768; la hora text-5xl (66 px de línea) y mes/año + rango caben [0.40ms]
+(pass) cabecera con la hora (Fase 4j) > la app pone la hora en la cabecera (tras las píldoras) y no queda reloj en el panel [1.33ms]
+(pass) vista principal de 3 días > exactamente 3 columnas anchas: hoy y los dos días siguientes; el diseño suma 1024 px [0.63ms]
+(pass) vista principal de 3 días > texto de eventos más grande en columna (text-base) y líneas dentro del ancho estimado [2.19ms]
+(pass) vista principal de 3 días > cabecera: rango compacto de 3 días y mes/año del primer día [0.55ms]
+(pass) modelo ampliado para Google (campos opcionales, todo ficticio) > validarEvento acepta los campos opcionales sin exigirlos y rechaza tipos incorrectos [1.61ms]
+(pass) modelo ampliado para Google (campos opcionales, todo ficticio) > varios ficticios llevan ubicación, descripción, participantes y calendarId inventados; todos siguen con [F] [0.23ms]
+(pass) modelo ampliado para Google (campos opcionales, todo ficticio) > ficticiosParaRango junta las semanas del rango con ids únicos (id~lunes) y valida la lista [2.58ms]
+(pass) detalle de evento (modelo) > expone el evento completo: título, fecha ES, horas, duración, lugar, categoría, notas, participantes [0.30ms]
+(pass) detalle de evento (modelo) > todo el día de varios días, de madrugada al día siguiente, sin campos opcionales e id desconocido [0.33ms]
+(pass) detalle de evento (modelo) > las filas del panel de hoy y las tarjetas de las columnas llevan el id que el detalle sabe abrir [0.93ms]
+(pass) panel del DÍA ACTUAL (Fase 4l; sustituye a los 3 días siguientes) > sigue a la fecha del dispositivo, no a la vista: igual con la vista en cualquier día [6.10ms]
+(pass) panel del DÍA ACTUAL (Fase 4l; sustituye a los 3 días siguientes) > títulos con cruces de mes y de año (sin año: siempre es hoy) y el más largo cabe en 296 px [0.06ms]
+(pass) panel del DÍA ACTUAL (Fase 4l; sustituye a los 3 días siguientes) > 0 eventos → «Sin eventos hoy»; lista que no cubre hoy → «Toca Hoy…» (nunca un falso «Sin eventos hoy») [0.15ms]
+(pass) panel del DÍA ACTUAL (Fase 4l; sustituye a los 3 días siguientes) > filas de UNA línea dentro del ancho (208 px; 260 sin hora) para cualquier día [3.51ms]
+(pass) mes fijo del panel (modelo, Fase 4j) > cuadrícula L–D de 6 semanas que empieza en lunes; solo los días del mes llevan número [1.51ms]
+(pass) mes fijo del panel (modelo, Fase 4j) > hoy resaltado (una sola celda), los 3 días visibles marcados y punto en días con eventos [3.63ms]
+(pass) mes fijo del panel (modelo, Fase 4j) > punto: categoría dominante, o neutro («varios») si empatan [0.29ms]
+(pass) mes fijo del panel (modelo, Fase 4j) > mes mostrado = mes del primer día visible + desfase de « »; meses vecinos a través del año [0.24ms]
+(pass) mes fijo del panel (modelo, Fase 4j) > presupuesto del panel izquierdo: 296 × 624 útiles; mes 292 + 8 + día actual 298 + 8 + zona ≤ 624 [0.51ms]
+(pass) tema del detalle flotante y del panel (subset GLES1) > capa absolute inset-0 z-alto; velo de color sólido OPACO (sin alfa ni opacity-*); detalle con borde terracota [0.27ms]
+(pass) tema del detalle flotante y del panel (subset GLES1) > toda tarjeta de evento tiene estado pulsado visible (active:) y la app las hace focusable + onPress [0.55ms]
+(pass) toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (arnés; sin iPad) > vista inicial: hora en la cabecera, mes fijo, panel de hoy; ni «Mes» ni reloj en el panel [94.24ms]
+(pass) toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (arnés; sin iPad) > fila del panel de HOY → abre el MISMO detalle; × lo cierra y vuelve a la vista base [87.35ms]
+(pass) toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (arnés; sin iPad) > tarjeta de una COLUMNA → detalle con todos los datos; tocar dentro no lo cierra; tocar fuera (velo) sí [83.79ms]
+(pass) toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (arnés; sin iPad) > « » hojean el mes sin mover la vista de 3 días; el año cambia en enero [94.64ms]
+(pass) toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (arnés; sin iPad) > tocar un día hace EMPEZAR la vista en él (el mes no salta); en otro mes también; Hoy vuelve [118.94ms]
+(pass) toques sobre el bundle compilado: detalle, panel de hoy y mes fijo (arnés; sin iPad) > sincronía con Anterior / Hoy / Siguiente: el mes sigue al PRIMER día visible y anula el hojeo [163.67ms]
+
+tests\eventos.test.js:
+(pass) eventos de día completo > un día: aparece solo en su fecha (finExclusivo) [0.15ms]
+(pass) eventos de día completo > varios días: 5, 6 y 7; no el 8 [0.10ms]
+(pass) eventos de día completo > marcas de continuidad en evento de varios días [0.11ms]
+(pass) eventos de día completo > trampa UTC: a las 21:00 civiles del 8 (ya 9 en UTC) Hoy sigue siendo 8 [0.04ms]
+(pass) eventos de día completo > todo el día antes que eventos con hora [0.03ms]
+(pass) eventos de día completo > evento de varios días que cruza año [0.08ms]
+(pass) eventos con hora > evento que cruza medianoche se parte en dos días [0.07ms]
+(pass) eventos con hora > evento que termina justo a medianoche no aparece al día siguiente [0.04ms]
+(pass) eventos con hora > agenda semanal: 7 días, lunes primero [0.09ms]
+(pass) salvaguarda: solo datos ficticios > se rechaza un evento sin ficticio:true [0.06ms]
+(pass) salvaguarda: solo datos ficticios > todos los eventos generados son ficticios y con prefijo [F] [0.19ms]
+(pass) salvaguarda: solo datos ficticios > rechazos de validación [0.10ms]
+
+tests\fechas.test.js:
+(pass) conversión instante -> fecha civil > UTC-5 fijo en 2026 [0.03ms]
+(pass) conversión instante -> fecha civil > 04:59:59.999Z del 9 sigue siendo 8 en Guayaquil [0.04ms]
+(pass) conversión instante -> fecha civil > 05:00Z del 9 es medianoche civil del lunes 9 [0.03ms]
+(pass) conversión instante -> fecha civil > fin de año: 2027-01-01T04:30Z es 31 dic 2026 23:30 [0.03ms]
+(pass) conversión instante -> fecha civil > ida y vuelta civil -> instante -> civil [0.03ms]
+(pass) conversión instante -> fecha civil > instantes inválidos se rechazan [0.09ms]
+(pass) fechas de calendario > 1970-01-01 es jueves y día 0 [0.02ms]
+(pass) fechas de calendario > 2026-11-08 es domingo [0.02ms]
+(pass) fechas de calendario > bisiestos [0.09ms]
+(pass) fechas de calendario > claves inválidas se rechazan [0.09ms]
+(pass) fechas de calendario > aritmética de días cruza mes y año [0.03ms]
+(pass) fechas de calendario > todos los días duran 24 h desde 1993 [0.31ms]
+(pass) histórico: horario de verano de Ecuador 1992-1993 > offset -4 durante el periodo [0.03ms]
+(pass) histórico: horario de verano de Ecuador 1992-1993 > el 28-11-1992 dura 23 h y empieza a las 01:00 locales [0.05ms]
+(pass) histórico: horario de verano de Ecuador 1992-1993 > el 04-02-1993 dura 25 h [0.03ms]
+(pass) histórico: horario de verano de Ecuador 1992-1993 > día civil = 86 400 000 ms fuera de transiciones [0.01ms]
+
+tests\fuente.test.ts:
+(pass) contrato v2 backend → iPad (src/data/contrato.js) > ventana: mes mostrado ± 1 mes (más días centrales y hoy si caben en 120 días; si no, prima el mes) [0.38ms]
+(pass) contrato v2 backend → iPad (src/data/contrato.js) > glifos: solo los horneados en la fuente del iPad (U+0020–00FF y –—·…−) [0.07ms]
+(pass) contrato v2 backend → iPad (src/data/contrato.js) > RFC 3339 con desfase → instante; formatos ajenos → NaN [0.07ms]
+(pass) contrato v2 backend → iPad (src/data/contrato.js) > la fixture v2 se normaliza al modelo con origen:remoto, su CALENDARIO y sin ficticio:true [0.92ms]
+(pass) contrato v2 backend → iPad (src/data/contrato.js) > respuestas fuera de contrato se rechazan enteras; eventos inválidos o duplicados se descartan y se cuentan [0.67ms]
+(pass) contrato v2 backend → iPad (src/data/contrato.js) > un evento remoto pasa por el modelo de escritorio y el detalle: color y nombre de SU calendario [0.52ms]
+(pass) adaptador B (Google events.list → contrato) en reserva: stub sin cambios > cancelados y sin fechas fuera; HTML a texto; sin correos completos ni salas [1.07ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > sin `http` o sin configuración: FICTICIOS (modo de prueba), ninguna llamada; detectarAlmacen exige leer y escribir [0.90ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > configuración publicada por el host: url http(s), marcador ≥ 16 sin espacios, intervalo 1–1440 (15 por defecto) [0.09ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > primera sincronización: GET del mes ± 1 SIN clave en las cabeceras del guest; vacío (no ficticios) mientras tanto; «Sync 10:00» [0.45ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > un calendario caído en el backend (fallidos) se dice en el pie sin perder los otros [0.16ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > fallo del backend SIN caché: texto claro, calendario vacío; CON caché: «Sin conexión, datos de HH:MM» y se conservan los datos [237.39ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > sin respuesta en 30 s: se cancela y se dice «Sin respuesta»; get que devuelve 0 o lanza → «Sin conexión» [0.31ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > refresco: cada 15 min con la app activa; al CAMBIAR DE MES (refrescar) aunque la caché esté al día; nunca dos en vuelo ni < 10 s [237.69ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > vuelta a primer plano: un salto de reloj > 5 s descarta lo que el host canceló (sin contarlo como fallo) y vuelve a pedir [0.38ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > con caché remota, un rango no cubierto sale VACÍO y se pide otra ventana; lo de HOY sigue en la caché anterior [0.38ms]
+(pass) fuente de eventos v2 (src/data/fuente.js) > caché en DISCO: se escribe tras sincronizar; al abrir sin conexión se ve lo último con «Sin conexión, datos de HH:MM»; dañada o ficticia → se ignora [1.05ms]
+(pass) sin secretos (encargo Fase 5) > ni el código, ni la documentación, ni las fixtures llevan credenciales de Google, URLs iCal privadas ni claves [69.83ms]
+
+tests\ical recurrentes.test.ts:
+(pass) RRULE: frecuencias, COUNT, UNTIL, INTERVAL > semanal lunes y miércoles con COUNT=6: la 1.ª instancia es el DTSTART y COUNT cuenta antes de EXDATE [1.10ms]
+(pass) RRULE: frecuencias, COUNT, UNTIL, INTERVAL > UNTIL en UTC (como lo escribe Google) es inclusivo; INTERVAL=2 salta semanas [0.65ms]
+(pass) RRULE: frecuencias, COUNT, UNTIL, INTERVAL > mensual: «segundo martes», «último viernes», «último día» y BYMONTHDAY=31 (salta los meses cortos) [1.71ms]
+(pass) RRULE: frecuencias, COUNT, UNTIL, INTERVAL > anual de todo el día desde 1990 (cumpleaños) y diario cada 2 días desde 2012: salto directo a la ventana [0.57ms]
+(pass) RRULE: frecuencias, COUNT, UNTIL, INTERVAL > diario con BYDAY (días laborables) y BYMONTH; RDATE añade instancias sueltas [0.31ms]
+(pass) excepciones (RECURRENCE-ID) y cancelados > una instancia movida sustituye a la original (hora, título y lugar nuevos); su id es el de la instancia original [0.45ms]
+(pass) excepciones (RECURRENCE-ID) y cancelados > una instancia cancelada desaparece; la serie cancelada desaparece entera (con sus excepciones); un evento suelto cancelado también [0.38ms]
+(pass) excepciones (RECURRENCE-ID) y cancelados > excepción sin evento maestro en el feed: se muestra como evento suelto [0.13ms]
+(pass) reglas no admitidas y topes > FREQ=HOURLY, BYHOUR o BYWEEKNO: solo la primera instancia y un aviso (nunca un error) [0.42ms]
+(pass) reglas no admitidas y topes > COUNT enorme desde 1990: corta en MAX_PERIODOS con un aviso, sin colgarse [5.56ms]
+(pass) reglas no admitidas y topes > expandir directamente: DTSTART fuera de la regla cuenta como 1.ª instancia (como Google) [0.40ms]
+
+tests\ical zonas y todo el dia.test.ts:
+(pass) zonas horarias > Guayaquil (TZID), UTC (Z) y hora flotante dan el mismo instante en la salida −05:00 [0.41ms]
+(pass) zonas horarias > reunión semanal 9:00 de New York: 8:00 en Guayaquil con horario de verano, 9:00 sin él (cambios del 1 nov 2026 y 14 mar 2027) [3.86ms]
+(pass) zonas horarias > conversión local → instante: Guayaquil fijo −300; hora inexistente de primavera avanza; ambigua de otoño toma la primera [1.40ms]
+(pass) zonas horarias > TZID de Outlook con VTIMEZONE de un solo desfase: se usa ese desfase; TZID desconocida sin VTIMEZONE: Guayaquil y un aviso [1.74ms]
+(pass) zonas horarias > un evento que cruza la medianoche o el borde de la ventana entra si se solapa con ella [0.31ms]
+(pass) todo el día > 1 día, varios días (fin EXCLUSIVO), sin DTEND (1 día) y DURATION P3D [0.31ms]
+(pass) todo el día > todo el día en el borde: termina el día 1 (exclusivo) → fuera; empieza el día anterior a la ventana y sigue → dentro [0.14ms]
+(pass) todo el día > con hora: DURATION PT1H30M; sin DTEND ni DURATION → 1 minuto (para que el iPad lo pinte) [0.19ms]
+(pass) texto, privacidad e identificadores > líneas plegadas, parámetros entre comillas y escapes \n \, \; \\ [0.84ms]
+(pass) texto, privacidad e identificadores > la descripción corta se recorta a 200 con «…»; sin título → «(Sin título)»; vacíos fuera; VALARM no pisa la descripción [0.86ms]
+(pass) texto, privacidad e identificadores > id: 16 hex estables, distintos por instancia y por calendario, sin el UID de Google; sin asistentes ni correos en la salida [0.87ms]
+(pass) texto, privacidad e identificadores > invitaciones rechazadas: se ocultan SOLO si el backend conoce el correo del dueño (CORREO_<CAL>) [0.25ms]
+(pass) texto, privacidad e identificadores > entradas rotas: sin UID o sin DTSTART se ignoran; líneas sin «:» no rompen; .ics vacío → nada [0.26ms]
+(pass) UTM con dirección iCal PÚBLICA (solo libre/ocupado, 2026-11-11) > «Busy», «Ocupado» o sin título en la UTM → «Ocupado», sin lugar ni notas aunque vinieran [0.33ms]
+(pass) UTM con dirección iCal PÚBLICA (solo libre/ocupado, 2026-11-11) > libre/ocupado también en todo el día y en recurrentes; ids distintos por instancia [0.31ms]
+(pass) UTM con dirección iCal PÚBLICA (solo libre/ocupado, 2026-11-11) > en despacho y personal un «Busy» también es «Ocupado», pero un evento sin título sigue siendo «(Sin título)» [0.15ms]
+
+tests\modelo.test.js:
+(pass) modeloVista > geometría 1024x768 @1 suma exacta [0.03ms]
+(pass) modeloVista > panel Hoy con fecha civil de Guayaquil [0.13ms]
+(pass) modeloVista > eñe en título de evento ficticio [0.02ms]
+(pass) modeloVista > semana: 7 columnas, solo el domingo es hoy [0.05ms]
+(pass) modeloVista > ids únicos por columna (clave de For) [0.05ms]
+(pass) modeloVista > límites de texto: columna ≤ 10 caracteres x 3 líneas, panel ≤ 24 x 2 [0.08ms]
+(pass) modeloVista > aviso FICTICIOS presente [0.02ms]
+(pass) modeloVista > al pasar medianoche civil cambia Hoy al lunes 9 y la semana [0.18ms]
+(pass) modeloVista > recorte con '+N más' cuando hay más eventos de los que caben [0.20ms]
+(pass) modeloVista > día vacío muestra 'Sin eventos' [0.07ms]
+(pass) modeloVista > generador semanal funciona en semanas límite [0.58ms]
+(pass) modeloVista > modelo de error [0.04ms]
+
+tests\nativo-ipad2-ios9.test.ts:
+(pass) fork del host: parche contra fddc5f3 > el upstream sigue en la base declarada [54.07ms]
+(pass) fork del host: parche contra fddc5f3 > git apply de host.c.patch sobre el blob del upstream da exactamente nativo/ipad2-ios9/host.c [119.31ms]
+(pass) fork del host: parche contra fddc5f3 > git apply de runtime.c.patch sobre el blob del upstream da exactamente nativo/ipad2-ios9/runtime.c [91.76ms]
+(pass) fork del host: contenido del código fuente (no es compilación) > admite solo 1024x768 @1 y no conserva superficies del iPod [0.24ms]
+(pass) fork del host: contenido del código fuente (no es compilación) > crea un controlador raíz solo vertical y lo asigna antes de makeKeyAndVisible [0.23ms]
+(pass) fork del host: contenido del código fuente (no es compilación) > conserva la rotación de cuarto de vuelta del iPod sobre la vista del controlador [0.08ms]
+(pass) fork del host: contenido del código fuente (no es compilación) > cada función externa declarada está en SIMBOLOS_HOST [0.26ms]
+(pass) fork del host: contenido del código fuente (no es compilación) > cada clase de objc_getClass y cada dlsym está inventariada [0.38ms]
+(pass) fork del host: contenido del código fuente (no es compilación) > no referencia el instalador iOS 6 ni MobileInstallation [0.61ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > se regenera byte a byte desde la evidencia del coordinador [13.12ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > los 7 stubs y SDKSettings llevan exactamente los hashes medidos [0.14ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > procedencia válida, pero NO aprobado: faltan digest oficial y revisión humana [0.72ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > ningún hash coincide con el manifiesto iOS 6 del upstream [0.05ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: un campo archivoXip [0.22ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: contenedor xip [0.12ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: SDK confundido con el firmware [0.13ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: objetivo 9.3 en vez de 9.3.5 [0.12ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: firmware inventado [0.11ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: hash placeholder [0.12ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: hash de archivo vacío [0.12ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: hash iOS 6 reutilizado [0.10ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: stub sin armv7 [0.10ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: stub ausente [0.12ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: Csu contradice LC_MAIN [0.10ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: mínimo por encima del SDK [0.10ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: platform_version incoherente [0.15ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: revisor = quien midió [0.16ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: un agente como revisor [0.13ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > rechaza: SDK transferido [0.09ms]
+(pass) manifiesto del SDK 9.3 (toolchain.json) > solo con revisión humana registrada y digest oficial pasa a aprobado (FIXTURE: revisor ficticio) [0.26ms]
+(pass) lector de TBD (fixtures SINTÉTICOS con el formato de Xcode 7, no archivos de Apple) > lee varios documentos, secuencias en varias líneas y comillas [1.86ms]
+(pass) lector de TBD (fixtures SINTÉTICOS con el formato de Xcode 7, no archivos de Apple) > resuelve a través de re-exports y respeta la arquitectura [0.87ms]
+(pass) lector de TBD (fixtures SINTÉTICOS con el formato de Xcode 7, no archivos de Apple) > lee también el formato v4 que escribe generarTbd [0.40ms]
+(pass) lector de TBD (fixtures SINTÉTICOS con el formato de Xcode 7, no archivos de Apple) > falla con número de línea ante lo que no reconoce, en vez de adivinar [0.29ms]
+(pass) lector de TBD (fixtures SINTÉTICOS con el formato de Xcode 7, no archivos de Apple) > informe de símbolos: separa los definidos en el enlace de los que pide al SDK [0.72ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > acepta armv7 PIE + LC_MAIN + version 9.0 / sdk 9.3 + secciones del guest + firma [1.24ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > acepta libgcc_s.1 porque el manifiesto decide enlazarla [0.26ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: texto placeholder [0.27ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: universal (fat) [0.03ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: arm64 [0.02ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: armv7s en vez de armv7 [0.08ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: dylib en vez de ejecutable [0.08ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: sin PIE [0.04ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: arranque Csu (LC_UNIXTHREAD) [0.05ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: sdk 9.0 (el defecto del driver clang que vio el coordinador) [0.06ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: mínimo 6.0 del iPod [0.06ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: LC_BUILD_VERSION [0.08ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: sin guest embebido [0.05ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: sin firma [0.05ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: biblioteca no prevista [0.08ms]
+(pass) comprobador de Mach-O (cabeceras SINTÉTICAS) > rechaza: falta UIKit [0.05ms]
+(pass) empaquetado (ejecutable SINTÉTICO; el .ipa resultante solo existe en un directorio temporal) > se niega a preparar el .app con un texto en lugar del binario [2.40ms]
+(pass) empaquetado (ejecutable SINTÉTICO; el .ipa resultante solo existe en un directorio temporal) > se niega a preparar el .app con un Mach-O sin firma o sin PIE [2.92ms]
+(pass) empaquetado (ejecutable SINTÉTICO; el .ipa resultante solo existe en un directorio temporal) > contenido exacto del contrato, ZIP legible por Python y bytes deterministas (firma de bundle SIMULADA) [650.14ms]
+(pass) empaquetado (ejecutable SINTÉTICO; el .ipa resultante solo existe en un directorio temporal) > los PNG generados tienen firma, IHDR con el tamaño pedido y CRC correctos [1.85ms]
+(pass) plan de comandos del build nativo > enlace con ld-classic, -platform_version ios 9.0 9.3, PIE y LC_MAIN (sin Csu ni -e start) [0.23ms]
+(pass) plan de comandos del build nativo > compila el runtime del fork y el resto del upstream sin cambios [0.15ms]
+(pass) plan de comandos del build nativo > las decisiones salen del manifiesto: con pie=false y Csu el plan cambia [0.22ms]
+(pass) plan de comandos del build nativo > con ui.physics compila las operaciones 52..56, como el iPod [0.10ms]
+(pass) entradas reales del .pocket (código del upstream, sin compilar nada) > plan, JS y PAK del calendario para ipad2-ios9-dev, deterministas [1185.89ms]
+(pass) entradas reales del .pocket (código del upstream, sin compilar nada) > rechaza el .pocket del host web-app [419.46ms]
+(pass) fallo N4: el lector TBD abortaba antes de ld > la evidencia muestra el error del lector (no de ld) y el aviso de rustc [0.75ms]
+(pass) fallo N4: el lector TBD abortaba antes de ld > una sección exports con armv7k fuera de archs se ignora sin asignarla a armv7 (fixture SINTÉTICO) [0.35ms]
+(pass) fallo N4: el lector TBD abortaba antes de ld > una arquitectura desconocida sigue siendo error [0.61ms]
+(pass) fallo N4: el lector TBD abortaba antes de ld > compilar lee los TBD antes de compilar nada [0.89ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > el comando de N4 llevaba -L/usr/lib y -F/System/Library/Frameworks; el plan actual no [0.91ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > toda -L/-F está dentro de $SDK, con -Z y -syslibroot $SDK [1.35ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > acepta un enlace que solo buscó y cargó dentro del SDK (salida SINTÉTICA de ld -v -t) [0.79ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > rechaza la caída a rutas del Mac que hace ld cuando el SDK no tiene /usr/local/lib o /Library/Frameworks [0.13ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > rechaza un libSystem cargado del Mac aunque las rutas parezcan bien [0.12ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > sin la sección de rutas de ld -v no da el enlace por demostrado [0.10ms]
+(pass) fallo N4: el enlace no debe tocar rutas del Mac > compara en NFC: una ruta de ld en NFD («integración») sigue siendo de $OUT [3.73ms]
+(pass) Rust frente a iOS 9.3.5 (el aviso de rustc no se oculta ni se convierte en 10.0) > se pide 9.0, el manifiesto registra que rustc usa 10.0, y el binario y el Info.plist siguen en 9.0 [0.17ms]
+(pass) Rust frente a iOS 9.3.5 (el aviso de rustc no se oculta ni se convierte en 10.0) > mide la versión de cada objeto en la salida de otool -l (SINTÉTICA) [0.19ms]
+(pass) Rust frente a iOS 9.3.5 (el aviso de rustc no se oculta ni se convierte en 10.0) > el informe Rust separa lo que existe en el SDK 9.3 de lo que no, y marca los objetos por encima de 9.0 [0.43ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > la salida real de otool -l del binario firmado se lee por comandos: 19, el último LC_CODE_SIGNATURE [0.43ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > REPRODUCE N4b: la salida de antes de firmar, exigida como firmada, da el error de N4b [0.41ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > con la corrección: antes de firmar se exige SIN firma, y después CON firma (salida real de Apple) [0.59ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > los demás controles siguen: versión, sdk, entrada y guest se comprueban por comando, no por subcadena [1.12ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > codesign -dv real: thin armv7, ad hoc, VersionMin 9.0 y VersionSDK 9.3 [0.50ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > el plan lee el binario sin firmar ANTES de firmar y vuelve a leerlo DESPUÉS; ya no hay un «otool» ambiguo [0.22ms]
+(pass) fallo N4b: otool se leía ANTES de firmar > compilar ya no busca marcas en salidas.otool y cada lectura usa su comprobación [0.35ms]
+(pass) firma: bytes antes y después de codesign (Mach-O SINTÉTICOS) > sin firmar: pasa como no firmado y falla como firmado; firmado: al revés [0.16ms]
+(pass) firma: bytes antes y después de codesign (Mach-O SINTÉTICOS) > un LC_CODE_SIGNATURE que no apunta a un SuperBlob 0xfade0cc0 dentro del archivo no cuenta como firma [0.21ms]
+(pass) firma: bytes antes y después de codesign (Mach-O SINTÉTICOS) > la firma solo añade LC_CODE_SIGNATURE: se acepta; cualquier otro cambio se rechaza [0.68ms]
+(pass) firma: bytes antes y después de codesign (Mach-O SINTÉTICOS) > contraste otool/bytes: detecta un otool tomado antes de firmar o de otro archivo [0.56ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > la evidencia: --strict del .app y del .app extraído fallan; codesign ve Info.plist sin ligar y sin recursos [0.93ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > REPRODUCE N4c con la salida REAL: comprobarCodesignDvBundle rechaza el codesign -dv del .app de N4c [0.89ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > con la forma de un bundle bien firmado, codesign -dv pasa (texto SINTÉTICO basado en el real) [0.22ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > REPRODUCE N4c sin Mac: el .app recién preparado (ejecutable firmado suelto) NO se empaqueta [165.92ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > con la firma de bundle: .app y .app extraído del .ipa pasan; el ejecutable sigue siendo ARMv7 [245.69ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: app.pocket cambiado después de firmar [167.82ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: Info.plist cambiado después de firmar [187.72ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: CodeResources cambiado [180.25ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: un byte de código cambiado [182.89ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: un recurso añadido sin sellar [188.42ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: CodeResources borrado [208.35ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > rechaza tras firmar: un segundo Mach-O dentro del bundle [205.99ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > leerZip rechaza zip slip, compresión y CRC alterado [1.36ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > el plan firma el BUNDLE después de otool-firmado, sin --deep, y verifica con --strict el .app y el .app extraído [0.30ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > compilar prepara el .app antes de firmar el bundle y solo arma el .ipa tras comprobarlo [0.27ms]
+(pass) fallo N4c: .app con el ejecutable firmado suelto, sin sello de bundle > el lector de plist rechaza lo que no entiende [0.16ms]
+(pass) fallo N4d: getsectdata() sin desplazamiento ASLR en un ejecutable PIE > la evidencia: estado failed, sin GL, 0 frames y el mensaje genérico del upstream [0.74ms]
+(pass) fallo N4d: getsectdata() sin desplazamiento ASLR en un ejecutable PIE > el binario real es PIE y lleva el guest en __DATA (direcciones de archivo de otool) [0.68ms]
+(pass) fallo N4d: getsectdata() sin desplazamiento ASLR en un ejecutable PIE > MODELO con la disposición real: con cualquier desplazamiento de 4 KiB a 1 MiB, la dirección sin desplazar cae DENTRO de la imagen (memoria legible, otro contenido) [0.69ms]
+(pass) fallo N4d: getsectdata() sin desplazamiento ASLR en un ejecutable PIE > el app.js.bin real del calendario no tiene NUL interior: lo que Rust rechazaba no era el guest real [453.34ms]
+(pass) fallo N4d: getsectdata() sin desplazamiento ASLR en un ejecutable PIE > el host ya no usa getsectdata(): localiza las secciones desde _mh_execute_header con arranque.h [0.52ms]
+(pass) fallo N4d: getsectdata() sin desplazamiento ASLR en un ejecutable PIE > el plan ejecuta en el Mac la MISMA función sobre el binario real antes de firmar el bundle [1.05ms]
+(pass) N4d: error detallado en pocketjs.status y visible en pantalla (código; sin dispositivo) > status schema 3 con etapa, desplazamiento, tamaños y vista de error [0.11ms]
+(pass) N4d: error detallado en pocketjs.status y visible en pantalla (código; sin dispositivo) > cada etapa del arranque tiene nombre y el fallo de Rust ya no es el texto genérico [0.49ms]
+(pass) N4d: error detallado en pocketjs.status y visible en pantalla (código; sin dispositivo) > la comprobación previa replica create()/encode de Rust: NUL en el JS, ABI, id, densidad y viewport del perfil [1.37ms]
+(pass) N4d: error detallado en pocketjs.status y visible en pantalla (código; sin dispositivo) > fail_runtime muestra una vista de error con CALayer encima de la CAEAGLLayer (antes: pantalla negra) [0.31ms]
+(pass) fallo N4e: identificador declarado bajo #ifdef y usado fuera > la evidencia: clang -Werror para armv7-apple-ios9.0 se detuvo en host.c:1302 por g_package_error [1.21ms]
+(pass) fallo N4e: identificador declarado bajo #ifdef y usado fuera > REPRODUCE N4e sin compilador: alcance_c señala g_package_error en la línea de show_error_view [12.57ms]
+(pass) fallo N4e: identificador declarado bajo #ifdef y usado fuera > con la corrección: host.c, runtime.c y arranque.h sin usos fuera de alcance; el host original del iPod tampoco (sin falsos positivos) [62.41ms]
+(pass) fallo N4e: identificador declarado bajo #ifdef y usado fuera > el análisis entiende #else, #ifndef y #if defined, e ignora comentarios y cadenas [0.36ms]
+(pass) fallo N4e: identificador declarado bajo #ifdef y usado fuera > primer paso del plan: el comando exacto de «runtime» con -fsyntax-only (mismos flags ARMv7/iOS 9, -Werror) [0.21ms]
+(pass) fallo N4e: identificador declarado bajo #ifdef y usado fuera > validar.sh ejecuta el análisis de alcance sobre el C del fork [0.25ms]
+
+tests\navegacion.test.ts:
+(pass) navegación por días (modelo puro, Fase 4i) > anterior / siguiente mueven ±3 días; hoy vuelve a 0; tope ±10 años; acción desconocida lanza [0.18ms]
+(pass) navegación por días (modelo puro, Fase 4i) > los nombres de acción (días y paneles) cumplen la regla del host (valid_action_name de pocket_qjs_program.c) [0.29ms]
+(pass) navegación por días (modelo puro, Fase 4i) > primer día visible y desplazamiento hasta un día elegido, también a través del cambio de año [0.21ms]
+(pass) navegación por días (modelo puro, Fase 4i) > modeloEscritorio con desplazamiento: cambian los 3 días visibles; ni el panel de HOY (Fase 4l) ni la hora [1.37ms]
+(pass) navegación por días (modelo puro, Fase 4i) > vista semanal (modeloVista, Fases 4g–4h) conservada: semanas y textos relativos de semana [0.54ms]
+nodos montados en la vista de 3 días: 366
+(pass) toques sobre el bundle compilado (arnés; sin iPad) > cada toque en un botón mueve la vista ±3 días o vuelve a hoy y reporta la acción (action_sequence) [118.80ms]
+(pass) toques sobre el bundle compilado (arnés; sin iPad) > un toque en texto no pulsable (fuera de botones y tarjetas) no cambia nada ni reporta acción — como en N4e2 [86.71ms]
+(pass) toques sobre el bundle compilado (arnés; sin iPad) > cruce de año: desde el 30 de diciembre, Siguiente lleva al 2 de enero de 2027 [90.38ms]
+(pass) evidencia y host (sin dispositivo) > N4e2: los toques llegaban y hacían hit-test, pero ninguna acción de app (action_sequence=0) [0.23ms]
+(pass) evidencia y host (sin dispositivo) > el host del fork escribe action_name / action_value / action_sequence en el status y lo reescribe al cambiar [0.30ms]
+(pass) evidencia y host (sin dispositivo) > la app usa la API verificada: View focusable + onPress y reportAppAction de @pocketjs/framework/host [0.53ms]
+
+tests\perfil-ipad2-ios9.test.ts:
+(pass) contrato pocket-host/2 de ipad2-ios9-dev (validador del upstream) > el documento pasa el esquema del upstream [0.06ms]
+(pass) contrato pocket-host/2 de ipad2-ios9-dev (validador del upstream) > no reutiliza el id ni el hash del perfil iPod [0.02ms]
+(pass) admisión del .pocket compilado (requiere tools/validar.sh antes) > el paquete ipad2-ios9-dev lo admite este perfil [389.85ms]
+(pass) admisión del .pocket compilado (requiere tools/validar.sh antes) > el host iPod rechaza el paquete del iPad [386.43ms]
+(pass) admisión del .pocket compilado (requiere tools/validar.sh antes) > selectVariant del upstream admite también el paquete web-app (admisión por hechos) [743.13ms]
+(pass) admisión del .pocket compilado (requiere tools/validar.sh antes) > admitirPlan (regla que tendrá el host nativo) con planes reales [757.52ms]
+(pass) admisión: casos sintéticos > acepta 1024x768 @1 native [0.07ms]
+(pass) admisión: casos sintéticos > rechaza 480x320 @2 (perfil iPod) [7.58ms]
+(pass) admisión: casos sintéticos > rechaza vertical 768x1024 [0.07ms]
+(pass) admisión: casos sintéticos > rechaza densidad 2 en 1024x768 [0.02ms]
+(pass) admisión: casos sintéticos > rechaza companions [0.02ms]
+(pass) admisión: casos sintéticos > rechaza otro target [0.02ms]
+(pass) pantalla y orientación > drawable GL 1024x768 a densidad 1 [0.04ms]
+(pass) pantalla y orientación > ventana vertical 768x1024 con vista girada 90° [0.05ms]
+(pass) Info.plist iOS 9 / iPad > UIDeviceFamily solo 2 (iPad) [0.03ms]
+(pass) Info.plist iOS 9 / iPad > MinimumOSVersion 9.0 (igual que LC_VERSION_MIN del manifiesto) y orientación vertical en ambas claves [0.92ms]
+(pass) Info.plist iOS 9 / iPad > barra de estado sin controlador de vista, pantalla completa [0.07ms]
+(pass) Info.plist iOS 9 / iPad > iconos y arranque de iPad, sin artefactos del iPod [0.03ms]
+(pass) Info.plist iOS 9 / iPad > determinista y con escape XML [0.07ms]
+(pass) Info.plist iOS 9 / iPad > rechaza id o ejecutable inválidos [0.07ms]
+(pass) IPA e instalación > lista exacta de archivos [0.04ms]
+(pass) IPA e instalación > rechaza el instalador iOS 6 y las imágenes del iPod [0.18ms]
+(pass) IPA e instalación > la instalación no se declara soportada [0.02ms]
+(pass) manifiesto de toolchain: sin placeholders ni hashes iOS 6 > el archivo de requisitos NO es un manifiesto válido [0.34ms]
+(pass) manifiesto de toolchain: sin placeholders ni hashes iOS 6 > hashes triviales, vacíos o mal formados se rechazan [0.04ms]
+(pass) manifiesto de toolchain: sin placeholders ni hashes iOS 6 > copiar los hashes iOS 6 como si fueran de iOS 9 se rechaza [0.12ms]
+(pass) manifiesto de toolchain: sin placeholders ni hashes iOS 6 > FIXTURE SINTÉTICO (no es un manifiesto real): la lógica acepta un manifiesto completo y revisado [19.05ms]
+(pass) manifiesto de toolchain: sin placeholders ni hashes iOS 6 > el extractor candidato no es el de iOS 6 [0.15ms]
+(pass) stubs TAPI deterministas > mismo formato que writeTextStub del upstream y orden estable [0.07ms]
+(pass) stubs TAPI deterministas > detecta símbolos del host ausentes en un stub [0.19ms]
+
+tests\red-host.test.ts:
+(pass) extensión nativa del upstream: así llega `http` al guest sin tocar upstream/ > host.c exporta pocket_native_extension_v1 con la tabla V1 completa en el orden del encabezado [1.04ms]
+(pass) extensión nativa del upstream: así llega `http` al guest sin tocar upstream/ > el programa QuickJS del upstream llama a boot tras instalar ui.__reportAppAction, y a shutdown al cerrar [0.26ms]
+(pass) extensión nativa del upstream: así llega `http` al guest sin tocar upstream/ > plan del Mac: núcleo Rust sin el proveedor nulo, qjs-program con POCKET_RUNTIME_EXTENSION y quickjs.h visible para host.c [0.89ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > sesión efímera: TLS ≥ 1.2, 30 s / 35 s, sin cookies ni caché, delegado en la cola PRINCIPAL [0.26ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > solo GET: el método es fijo, las cabeceras del guest se ignoran y no hay verbos de escritura en host.c [0.20ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > lista permitida de un solo origen: base https sin @ ? #; petición = base exacta o base + «?» + query [A-Za-z0-9-_.=&%] [0.18ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > coherencia guest ↔ host: toda URL que arma fuente.js (urlConsulta) pasa la lista permitida del host [0.72ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > sin redirecciones: el delegado responde completionHandler(nil) y el 3xx llega tal cual al guest [0.05ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > cuerpo ≤ 512 KiB: si se pasa se cancela y se entrega status 0 SIN bytes parciales [0.11ms]
+(pass) solo GET HTTPS a UN origen, TLS 1.2, sin redirecciones, sin cookies, 512 KiB, asíncrono > poll: null mientras está pendiente; {status, body} y libera el hueco; handle desconocido → {0, ""} [0.06ms]
+(pass) token: archivo 600 fuera del bundle; nunca en status, logs ni guest > ruta fija fuera del bundle y del repo; O_NOFOLLOW; archivo regular del propio usuario sin permisos de grupo/otros; ≤ 4 KiB [0.10ms]
+(pass) token: archivo 600 fuera del bundle; nunca en status, logs ni guest > el token solo entra en g_http_authorization; no está en el status, ni en logs, ni en el guest (recibe un marcador) [0.37ms]
+(pass) token: archivo 600 fuera del bundle; nunca en status, logs ni guest > sin configuración válida: `http` existe pero no hay __CALENDARIO_BACKEND ni sesión; el status lo dice [0.10ms]
+(pass) segundo plano (N4h) y status > al perder el primer plano se cancelan las peticiones (status 0) y get() no inicia nada hasta volver [0.10ms]
+(pass) segundo plano (N4h) y status > status: http=…, contadores y tiempos; sin URL, cuerpo ni token; svc conserva su significado (svcwire) [0.07ms]
+(pass) segundo plano (N4h) y status > host.c.patch regenerado con el puente; runtime.c y arranque.h sin cambios de red [0.52ms]
+(pass) guest frente a las respuestas posibles del host (sin red) > status 0 (red, TLS, timeout, cuerpo > 512 KiB, cancelada en segundo plano) → «Sin conexión, sin datos todavía», vacío [0.24ms]
+(pass) guest frente a las respuestas posibles del host (sin red) > 401 → «Clave rechazada»; 502 y 302 sin seguir → «Error del servidor»; nunca ficticios [0.09ms]
+(pass) guest frente a las respuestas posibles del host (sin red) > 200 con la fixture del contrato → datos remotos con el marcador de token (el host pone el Bearer real) [0.34ms]
+(pass) bundle compilado con el `http` que instala el host (arnés; sin red) > config del host (marcador de token) + 502: el pie dice «Error del servidor…», calendario vacío (sin ficticios) [102.27ms]
+
+tests\semana.test.js:
+(pass) semana lunes-domingo > semana del domingo 8-11-2026 empieza el lunes 2 [0.10ms]
+(pass) semana lunes-domingo > el lunes es su propio inicio de semana [0.03ms]
+(pass) semana lunes-domingo > semana que cruza año [0.03ms]
+(pass) semana lunes-domingo > semana que cruza mes y febrero bisiesto [0.03ms]
+(pass) número de semana ISO > 2026-11-08 -> semana 45 [0.03ms]
+(pass) número de semana ISO > 2026 tiene 53 semanas; 1-1-2027 pertenece a 2026-W53 [0.03ms]
+(pass) número de semana ISO > 1-1-2026 (jueves) es semana 1 [0.02ms]
+(pass) textos en español con tildes y eñe > nombres con tilde [0.03ms]
+(pass) textos en español con tildes y eñe > fecha larga [0.07ms]
+(pass) textos en español con tildes y eñe > cabecera de columna [0.02ms]
+(pass) textos en español con tildes y eñe > títulos de semana [0.06ms]
+(pass) textos en español con tildes y eñe > hora 24 h en Guayaquil [0.04ms]
+(pass) textos en español con tildes y eñe > la eñe y tildes son caracteres únicos (UTF-8 bien decodificado) [0.02ms]
+
+tests\tema.test.ts:
+(pass) tema: contraste (WCAG AA, 4,5:1 para todo el texto, también el grande) > cada par texto/fondo visible llega a 4,5:1 (en degradados, contra cada parada) [2.12ms]
+(pass) tema: contraste (WCAG AA, 4,5:1 para todo el texto, también el grande) > la cuadrícula es sutil (borde poco contrastado con el papel) y el papel es cálido (R > B) [0.07ms]
+(pass) tema: contraste (WCAG AA, 4,5:1 para todo el texto, también el grande) > la calculadora de contraste da los valores de referencia [0.03ms]
+(pass) tema: categorías > cuatro categorías del modelo con tema propio, en el mismo orden [0.07ms]
+(pass) tema: categorías > colores de barra y de tarjeta claramente distintos entre categorías y del acento terracota [0.65ms]
+(pass) tema: categorías > las clases de cada categoría usan de verdad sus colores (barra, tarjeta, tinta) [0.12ms]
+(pass) tema: categorías > datos ficticios: todos con categoría válida, ficticio:true y [F]; las cuatro aparecen en la semana [0.31ms]
+(pass) tema: categorías > el modelo pasa la categoría a panel y columnas [0.31ms]
+(pass) tema: cabecera, píldoras, hoy y «ahora» > píldoras: rounded-full con w/h fijos en el mismo literal y estado active: visible [0.42ms]
+(pass) tema: cabecera, píldoras, hoy y «ahora» > hoy: círculo de acento (rounded-full fijo) en la cabecera de su columna, además del tinte [0.35ms]
+(pass) tema: cabecera, píldoras, hoy y «ahora» > indicador «ahora»: antes del primer evento con hora que no ha terminado; al final si ya pasaron; marca el que está en curso [0.66ms]
+(pass) tema: cabecera, píldoras, hoy y «ahora» > cabecera: mes/año grande y rango compacto que cabe (≤ 35 caracteres a text-lg en ~350 px) [1.21ms]
+(pass) tema: subset GLES1 y compilación real > presupuesto: sin sombras, opacidad, animaciones ni transiciones; un solo degradado (cardinal) [0.95ms]
+(pass) tema: subset GLES1 y compilación real > app.tsx no tiene literales de clase propios: todo sale de src/ui/tema.ts [0.38ms]
+(pass) tema: subset GLES1 y compilación real > pocket compile no rechaza ningún literal y CADA literal del tema es un registro de estilo [0.82ms]
+
+ 401 pass
+ 0 fail
+ 6342 expect() calls
+Ran 401 tests across 20 files. [74.47s]
+
+=== 5. Oráculo Python (stdlib + tzdata si está en PYTHONPATH)
+
+Resumen: 38 pasan, 0 fallan, 0 grupo(s) omitido(s)
+
+=== 6. Barrido civil.js frente a tzdata, 1970-2100
+330960 muestras, 47481 inicios de día
+muestras=330960 inicios=47481 discrepancias=0
+
+=== 7. Info.plist del perfil iPad leído con plistlib
+plistlib: 21 claves; discrepancias=0
+
+=== 8. Fork nativo: manifiesto SDK 9.3 desde la evidencia y plan de comandos del Mac (no ejecutado)
+toolchain.json coincide con la evidencia
+plan: C:\Users\lopez\AppData\Local\Temp\calendario-validar\ipad2-ios9\plan-comandos.sh (31 pasos, no ejecutados)
+TRANSFERENCIA.json coincide
+alcance de #ifdef: 3 archivo(s), 0 usos fuera de alcance
+
+=== 9. SHA-256 de los paquetes
+3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf *dist/ipad2-ios9-dev/calendario.pocket
+68a143c865dde213f2837fc48bb3dbabe294bbfcbe093d489fd20f1e8e474981 *dist/web-app/calendario.pocket
+
+=== Resultado: TODO OK  (validación de lógica y contrato; NO de runtime iOS)
+
+EXIT:0 elapsed_s=90.4

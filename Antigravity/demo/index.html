@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[DEMO VISUAL NO NATIVA] Calendario Semanal PocketJS — iPad 2 (1024×768 Densidad 1)</title>
+  <title>[DEMO VISUAL NO NATIVA] Calendario 3 Columnas PocketJS — iPad 2 (1024×768 Densidad 1)</title>
   <style>
     :root {
       color-scheme: dark;
       font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #020617;
       color: #f8fafc;
@@ -29,23 +25,15 @@
       background-color: #450a0a;
       border: 2px solid #f87171;
       border-radius: 8px;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
-    .non-native-warning h1 {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fecaca;
-      letter-spacing: 0.02em;
-    }
-    .non-native-warning p {
-      font-size: 15px;
-      line-height: 1.4;
-      color: #fee2e2;
-    }
-    /* Lienzo exacto 1024x768 a densidad 1 (1px CSS = 1px físico de iPad 2) */
+    .non-native-warning h1 { font-size: 16px; font-weight: 800; color: #fecaca; }
+    .non-native-warning p { font-size: 14px; line-height: 1.35; color: #fee2e2; }
+
+    /* Lienzo exacto 1024x768 a densidad 1 */
     .ipad2-frame {
       width: 1024px;
       height: 768px;
@@ -57,398 +45,189 @@
       flex-shrink: 0;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
-    .top-banner {
-      width: 100%;
-      height: 52px;
-      background-color: #451a03;
-      padding: 6px 12px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
-      flex-shrink: 0;
-    }
-    .banner-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge-ficticio {
-      background-color: #f59e0b;
-      color: #020617;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-    .banner-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #fcd34d;
-    }
-    .banner-clocks {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 14px;
-    }
-    .clock-frame {
-      color: #cbd5e1;
-    }
-    .clock-civil {
-      color: #7dd3fc;
-      font-weight: 700;
-    }
-    .toolbar {
-      width: 100%;
-      height: 64px;
-      background-color: #0f172a;
-      padding: 8px 12px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
-      flex-shrink: 0;
-    }
-    .toolbar-titles {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .week-title {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .week-subtitle {
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    button.btn {
-      cursor: pointer;
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 16px;
-      font-weight: 700;
-      border: 1px solid #334155;
-      background-color: #1e293b;
-      color: #ffffff;
-    }
-    button.btn:hover {
-      background-color: #334155;
-    }
-    button.btn-primary {
-      background-color: #0284c7;
-      border-color: #38bdf8;
-    }
-    button.btn-amber {
-      background-color: #451a03;
-      border-color: #f59e0b;
-      color: #fcd34d;
-      font-size: 14px;
-    }
-    button.btn-emerald {
-      background-color: #022c22;
-      border-color: #10b981;
-      color: #6ee7b7;
-      font-size: 14px;
-    }
-    .main-area {
-      width: 100%;
-      flex: 1;
+    .three-cols {
+      width: 1024px;
+      height: 724px;
       display: flex;
       flex-direction: row;
       overflow: hidden;
     }
-    .week-grid {
-      width: 714px;
+    /* Izquierda 30% (307px), Centro 40% (410px), Derecha 30% (307px) */
+    .col-left {
+      width: 30%;
       height: 100%;
-      display: flex;
-      flex-direction: row;
-      flex-shrink: 0;
-    }
-    .day-col {
-      width: 102px;
-      height: 100%;
-      border-right: 1px solid #1e293b;
-      display: flex;
-      flex-direction: column;
       background-color: #020617;
-      cursor: pointer;
+      border-right: 1px solid #1e293b;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       overflow: hidden;
     }
-    .day-col.is-today {
-      background-color: #0f172a;
-      border: 1px solid #38bdf8;
-    }
-    .day-col.is-selected:not(.is-today) {
-      background-color: #0f172a;
-      border: 1px solid #f59e0b;
-    }
-    .day-header {
-      height: 72px;
-      background-color: #0f172a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid #1e293b;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-    .day-col.is-today .day-header {
-      background-color: #082f49;
-    }
-    .day-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-    .day-col.is-today .day-name {
-      color: #7dd3fc;
-    }
-    .day-num-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .day-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .hoy-pill {
-      background-color: #0284c7;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-    .allday-box {
-      height: 96px;
-      background-color: #0f172a;
-      border-bottom: 1px solid #1e293b;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .allday-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fcd34d;
-    }
-    .allday-chip {
-      background-color: #451a03;
-      border: 1px solid #f59e0b;
-      border-radius: 4px;
-      padding: 2px 4px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fde68a;
-      line-height: 1.2;
-    }
-    .timed-list {
-      flex: 1;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      overflow: hidden;
-    }
-    .event-card {
-      border-radius: 6px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      border: 1px solid #334155;
-      background-color: #1e293b;
-    }
-    .event-card.cat-academico {
-      background-color: #082f49;
-      border-color: #38bdf8;
-    }
-    .event-card.cat-cultura {
-      background-color: #451a03;
-      border-color: #f59e0b;
-    }
-    .event-card.cat-salud {
-      background-color: #022c22;
-      border-color: #10b981;
-    }
-    .event-card.cat-comunidad {
-      background-color: #1e1b4b;
-      border-color: #818cf8;
-    }
-    .event-time {
-      font-size: 13px;
-      font-weight: 800;
-      color: #7dd3fc;
-    }
-    .event-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-    .event-loc {
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.15;
-    }
-    .today-panel {
-      width: 310px;
+    .col-center {
+      width: 40%;
       height: 100%;
       background-color: #0f172a;
-      border-left: 1px solid #334155;
+      border-right: 1px solid #38bdf8;
+      border-left: 1px solid #38bdf8;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       overflow: hidden;
-      flex-shrink: 0;
     }
-    .today-card {
-      background-color: #082f49;
-      border: 1px solid #38bdf8;
+    .col-right {
+      width: 30%;
+      height: 100%;
+      background-color: #020617;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .mini-month {
+      flex: 1;
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
       border-radius: 8px;
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+      overflow: hidden;
     }
-    .today-card-top {
+    .mini-month-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .today-heading {
-      font-size: 20px;
-      font-weight: 800;
-      color: #7dd3fc;
+    .mini-month-title { font-size: 18px; font-weight: 800; color: #ffffff; }
+    .mini-month-tag { font-size: 13px; font-weight: 700; color: #7dd3fc; }
+    .mini-weekdays, .mini-week-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
     }
-    .today-long-date {
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .today-clock-row {
+    .mini-weekdays span { font-size: 13px; font-weight: 700; color: #94a3b8; padding-bottom: 4px; border-bottom: 1px solid #1e293b; }
+    .mini-weeks { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .mini-cell {
+      height: 34px;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-top: 4px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background-color: #020617;
     }
-    .today-clock-big {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 24px;
-      font-weight: 800;
-      color: #fcd34d;
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fcd34d;
-    }
-    .section-title.sky {
-      color: #7dd3fc;
-    }
-    .panel-list {
+    .mini-cell.out { background-color: transparent; color: #475569; font-size: 13px; font-weight: 400; }
+    .mini-cell.today { background-color: #0284c7; border: 1px solid #38bdf8; color: #ffffff; font-weight: 800; }
+
+    .day-banner {
+      border-radius: 8px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+      flex-shrink: 0;
     }
-    .panel-item {
-      background-color: #1e293b;
-      border: 1px solid #334155;
+    .day-banner.today { background-color: #082f49; border: 1px solid #38bdf8; }
+    .day-banner.tomorrow { background-color: #0f172a; border: 1px solid #334155; }
+    .day-banner-top { display: flex; justify-content: space-between; align-items: center; }
+    .day-kicker { font-size: 18px; font-weight: 800; color: #7dd3fc; }
+    .day-kicker.emerald { color: #6ee7b7; }
+    .badge-fic { background-color: #f59e0b; color: #020617; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+    .day-long { font-size: 22px; font-weight: 800; color: #ffffff; line-height: 1.2; }
+    .day-long.sm { font-size: 19px; }
+    .clock-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 2px; }
+    .clock-big { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 24px; font-weight: 800; color: #fcd34d; }
+    .tz-label { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+
+    .sec-title { font-size: 17px; font-weight: 800; color: #fcd34d; }
+    .sec-title.sky { color: #7dd3fc; }
+    .sec-title.emerald { color: #6ee7b7; }
+    .divider { width: 100%; height: 1px; background-color: #1e293b; flex-shrink: 0; }
+    .event-stack { display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+    .card {
       border-radius: 6px;
       padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 3px;
+      border: 1px solid #334155;
+      background-color: #1e293b;
     }
-    .panel-item.allday {
-      background-color: #451a03;
-      border-color: #f59e0b;
-    }
-    .panel-item-head {
+    .card.allday { background-color: #451a03; border-color: #f59e0b; }
+    .card.cat-academico { background-color: #082f49; border-color: #38bdf8; }
+    .card.cat-cultura { background-color: #451a03; border-color: #f59e0b; }
+    .card.cat-salud { background-color: #022c22; border-color: #10b981; }
+    .card.cat-comunidad { background-color: #1e1b4b; border-color: #818cf8; }
+    .card-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #7dd3fc; }
+    .card-title { font-size: 17px; font-weight: 800; color: #ffffff; line-height: 1.2; }
+    .card-loc { font-size: 14px; color: #cbd5e1; }
+
+    .bottom-bar {
+      width: 1024px;
+      height: 44px;
+      background-color: #0f172a;
+      border-top: 1px solid #1e293b;
+      padding: 0 12px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 800;
-      color: #7dd3fc;
+      flex-shrink: 0;
     }
-    .panel-item-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .panel-item-loc {
+    .bottom-left, .bottom-right { display: flex; align-items: center; gap: 12px; }
+    .battery-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #022c22;
+      border: 1px solid #10b981;
+      border-radius: 5px;
+      padding: 4px 10px;
       font-size: 15px;
-      color: #e2e8f0;
+      font-weight: 800;
+      color: #6ee7b7;
     }
-    .footer-note {
-      margin-top: auto;
-      background-color: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 4px;
-      padding: 6px 8px;
-      font-size: 13px;
-      color: #94a3b8;
+    .battery-icon {
+      width: 14px;
+      height: 10px;
+      border-radius: 2px;
+      background-color: #34d399;
     }
   </style>
 </head>
 <body>
-  <div class="non-native-warning" role="region" aria-label="Aviso de demostración visual no nativa">
+  <div class="non-native-warning">
     <h1>⚠️ DEMO VISUAL DE NAVEGADOR — NO ES UNA PRUEBA DE EJECUCIÓN NATIVA EN iOS / iPad 2</h1>
     <p>
-      Esta vista HTML reproduce el diseño exacto de <strong>1024×768 píxeles (densidad 1)</strong> y ejecuta la misma lógica
-      de fechas civiles (<code>America/Guayaquil</code>, UTC-05:00) y eventos <strong>100 % FICTICIOS</strong> que las fuentes
-      nativas PocketJS (<code>src/app.tsx</code>, <code>src/main.tsx</code>). La compilación del paquete nativo <code>.pak</code> /
-      <code>.ipa</code> ARMv7 requiere el toolchain de macOS (<code>ld-classic</code> + sysroot TAPI iOS 6.0) y NO debe confundirse con esta maqueta web.
+      Previsualización del rediseño en 3 columnas (30% / 40% / 30%) a <strong>1024×768 densidad 1</strong> con datos
+      <strong>100 % FICTICIOS</strong> en <code>America/Guayaquil</code> y barra inferior con nivel de batería.
     </p>
   </div>
 
-  <div class="ipad2-frame" id="ipad2-screen">
-    <div class="top-banner">
-      <div class="banner-left">
-        <span class="badge-ficticio">[DATOS FICTICIOS]</span>
-        <span class="banner-title">Calendario Semanal iPad 2 (1024×768 · Densidad 1) — Sin Google ni eventos reales</span>
-      </div>
-      <div class="banner-clocks">
-        <span class="clock-frame" id="frame-clock-label">Fotogramas: #0 (60 Hz)</span>
-        <span class="clock-civil" id="civil-clock-label">Hora civil Guayaquil: 09:30:00</span>
-      </div>
+  <div class="ipad2-frame">
+    <div class="three-cols">
+      <div class="col-left" id="col-left"></div>
+      <div class="col-center" id="col-center"></div>
+      <div class="col-right" id="col-right"></div>
     </div>
-
-    <div class="toolbar">
-      <div class="toolbar-titles">
-        <div class="week-title" id="week-header-title">Semana: 4 – 10 de mayo de 2026</div>
-        <div class="week-subtitle" id="rollover-status">Huso fijo: America/Guayaquil (UTC-05:00) · Sin cambio de día civil reciente</div>
+    <div class="bottom-bar">
+      <div class="bottom-left">
+        <span class="badge-fic">[DATOS FICTICIOS]</span>
+        <span style="font-size:14px;color:#cbd5e1">iPad 2 · 1024×768 · America/Guayaquil (UTC-05:00)</span>
       </div>
-      <div class="toolbar-actions">
-        <button class="btn" id="btn-prev-week">« Semana ant.</button>
-        <button class="btn btn-primary" id="btn-today">Ir a Hoy</button>
-        <button class="btn" id="btn-next-week">Semana sig. »</button>
-        <button class="btn btn-amber" id="btn-midnight">23:59:58</button>
-        <button class="btn btn-emerald" id="btn-plus5s">+5 s civil</button>
+      <div class="bottom-right">
+        <span id="frame-label" style="font-family:monospace;font-size:13px;color:#94a3b8">Fotogramas: #0 (60 Hz)</span>
+        <div class="battery-pill">
+          <div class="battery-icon"></div>
+          <span>Batería: 84% (simulado)</span>
+        </div>
       </div>
-    </div>
-
-    <div class="main-area">
-      <div class="week-grid" id="week-grid"></div>
-      <div class="today-panel" id="today-panel"></div>
     </div>
   </div>
 
@@ -456,9 +235,7 @@
     const GUAYAQUIL_OFFSET_MS = -5 * 3600 * 1000;
     const MS_PER_DAY = 86400 * 1000;
     const WEEKDAYS_LONG = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes", 6: "Sábado", 7: "Domingo" };
-    const WEEKDAYS_SHORT = { 1: "Lun", 2: "Mar", 3: "Mié", 4: "Jue", 5: "Vie", 6: "Sáb", 7: "Dom" };
     const MONTHS_LONG = { 1: "enero", 2: "febrero", 3: "marzo", 4: "abril", 5: "mayo", 6: "junio", 7: "julio", 8: "agosto", 9: "septiembre", 10: "octubre", 11: "noviembre", 12: "diciembre" };
-    const MONTHS_SHORT = { 1: "ene", 2: "feb", 3: "mar", 4: "abr", 5: "may", 6: "jun", 7: "jul", 8: "ago", 9: "sep", 10: "oct", 11: "nov", 12: "dic" };
 
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
     function civilFromEpochDays(epochDays) {
@@ -481,198 +258,124 @@
       const doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
       return era * 146097 + doe - 719468;
     }
-    function isoWeekdayFromEpochDays(epochDays) {
-      return (((epochDays + 3) % 7 + 7) % 7) + 1;
-    }
-    function formatDateKey(y, m, d) {
-      return y + "-" + pad2(m) + "-" + pad2(d);
-    }
+    function isoWeekdayFromEpochDays(epochDays) { return (((epochDays + 3) % 7 + 7) % 7) + 1; }
+    function formatDateKey(y, m, d) { return `${y}-${pad2(m)}-${pad2(d)}`; }
     function toGuayaquilCivilParts(epochMs) {
       const shifted = Math.floor(epochMs) + GUAYAQUIL_OFFSET_MS;
       const days = Math.floor(shifted / MS_PER_DAY);
       const rem = ((shifted % MS_PER_DAY) + MS_PER_DAY) % MS_PER_DAY;
-      const hour = Math.floor(rem / 3600000);
-      const minute = Math.floor((rem % 3600000) / 60000);
-      const second = Math.floor((rem % 60000) / 1000);
       const c = civilFromEpochDays(days);
-      const isoWeekday = isoWeekdayFromEpochDays(days);
       return {
         year: c.year, month: c.month, day: c.day,
-        hour, minute, second, isoWeekday,
+        hour: Math.floor(rem / 3600000),
+        minute: Math.floor((rem % 3600000) / 60000),
+        second: Math.floor((rem % 60000) / 1000),
+        isoWeekday: isoWeekdayFromEpochDays(days),
         dateKey: formatDateKey(c.year, c.month, c.day)
       };
-    }
-    function fromGuayaquilCivilParts(y, m, d, h, min, s) {
-      return (epochDaysFromCivil(y, m, d) * MS_PER_DAY + h * 3600000 + min * 60000 + s * 1000) - GUAYAQUIL_OFFSET_MS;
     }
 
     const EVENTS = [
       { id: "fic-allday-feria-libro", badge: "[FICTICIO]", title: "Jornada de Diseño Tipográfico Español (Ñ y Tildes)", location: "Pabellón Ficticio Malecón 2000", category: "cultura", allDay: true, startDateKey: "2026-05-05", endDateKey: "2026-05-07" },
       { id: "fic-allday-mantenimiento-red", badge: "[FICTICIO]", title: "Día de Revisión de Batería y Pantalla iPad 2", location: "Laboratorio Simulado Guayaquil", category: "tecnico", allDay: true, startDateKey: "2026-05-06", endDateKey: "2026-05-06" },
-      { id: "fic-allday-festival-cacao", badge: "[FICTICIO]", title: "Encuentro Otoñal de Música y Peñas Acústicas", location: "Plaza Ficticia Las Peñas", category: "comunidad", allDay: true, startDateKey: "2026-05-09", endDateKey: "2026-05-10" },
-      { id: "fic-mon-01", badge: "[FICTICIO]", title: "Planificación Semanal de Cátedra y Sílabo", location: "Aula Simulada 104", category: "academico", allDay: false, startDateKey: "2026-05-04", endDateKey: "2026-05-04", startTime: "08:30", endTime: "10:00" },
-      { id: "fic-mon-02", badge: "[FICTICIO]", title: "Taller de Caligrafía Ibérica y Viñetas", location: "Sala Ficticia Olmedo", category: "cultura", allDay: false, startDateKey: "2026-05-04", endDateKey: "2026-05-04", startTime: "15:00", endTime: "16:30" },
-      { id: "fic-tue-01", badge: "[FICTICIO]", title: "Fisioterapia y Estiramiento de Mañana", location: "Centro Ficticio Kennedy", category: "salud", allDay: false, startDateKey: "2026-05-05", endDateKey: "2026-05-05", startTime: "09:00", endTime: "10:00" },
-      { id: "fic-tue-02", badge: "[FICTICIO]", title: "Revisión de Geometría OpenGL ES 1.1 (1024×768)", location: "Taller Ficticio ARMv7", category: "tecnico", allDay: false, startDateKey: "2026-05-05", endDateKey: "2026-05-05", startTime: "14:00", endTime: "15:30" },
       { id: "fic-wed-01", badge: "[FICTICIO]", title: "Sesión de Lectura: Crónicas de Guayaquil Antiguo", location: "Biblioteca Ficticia Municipal", category: "cultura", allDay: false, startDateKey: "2026-05-06", endDateKey: "2026-05-06", startTime: "08:00", endTime: "09:15" },
       { id: "fic-wed-02", badge: "[FICTICIO]", title: "Auditoría de Reloj Civil vs. Reloj de Fotogramas", location: "Sala Ficticia Rocafuerte", category: "tecnico", allDay: false, startDateKey: "2026-05-06", endDateKey: "2026-05-06", startTime: "10:00", endTime: "11:30" },
       { id: "fic-wed-03", badge: "[FICTICIO]", title: "Almuerzo Comunitario: Menú de Plátano y Maní", location: "Comedor Ficticio del Astillero", category: "comunidad", allDay: false, startDateKey: "2026-05-06", endDateKey: "2026-05-06", startTime: "12:30", endTime: "13:45" },
       { id: "fic-wed-04", badge: "[FICTICIO]", title: "Ensayo de Orquesta de Cámara de Niños y Jóvenes", location: "Teatro Ficticio Centro Cívico", category: "cultura", allDay: false, startDateKey: "2026-05-06", endDateKey: "2026-05-06", startTime: "16:30", endTime: "18:00" },
       { id: "fic-thu-01", badge: "[FICTICIO]", title: "Seminario de Botánica: Árboles del Bosque Seco", location: "Jardín Botánico Ficticio", category: "academico", allDay: false, startDateKey: "2026-05-07", endDateKey: "2026-05-07", startTime: "09:30", endTime: "11:00" },
-      { id: "fic-thu-02", badge: "[FICTICIO]", title: "Observación Nocturna de Constelaciones Australes", location: "Mirador Ficticio Cerro Santa Ana", category: "comunidad", allDay: false, startDateKey: "2026-05-07", endDateKey: "2026-05-07", startTime: "22:30", endTime: "23:45" },
-      { id: "fic-fri-01", badge: "[FICTICIO]", title: "Control Odontológico y Limpieza Preventiva", location: "Consultorio Ficticio Urdesa", category: "salud", allDay: false, startDateKey: "2026-05-08", endDateKey: "2026-05-08", startTime: "10:30", endTime: "11:30" },
-      { id: "fic-fri-02", badge: "[FICTICIO]", title: "Cierre Semanal de Bitácora Técnica", location: "Estudio Ficticio Centenario", category: "tecnico", allDay: false, startDateKey: "2026-05-08", endDateKey: "2026-05-08", startTime: "17:00", endTime: "18:00" },
-      { id: "fic-sat-01", badge: "[FICTICIO]", title: "Caminata Matutina por Sendero de Manglares", location: "Reserva Ficticia Santay", category: "salud", allDay: false, startDateKey: "2026-05-09", endDateKey: "2026-05-09", startTime: "08:00", endTime: "09:30" },
-      { id: "fic-sun-01", badge: "[FICTICIO]", title: "Sobremesa Familiar y Juegos de Mesa en Español", location: "Casa Ficticia Los Ceibos", category: "comunidad", allDay: false, startDateKey: "2026-05-10", endDateKey: "2026-05-10", startTime: "13:00", endTime: "15:00" },
-      { id: "fic-prev-week-allday", badge: "[FICTICIO]", title: "Semana Anterior: Exposición de Grabado Quiteño y Guayaquileño", location: "Museo Ficticio Nahím Isaías", category: "cultura", allDay: true, startDateKey: "2026-04-29", endDateKey: "2026-04-30" },
-      { id: "fic-prev-week-timed", badge: "[FICTICIO]", title: "Simulacro de Cambio de Mes Civil (Abril → Mayo)", location: "Aula Ficticia 202", category: "tecnico", allDay: false, startDateKey: "2026-04-30", endDateKey: "2026-04-30", startTime: "11:00", endTime: "12:30" },
-      { id: "fic-next-week-allday", badge: "[FICTICIO]", title: "Semana Siguiente: Feria de Robótica Educativa y Español", location: "Campus Ficticio Prosperina", category: "academico", allDay: true, startDateKey: "2026-05-12", endDateKey: "2026-05-13" },
-      { id: "fic-next-week-timed", badge: "[FICTICIO]", title: "Concierto Didáctico de Guitarra Clásica", location: "Auditorio Ficticio del Río", category: "cultura", allDay: false, startDateKey: "2026-05-14", endDateKey: "2026-05-14", startTime: "18:00", endTime: "19:30" }
+      { id: "fic-thu-02", badge: "[FICTICIO]", title: "Observación Nocturna de Constelaciones Australes", location: "Mirador Ficticio Cerro Santa Ana", category: "comunidad", allDay: false, startDateKey: "2026-05-07", endDateKey: "2026-05-07", startTime: "22:30", endTime: "23:45" }
     ];
 
-    let civilEpochMs = fromGuayaquilCivilParts(2026, 5, 6, 9, 30, 0);
-    let weekOffset = 0;
-    let selectedDateKey = null;
-    let rolloverText = "Sin cambio de día civil reciente";
-    let frameCount = 0;
-
-    function renderCalendar() {
-      const today = toGuayaquilCivilParts(civilEpochMs);
-      const todayKey = today.dateKey;
-      const focusKey = selectedDateKey || todayKey;
-      const refDays = epochDaysFromCivil(today.year, today.month, today.day) + weekOffset * 7;
-      const refWeekday = isoWeekdayFromEpochDays(refDays);
-      const mondayDays = refDays - (refWeekday - 1);
-
-      const days = [];
-      for (let i = 0; i < 7; i++) {
-        const d = civilFromEpochDays(mondayDays + i);
-        const key = formatDateKey(d.year, d.month, d.day);
-        days.push({
-          dateKey: key,
-          year: d.year,
-          month: d.month,
-          day: d.day,
-          isoWeekday: i + 1,
-          weekdayShort: WEEKDAYS_SHORT[i + 1],
-          weekdayLong: WEEKDAYS_LONG[i + 1],
-          isToday: key === todayKey
-        });
+    function renderMiniMonth(year, month, todayKey, tag) {
+      const firstDays = epochDaysFromCivil(year, month, 1);
+      const startDays = firstDays - (isoWeekdayFromEpochDays(firstDays) - 1);
+      const mName = MONTHS_LONG[month];
+      const title = mName.charAt(0).toUpperCase() + mName.slice(1) + " de " + year;
+      let rows = "";
+      for (let w = 0; w < 6; w++) {
+        let cells = "";
+        for (let d = 0; d < 7; d++) {
+          const c = civilFromEpochDays(startDays + w * 7 + d);
+          const key = formatDateKey(c.year, c.month, c.day);
+          const cls = key === todayKey ? "mini-cell today" : (c.year === year && c.month === month ? "mini-cell" : "mini-cell out");
+          cells += `<div class="${cls}">${c.day}</div>`;
+        }
+        rows += `<div class="mini-week-row">${cells}</div>`;
       }
-
-      const first = days[0], last = days[6];
-      const headerTitle = (first.month === last.month)
-        ? `${first.day} – ${last.day} de ${MONTHS_LONG[first.month]} de ${first.year}`
-        : `${first.day} de ${MONTHS_SHORT[first.month]} – ${last.day} de ${MONTHS_SHORT[last.month]} de ${last.year}`;
-
-      document.getElementById("week-header-title").textContent = "Semana: " + headerTitle;
-      document.getElementById("rollover-status").textContent = "Huso fijo: America/Guayaquil (UTC-05:00) · " + rolloverText;
-      document.getElementById("civil-clock-label").textContent = `Hora civil Guayaquil: ${pad2(today.hour)}:${pad2(today.minute)}:${pad2(today.second)}`;
-
-      const gridEl = document.getElementById("week-grid");
-      gridEl.innerHTML = "";
-      days.forEach((cell) => {
-        const col = document.createElement("div");
-        col.className = "day-col" + (cell.isToday ? " is-today" : "") + (cell.dateKey === focusKey ? " is-selected" : "");
-        col.onclick = () => { selectedDateKey = cell.dateKey; renderCalendar(); };
-
-        const allDay = EVENTS.filter(e => e.allDay && cell.dateKey >= e.startDateKey && cell.dateKey <= e.endDateKey);
-        const timed = EVENTS.filter(e => !e.allDay && cell.dateKey >= e.startDateKey && cell.dateKey <= e.endDateKey);
-
-        col.innerHTML = `
-          <div class="day-header">
-            <div class="day-name">${cell.weekdayShort}</div>
-            <div class="day-num-row">
-              <span class="day-num">${cell.day}</span>
-              ${cell.isToday ? '<span class="hoy-pill">HOY</span>' : ''}
-            </div>
+      return `
+        <div class="mini-month">
+          <div class="mini-month-head">
+            <span class="mini-month-title">${title}</span>
+            <span class="mini-month-tag">${tag}</span>
           </div>
-          <div class="allday-box">
-            <div class="allday-label">Día completo</div>
-            ${allDay.length ? allDay.map(e => `<div class="allday-chip">${e.title}</div>`).join("") : '<div style="font-size:13px;color:#64748b">Sin evento</div>'}
-          </div>
-          <div class="timed-list">
-            ${timed.length ? timed.map(e => `
-              <div class="event-card cat-${e.category}">
-                <div class="event-time">${e.startTime}–${e.endTime}</div>
-                <div class="event-title">${e.title}</div>
-                <div class="event-loc">${e.location}</div>
-              </div>
-            `).join("") : '<div style="font-size:15px;color:#64748b;padding:4px">Libre</div>'}
-          </div>
-        `;
-        gridEl.appendChild(col);
-      });
-
-      const panelEl = document.getElementById("today-panel");
-      const todayAllDay = EVENTS.filter(e => e.allDay && focusKey >= e.startDateKey && focusKey <= e.endDateKey);
-      const todayTimed = EVENTS.filter(e => !e.allDay && focusKey >= e.startDateKey && focusKey <= e.endDateKey);
-      const todayLong = `${WEEKDAYS_LONG[today.isoWeekday]}, ${today.day} de ${MONTHS_LONG[today.month]} de ${today.year}`;
-
-      panelEl.innerHTML = `
-        <div class="today-card">
-          <div class="today-card-top">
-            <span class="today-heading">PANEL HOY</span>
-            <span class="badge-ficticio" style="font-size:13px">FICTICIO</span>
-          </div>
-          <div class="today-long-date">${todayLong}</div>
-          <div class="today-clock-row">
-            <span class="today-clock-big">${pad2(today.hour)}:${pad2(today.minute)}:${pad2(today.second)}</span>
-            <span style="font-size:13px;font-weight:700;color:#e2e8f0">America/Guayaquil</span>
-          </div>
+          <div class="mini-weekdays"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="mini-weeks">${rows}</div>
         </div>
-        <div class="section-title">Día completo (${todayAllDay.length})</div>
-        <div class="panel-list">
-          ${todayAllDay.length ? todayAllDay.map(e => `
-            <div class="panel-item allday">
-              <div class="panel-item-head" style="color:#fcd34d"><span>${e.badge} · DÍA COMPLETO</span></div>
-              <div class="panel-item-title">${e.title}</div>
-              <div class="panel-item-loc">${e.location}</div>
-            </div>
-          `).join("") : '<div style="font-size:15px;color:#cbd5e1">Sin eventos de día completo.</div>'}
-        </div>
-        <div class="section-title sky">Agenda por horas (${todayTimed.length})</div>
-        <div class="panel-list">
-          ${todayTimed.length ? todayTimed.map(e => `
-            <div class="panel-item">
-              <div class="panel-item-head"><span>${e.startTime} – ${e.endTime}</span><span style="color:#fcd34d">${e.badge}</span></div>
-              <div class="panel-item-title">${e.title}</div>
-              <div class="panel-item-loc">${e.location}</div>
-            </div>
-          `).join("") : '<div style="font-size:15px;color:#cbd5e1">No hay actividades ficticias con hora para este día.</div>'}
-        </div>
-        <div class="footer-note">Glifos ES horneados: áéíóúÁÉÍÓÚñÑüÜ¡¿ · Demo separada de prueba nativa</div>
       `;
     }
 
-    document.getElementById("btn-prev-week").onclick = () => { weekOffset -= 1; renderCalendar(); };
-    document.getElementById("btn-next-week").onclick = () => { weekOffset += 1; renderCalendar(); };
-    document.getElementById("btn-today").onclick = () => { weekOffset = 0; selectedDateKey = toGuayaquilCivilParts(civilEpochMs).dateKey; renderCalendar(); };
-    document.getElementById("btn-midnight").onclick = () => {
-      const c = toGuayaquilCivilParts(civilEpochMs);
-      civilEpochMs += ((23 - c.hour) * 3600 + (59 - c.minute) * 60 + (58 - c.second)) * 1000;
-      rolloverText = "Reloj civil situado en 23:59:58 (America/Guayaquil)";
-      renderCalendar();
-    };
-    document.getElementById("btn-plus5s").onclick = () => {
-      const prev = toGuayaquilCivilParts(civilEpochMs).dateKey;
-      civilEpochMs += 5000;
-      const next = toGuayaquilCivilParts(civilEpochMs).dateKey;
-      if (prev !== next) {
-        rolloverText = `Cambio de día civil detectado: ${prev} → ${next}`;
-        selectedDateKey = next;
-      }
-      renderCalendar();
-    };
+    function renderDayColumn(dateKey, kicker, isToday, timeLabel) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const iso = isoWeekdayFromEpochDays(epochDaysFromCivil(y, m, d));
+      const longLabel = `${WEEKDAYS_LONG[iso]}, ${d} de ${MONTHS_LONG[m]} de ${y}`;
+      const allDay = EVENTS.filter(e => e.allDay && dateKey >= e.startDateKey && dateKey <= e.endDateKey);
+      const timed = EVENTS.filter(e => !e.allDay && dateKey >= e.startDateKey && dateKey <= e.endDateKey);
 
-    function tickFrame() {
-      frameCount += 1;
-      document.getElementById("frame-clock-label").textContent = `Fotogramas: #${frameCount} (60 Hz)`;
-      requestAnimationFrame(tickFrame);
+      return `
+        <div class="day-banner ${isToday ? "today" : "tomorrow"}">
+          <div class="day-banner-top">
+            <span class="day-kicker ${isToday ? "" : "emerald"}">${kicker}</span>
+            <span class="badge-fic">FICTICIO</span>
+          </div>
+          <div class="day-long ${isToday ? "" : "sm"}">${longLabel}</div>
+          ${isToday ? `<div class="clock-row"><span class="clock-big">${timeLabel}</span><span class="tz-label">America/Guayaquil</span></div>` : ""}
+        </div>
+        <div class="sec-title">Día completo (${allDay.length})</div>
+        <div class="event-stack">
+          ${allDay.map(e => `
+            <div class="card allday">
+              <div class="card-head" style="color:#fcd34d"><span>${e.badge} · DÍA COMPLETO</span></div>
+              <div class="card-title">${e.title}</div>
+              <div class="card-loc">${e.location}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="divider"></div>
+        <div class="sec-title ${isToday ? "sky" : "emerald"}">Agenda del día (${timed.length})</div>
+        <div class="event-stack">
+          ${timed.map(e => `
+            <div class="card cat-${e.category}">
+              <div class="card-head"><span>${e.startTime} – ${e.endTime}</span><span style="color:#fcd34d">${e.badge}</span></div>
+              <div class="card-title">${e.title}</div>
+              <div class="card-loc">${e.location}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
     }
 
-    renderCalendar();
-    requestAnimationFrame(tickFrame);
+    const refEpoch = Date.UTC(2026, 4, 6, 14, 30, 0);
+    const today = toGuayaquilCivilParts(refEpoch);
+    const nextMonth = today.month === 12 ? { year: today.year + 1, month: 1 } : { year: today.year, month: today.month + 1 };
+    const tomorrowDays = epochDaysFromCivil(today.year, today.month, today.day) + 1;
+    const tmr = civilFromEpochDays(tomorrowDays);
+    const tomorrowKey = formatDateKey(tmr.year, tmr.month, tmr.day);
+
+    document.getElementById("col-left").innerHTML =
+      renderMiniMonth(today.year, today.month, today.dateKey, "Mes actual") +
+      renderMiniMonth(nextMonth.year, nextMonth.month, today.dateKey, "Mes siguiente");
+    document.getElementById("col-center").innerHTML =
+      renderDayColumn(today.dateKey, "DÍA ACTUAL · HOY", true, `${pad2(today.hour)}:${pad2(today.minute)}:${pad2(today.second)}`);
+    document.getElementById("col-right").innerHTML =
+      renderDayColumn(tomorrowKey, "DÍA SIGUIENTE", false, "");
+
+    let frames = 0;
+    function tick() {
+      frames += 1;
+      document.getElementById("frame-label").textContent = `Fotogramas: #${frames} (60 Hz)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   </script>
 </body>
 </html>

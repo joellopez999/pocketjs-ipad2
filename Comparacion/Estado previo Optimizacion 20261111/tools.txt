@@ -1,0 +1,19 @@
+=== tools ===
+HAS launchctl=/bin/launchctl
+HAS find=/usr/bin/find
+HAS ls=/bin/ls
+HAS ps=/bin/ps
+HAS df=/usr/bin/df
+HAS vm_stat=/usr/bin/vm_stat
+HAS sysctl=/usr/sbin/sysctl
+HAS date=/bin/date
+NO curl
+HAS openssl=/usr/bin/openssl
+NO ping
+NO nslookup
+HAS grep=/bin/grep
+HAS sed=/bin/sed
+HAS uicache=/usr/bin/uicache
+HAS chmod=/bin/chmod
+HAS chown=/bin/chown
+HAS mv=/bin/mv

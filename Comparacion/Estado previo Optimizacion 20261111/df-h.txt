@@ -1,0 +1,4 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/disk0s1s1  2.0G  1.9G  102M  95% /
+devfs            24K   24K     0 100% /dev
+/dev/disk0s1s2   13G  4.9G  8.1G  38% /private/var

@@ -1,0 +1,30 @@
+﻿ENCARGO FASE 5: calendarios reales de Google en el iPad (solo lectura)
+
+Contexto: la N4l (buildId 3a55a953099fae2edabe109fb46f505c, etiqueta git n4l) es la version estable en el iPad 2 (iOS 9.3.5, ARMv7, PocketJS, GLES1, 1024x768 horizontal). Hoy usa datos ficticios y el status muestra http=sin-config. Joel decidio:
+- SOLO LECTURA: ver eventos; nada de crear, editar ni borrar.
+- TRES calendarios de TRES cuentas Google distintas: UTM (cuenta institucional Google Workspace de la universidad), despacho Lopez y Socios (cuenta Workspace o Gmail del despacho) y personal (Gmail personal).
+
+Objetivo: un backend pequeno en Vercel (cuenta de Joel) que obtiene los eventos de los tres calendarios y se los entrega al iPad ya normalizados; la app los muestra en vez de los ficticios.
+
+1. Fuente de datos: compara en el esquema DOS rutas y recomienda una:
+   A) Direccion secreta en formato iCal de cada calendario (configuracion de Google Calendar), guardada como variable secreta en Vercel; el backend la descarga y la convierte. Sin OAuth. Ojo: el administrador de Workspace de la UTM puede tener desactivada esa direccion; indica como comprobarlo.
+   B) OAuth de Google con alcance calendar.readonly para las tres cuentas, refresh tokens cifrados en el backend. Ojo: app sin verificar en modo Testing caduca los tokens a los 7 dias; el admin de la UTM puede bloquear apps de terceros. Explica que tendria que hacer Joel en Google Cloud Console.
+   Considera eventos recurrentes, eventos de todo el dia, zonas horarias (America/Guayaquil) y eventos cancelados.
+
+2. Backend (Vercel, funciones):
+   - Endpoint GET de eventos por rango de fechas (por ejemplo mes visible +/- 1 mes), respuesta JSON compacta: id, calendario (utm/despacho/personal), titulo, inicio, fin, todo el dia, lugar, descripcion corta.
+   - Autenticacion del iPad con una clave propia del dispositivo enviada en cabecera (no en la URL), guardada como variable secreta en Vercel. Nunca exponer las direcciones iCal ni tokens de Google al iPad ni a los logs.
+   - Cache corta en el backend (por ejemplo 5 a 10 minutos) para no golpear Google.
+   - Compatibilidad iOS 9.3.5: confirma que el cliente HTTP del host PocketJS puede hacer HTTPS con TLS 1.2 a *.vercel.app (certificados y cifrados actuales); si hay riesgo, dilo en el esquema con alternativa.
+
+3. App:
+   - Configuracion de la URL del backend y la clave del iPad fuera del codigo versionado (archivo de config local en el iPad o similar; explica cual).
+   - Un color por calendario (UTM, despacho, personal) y leyenda pequena.
+   - Sin conexion: mostrar lo ultimo descargado (cache en disco) y una marca discreta "Sin conexion, datos de HH:MM".
+   - Refresco al abrir, al volver a primer plano, al cambiar de mes y cada 15 minutos con la app activa.
+   - Si el backend falla, no romper la UI; el status debe reflejar http=ok/error y la hora de la ultima sincronizacion.
+   - Mantener los datos ficticios como modo de prueba cuando no hay configuracion.
+
+Restricciones: GLES1 (sin opacidad, blur, animaciones ni overflow-y); no tocar host.c salvo necesidad justificada; nombres de archivo con espacios y sin guiones bajos; NINGUN secreto en el codigo, en git ni en Resultado.md; el backend se despliega solo en preview, nunca a produccion sin aprobacion expresa de Joel; no hacer push a ningun remoto (git es solo local); cada avance con su commit local.
+
+Proceso: PRIMERO presenta en Resultado.md el esquema (ruta recomendada A o B, endpoints, formato JSON, como se guarda la config en el iPad, que pasos manuales tendra que hacer Joel en Google y en Vercel) y ESPERA la aprobacion de Joel antes de escribir codigo. Ya te saltaste esta pausa en 4j y 4k; esta vez respetala. Despues: implementa, agrega pruebas (normalizacion iCal o API con recurrentes, todo el dia, zona horaria, cancelados; autenticacion por clave; cache sin conexion; fallo del backend), corre toda la suite y guarda la salida en "Comparacion\Pruebas calendarios reales Fase5.txt".

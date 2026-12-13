@@ -1,0 +1,29 @@
+Informe Fase5 preview pruebas — America/Guayaquil 2026-11-11 12:16:06
+================================================
+Autorización: dejar el production dpl_F99JTV8g1AeDkMYBrGWZ836xRQ87 intacto y crear un segundo despliegue preview del mismo backend (HEAD 919f158). No se tocó el iPad ni git. No se pausó ni se quitaron alias de producción.
+
+Despliegue preview (verificado)
+- La API rechaza target="preview" (400: solo admite production, staging o un entorno personalizado). Se repitió create_deployment sin target, que es lo que la API documenta como preview.
+- id: dpl_9Y7ZsakNjVGTpm4HsRi14zq6ARsS
+- URL: https://calendario-ipad-rgoe09ead-joloba-999.vercel.app
+- target: null (preview), alias: ninguno
+- estado: READY (creado 12:14:56, listo 12:15:04 America/Guayaquil)
+- El production original no se modificó.
+
+Pruebas curl contra la URL del preview (no contra alias de producción)
+Rango: GET /api/calendario?desde=2026-11-11&hasta=2026-11-25 (hoy a hoy+14, formato AAAA-MM-DD).
+(a) Sin bypass: HTTP 401. JSON de protección de Vercel (error code 401, "Protected deployment"). Cumple (401/redirect de Vercel).
+(b) Con x-vercel-protection-bypass y sin Authorization: HTTP 401. JSON del backend {"error":"clave"}. Cumple (401 del backend, no de Vercel).
+(c) Con bypass + Authorization: Bearer: HTTP 200, JSON v2, zona America/Guayaquil, generado 2026-11-11T12:15:48-05:00.
+    Eventos: 129 en total — personal 101, utm 23, despacho 5.
+    Los 23 de UTM tienen título «Ocupado» (0 con otro título).
+    fallidos: 0; avisos: 0. Sin errores por calendario.
+    No se imprimieron títulos privados ni secretos.
+
+list_deployments (verificado): exactamente 2, ambos READY
+- dpl_F99JTV8g1AeDkMYBrGWZ836xRQ87 — production (el original, intacto)
+- dpl_9Y7ZsakNjVGTpm4HsRi14zq6ARsS — preview (este, target null)
+
+Problemas: ninguno en las pruebas. Solo el detalle de que la API no acepta target="preview" literal; hay que omitirlo.
+
+No se tocaron iPad, git ni el despliegue de producción.

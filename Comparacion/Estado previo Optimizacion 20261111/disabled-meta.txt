@@ -1,0 +1,1 @@
+-rw-r--r-- 1 root wheel 277 Jul  6  2020 /var/db/com.apple.xpc.launchd/disabled.plist

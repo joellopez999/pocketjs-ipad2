@@ -1,0 +1,64 @@
+{
+  "_nota": "FIXTURE FICTICIA con la forma de Google Calendar API v3 events.list (singleEvents=true). No son datos reales: nombres, correos y lugares inventados (dominio .invalid).",
+  "kind": "calendar#events",
+  "timeZone": "America/Guayaquil",
+  "items": [
+    {
+      "id": "fx001",
+      "status": "confirmed",
+      "summary": "Clase de Derecho Procesal (ficticia)",
+      "location": "Aula 204, campus imaginario",
+      "description": "<p>Tema: <b>recursos</b> &amp; plazos.</p><br>Llevar el código.",
+      "colorId": "2",
+      "start": { "dateTime": "2026-11-09T08:00:00-05:00", "timeZone": "America/Guayaquil" },
+      "end": { "dateTime": "2026-11-09T10:00:00-05:00", "timeZone": "America/Guayaquil" },
+      "attendees": [
+        { "email": "docente.ficticio@ejemplo.invalid", "displayName": "Docente Ficticio", "responseStatus": "accepted" },
+        { "email": "estudiante.inventada@ejemplo.invalid", "responseStatus": "needsAction" },
+        { "email": "aula204@resource.ejemplo.invalid", "displayName": "Aula 204", "resource": true }
+      ]
+    },
+    {
+      "id": "fx002",
+      "status": "confirmed",
+      "summary": "Consejo de Facultad “ordinario” 🎓",
+      "start": { "dateTime": "2026-11-09T15:30:00Z" },
+      "end": { "dateTime": "2026-11-09T17:00:00Z" }
+    },
+    {
+      "id": "fx003",
+      "status": "cancelled",
+      "summary": "Reunión cancelada (ficticia)",
+      "start": { "dateTime": "2026-11-10T09:00:00-05:00" },
+      "end": { "dateTime": "2026-11-10T10:00:00-05:00" }
+    },
+    {
+      "id": "fx004",
+      "status": "confirmed",
+      "summary": "Semana de exámenes (ficticia)",
+      "colorId": "11",
+      "start": { "date": "2026-11-10" },
+      "end": { "date": "2026-11-13" }
+    },
+    {
+      "id": "fx005",
+      "status": "confirmed",
+      "start": { "dateTime": "2026-11-11T22:00:00-05:00" },
+      "end": { "dateTime": "2026-11-12T01:00:00-05:00" }
+    },
+    {
+      "id": "fx006",
+      "status": "tentative",
+      "summary": "Tutoría Łukasz (ficticia)",
+      "start": { "dateTime": "2026-11-12T11:00:00-05:00" },
+      "end": { "dateTime": "2026-11-12T11:30:00-05:00" }
+    },
+    {
+      "id": "fx007",
+      "status": "confirmed",
+      "summary": "Sin fechas válidas (ficticio)",
+      "start": { "dateTime": "no-es-fecha" },
+      "end": { "dateTime": "2026-11-12T12:00:00-05:00" }
+    }
+  ]
+}

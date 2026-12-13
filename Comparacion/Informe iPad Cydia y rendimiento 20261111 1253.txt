@@ -1,0 +1,83 @@
+Informe iPad Cydia y rendimiento — America/Guayaquil 2026-11-11 12:53:38
+===============================================================
+Solo lectura por SSH (pt242u). HostKey SHA256:+L+gt6jooCWV1o99QXeXorAWRkj6OH+JL9LGHIan3+I verificado.
+No se desinstaló ni cambió nada, no hubo respring ni reinicio, no se tocó el jailbreak ni se abrió o cerró la app.
+Temporales SSH borrados. No hay secretos en este informe.
+Dispositivo verificado: iPad2,1 (iPad 2 Wi-Fi), iOS 9.3.5 (13G36), kernel 15.6.0.
+
+Conclusión en una frase
+La instalación de Cydia ya es mínima: no hay tweaks de usuario ni paquetes «de más» que convenga quitar. El rendimiento se mejora sobre todo con ajustes de iOS, iCloud y limpieza de cachés/registros en /var, no desinstalando el jailbreak.
+
+Qué hay instalado
+- dpkg-query listó los paquetes (nombre, versión, sección, Installed-Size en KiB, Essential, Priority, estado). Casi todo es el bootstrap de Carbon/Cydia más las banderas virtuales gsc.* / cy+* del firmware (no ocupan sitio, no se «quitan»).
+- Paquetes reales de jailbreak/sistema (NO son de usuario): firmware, base, dpkg, apt7-lib, apt7-key, cydia, cydia-lproj, uikittools, com.saurik.patcyh, com.staturnz.iocaste (untether de Carbon), coreutils-bin, bash, tar, gzip, bzip2, lzma, gnupg, openssl, openssh, ncurses, sed, grep, findutils, diffutils, debianutils, darwintools, shell-cmds, system-cmds, pam, pam-modules, profile.d, readline, ldid, org.thebigboss.repo.icons.
+- No está instalado MobileSubstrate ni Substitute (no hay libsubstrate/libsubstitute). En /Library/MobileSubstrate/DynamicLibraries solo está patcyh (inyecta en lsd e installd; es de Saurik, lo usa Cydia para instalar apps). Cero tweaks que se inyecten en SpringBoard o en el Calendario.
+- No están instalados Zebra ni Sileo (solo el origen de Zebra).
+- No existe apt-cache/apt-get en el PATH (Cydia trae apt7-lib y apt-key, no el cliente apt-cache). Las dependencias inversas de abajo salen de dpkg-query (Depends/Pre-Depends), no de apt-cache rdepends.
+
+Orígenes APT (/etc/apt/sources.list.d)
+- cydia.list (enlace a la caché de Cydia): apt.saurik.com, apt.thebigboss.org, modmyi.saurik.com, zodttd.saurik.com, repo666.ultrasn0w.com.
+- LukeZGD.list: https://lukezgd.github.io/repo  (típico de Carbon/iocaste; conviene dejarlo).
+- zebra.list: https://getzbra.com/repo/  (añadido el 7 nov; no hay paquete Zebra instalado).
+- saurik.list: solo un comentario, no es un deb.
+
+LaunchDaemons en /Library/LaunchDaemons (terceros / jailbreak)
+- com.openssh.sshd  → /usr/libexec/sshd-keygen-wrapper (acceso SSH; no quitar).
+- com.saurik.Cydia.Startup  → /usr/libexec/cydia/startup, RunAtLoad (no quitar).
+- com.apple.SpringBoard.plist también está aquí (programa: SpringBoard del sistema, fecha 19 ago 2016, como el firmware). No tocarlo: es el escritorio.
+- /Library/LaunchAgents está vacío. No hay otros daemons de tweaks.
+
+1) Paquetes que NO deben quitarse
+- com.staturnz.iocaste: untether de Carbon. Quitar esto puede dejar el iPad sin jailbreak al reiniciar, o peor.
+- Cydia + apt7-lib + apt7-key + cydia-lproj + darwintools + debianutils + shell-cmds + system-cmds + uikittools + org.thebigboss.repo.icons: Cydia depende de todos ellos (sí: también de los iconos de BigBoss). Sin uikittools no hay uicache (lo usamos al instalar la app).
+- com.saurik.patcyh + ldid + coreutils-bin: uikittools y el propio patcyh los necesitan. patcyh es el único dylib en MobileSubstrate y es parte del mecanismo de instalación, no un tweak estético.
+- dpkg, tar, gzip, bzip2, lzma, bash, sed, grep, findutils, diffutils, ncurses, readline, gnupg, pam, pam-modules, firmware, firmware-sbin, base, profile.d: bootstrap. dpkg o Cydia se rompen sin ellos.
+- openssh + openssl: no son esenciales para que el iPad arranque, pero sin OpenSSH perdemos el único canal de instalación y diagnóstico que estamos usando. No lo quites.
+- Las entradas gsc.* y cy+*: no son apps; describen el hardware/firmware. No se desinstalan.
+
+2) Candidatos a quitar
+En la práctica, ninguno merece la pena.
+- No hay tweaks de usuario, ni WinterBoard, ni juegos, ni «limpiadores», ni Substrate.
+- El único paquete «opcional» a primera vista (org.thebigboss.repo.icons, ldid) es dependencia de Cydia o de patcyh: si se quitan, Cydia/uicache pueden romperse. Riesgo alto, ahorro ridículo (iconos 48 KiB; ldid 272 KiB).
+- openssh: único paquete de red que no está en la cadena de Cydia (openssl solo lo pide OpenSSH). Quitar ahorraría ~4,7+6,2 MiB en la partición de sistema, a costa de perder SSH. Riesgo alto para nuestro flujo. No recomendado.
+- Orígenes sin paquetes instalados (se pueden desmarcar en Cydia, no hay que borrar paquetes): zebra.list, ultrasn0w, modmyi y zodttd. Riesgo bajo: Cydia refresca un poco más rápido. Dejar saurik, BigBoss y LukeZGD.
+
+3) Optimizaciones concretas (con riesgo). Nada de esto se aplicó.
+Espacio verificado:
+- Partición de SISTEMA / : 2,0 GiB, 1,9 GiB usados, 102 MiB libres (95 %). Aquí viven Cydia.app (~3,0 MiB) y PocketJSiPad2.app (~6,4 MiB). Está justa; no instales tweaks grandes. Casi todo /usr (253 MiB) es de Apple.
+- Partición de DATOS /private/var : 13 GiB, 4,9 GiB usados, 8,1 GiB libres (38 %). Aquí sí hay margen.
+
+/var/mobile/Media : 700 MiB en total
+- Books (iBooks): 632 MiB — con diferencia lo más grande. Si Joel no necesita esos libros en el iPad, borrarlos desde iBooks/iTunes libera la mayor parte. Riesgo: se pierden esos libros en el aparato (se pueden volver a bajar si están en la cuenta).
+- PhotoData: 62 MiB; DCIM: 0,8 MiB. Las fotos no son el problema.
+
+Cachés y registros (todo en /var, no alivian los 102 MiB de /):
+- /var/mobile/Library/Caches: 225 MiB. Mayores: Cydia 67 MiB (lists + pkgcache.bin/srcpkgcache.bin de 16,6 MiB cada uno), CloudKit 49, teclados 27, storeservices 20, caché de imágenes de Ajustes 12, iCloud Drive (bird) 12, SpringBoard 11, GeoServices 7, Snapshots 4.
+  Limpiar la caché de Cydia (o abrir Cydia y dejar que regenere) ~67 MiB. Riesgo bajo-medio: la próxima apertura de Cydia será lenta; no hacerlo mientras se instala un paquete.
+  Snapshots y cachés de tienda/teclado: riesgo bajo; algunas apps tardarán en volver a cachear.
+- /var/cache/apt y /var/lib/apt: vacíos o despreciables (Cydia guarda la caché en /var/mobile/Library/Caches/com.saurik.Cydia).
+- /var/mobile/Library/Logs: 36 MiB, casi todo CrashReporter (35 MiB, 689 archivos, DiagnosticLogs 9 MiB). Muchos .ips viejos (2021-2025) y un puñado reciente (ver abajo). Borrar registros antiguos: riesgo bajo (se pierde historial de crashes). No borra el jailbreak.
+- /var/mobile/Documents: 62 MiB, casi todo respaldos nuestros de la app (N4e2, N4f, dos de N4h, N4g, N4i, N4j, N4k, N4l) más PocketJSiPad2.ipa de 6,3 MiB. Se pueden borrar los .bak antiguos y dejar solo N4l. Riesgo bajo si la N5 sigue bien; riesgo medio si hay que volver atrás (perderíamos N4k/N4j…). No se tocó nada.
+
+Memoria (verificada, iPad 2 tiene ~512 MiB, sin swap):
+- hw.memsize/physmem: 527 417 344 bytes (~503 MiB). vm.swapusage: 0.
+- vm_stat (página 4096 B): libres ~6,7 MiB; active ~98; inactive ~44; speculative ~20; wired ~104; throttled ~226; compresor ocupado ~3,2 MiB. La RAM está justa (típico en este modelo).
+- Procesos con más RSS: SpringBoard 31,5 MiB (6,1 %), PocketJSiPad2 29,2 MiB (5,7 %, PID 652; la app ya estaba abierta cuando se midió, no la lancé), accountsd 13,6 MiB y 22 % CPU, backboardd 12,8 MiB y 7 % CPU, installd 12,3, softwareupdateservicesd 12,0, MobileMail 10,0, bird (iCloud Drive) 9,6 MiB y 14 % CPU, cloudd/lakitu también activos.
+  Recomendación: en Ajustes, reducir iCloud Drive/Fotos en la nube si no se usan (bird/cloudd/accountsd están trabajando). Mail en segundo plano consume ~10 MiB; cerrarlo ayuda un poco. softwareupdateservicesd no va a conseguir una actualización útil en 9.3.5; no se puede «quitar el paquete», pero no hace falta buscar actualizaciones a menudo. Riesgo de desactivar iCloud: deja de sincronizar correo/archivos en este iPad.
+
+Ajustes de accesibilidad (leídos de prefs, no modificados)
+- ReduceMotionEnabled = 1: «Reducir movimiento» YA está activado. El parallax del fondo está en 0. Bien para este iPad; déjalo así.
+- No aparece Reduce Transparency / Increase Contrast en las prefs: es muy probable que «Reducir transparencia» / «Aumentar contraste» esté en off. Activarlo en Ajustes > General > Accesibilidad suele aligerar el dibujado (menos desenfoques). Riesgo nulo.
+- VoiceOver y AssistiveTouch están en off.
+
+Crashes recientes y tweaks
+- Ningún crash apunta a un tweak (no hay tweaks que inyectar).
+- Recientes: LowBatteryLog 10 y 11 nov (batería baja); ServerFileProvider 11 nov 06:19 (servicio de Apple, no Cydia); CalendarWidget y RemindersWidget 8-9 nov; PocketJSiPad2 9 nov 06:31 y 12:23 (ya conocidos de la N4g, anteriores a la N5); racoon (VPN) y WebKit el 7-8 nov, en torno al jailbreak. No recomiendo atribuirlos a paquetes de Cydia.
+
+Otras recomendaciones de uso (sin tocar Cydia)
+- No instales tweaks de Substrate ni «aceleradores» o «limpiadores» de Cydia: en un iPad 2 con 102 MiB libres en / y 512 MiB de RAM suelen empeorar las cosas.
+- Cierra apps en segundo plano (Mail, Safari) antes de usar el Calendario si se siente justo.
+- Evita fondos con parallax o videos; el movimiento ya está reducido.
+- La partición / al 95 % es el límite real: cada paquete nuevo de Cydia se instala ahí.
+
+No se aplicó ninguna de estas acciones. Si Joel quiere, en un siguiente paso se puede (con su OK explícito) desmarcar orígenes sin uso, borrar respaldos viejos de la app o limpiar caché de Cydia/registros, siempre sin tocar Carbon, Cydia, OpenSSH ni patcyh/iocaste.

@@ -1,0 +1,4 @@
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/disk0s1s1   2034952 1911116    103488  95% /
+devfs                 24      24         0 100% /dev
+/dev/disk0s1s2  13546232 5097632   8448600  38% /private/var

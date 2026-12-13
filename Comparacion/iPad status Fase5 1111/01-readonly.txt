@@ -1,0 +1,41 @@
+=== DATE ===
+Wed Nov 11 11:12:45 ECT 2026
+=== PS ===
+mobile           516  46.5  6.2   664504  32100   ??  Ss    9:05AM  57:47.19 /Applications/PocketJSiPad2.app/PocketJSiPad2
+root             540   4.9  0.2   545172   1004   ??  Ss   11:12AM   0:00.02 sh -c set +e^Jecho '=== DATE ==='^Jdate^Jecho '=== PS ==='^Jps aux | grep -i '[P]ocketJSiPad2' || echo 'PS_NONE'^Jecho '=== SHA ==='^Jopenssl dgst -sha256 /Applications/PocketJSiPad2.app/PocketJSiPad2^Jopenssl dgst -sha256 /Applications/PocketJSiPad2.app/app.pocket^Jls -la /Applications/PocketJSiPad2.app^Jecho '=== CONFIG META (no contents) ==='^JCFG=/var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json^JCACHE=/var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json^Jfor f in $CFG $CACHE; do^J if [ -e $f ]; then^J echo EXISTS $f^J ls -la $f^J else^J echo ABSENT $f^J fi^Jdone^Jecho '=== OTHER CONFIG CANDIDATES (names only) ==='^Jls -la /var/mobile/Library/Preferences/dev.local.calendario-ipad2* 2>/dev/null || echo 'NO_PREF_MATCH'^Jls -la /var/mobile/Library/Caches/dev.local.calendario-ipad2* 2>/dev/null || echo 'NO_CACHE_MATCH'^Jecho '=== STATUS META ==='^Jif [ -f /var/tmp/pocketjs.status ]; then^J echo STATUS_MTIME=$(ls -l /var/tmp/pocketjs.status)^J grep -E '^(schema|build_id|state|pid|written_at|lifecycle|http|error|orientation)=' /var/tmp/pocketjs.status^Jelse^J echo STATUS_ABSENT^Jfi^Jecho '=== DONE ==='
+=== SHA ===
+SHA256(/Applications/PocketJSiPad2.app/PocketJSiPad2)= b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79
+SHA256(/Applications/PocketJSiPad2.app/app.pocket)= b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754
+total 6548
+drwxr-xr-x  3 root admin     374 Nov 11 08:55 .
+drwxrwxr-x 79 root admin    2720 Nov 11 09:00 ..
+-rw-r--r--  1 root admin    4560 Nov 11 08:55 Default-Portrait~ipad.png
+-rw-r--r--  1 root admin     221 Nov 11 08:55 Icon-72.png
+-rw-r--r--  1 root admin     229 Nov 11 08:55 Icon-76.png
+-rw-r--r--  1 root admin    2149 Nov 11 08:55 Info.plist
+-rw-r--r--  1 root admin       8 Nov 11 08:55 PkgInfo
+-rwxr-xr-x  1 root admin 4638608 Nov 11 08:55 PocketJSiPad2
+drwxr-xr-x  2 root admin     102 Nov 11 09:00 _CodeSignature
+-rw-r--r--  1 root admin 2035496 Nov 11 08:55 app.pocket
+-rw-r--r--  1 root admin    1527 Nov 11 08:55 build-receipt.json
+=== CONFIG META (no contents) ===
+ABSENT /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json
+ABSENT /var/mobile/Library/Caches/dev.local.calendario-ipad2.eventos.json
+=== OTHER CONFIG CANDIDATES (names only) ===
+NO_PREF_MATCH
+total 0
+drwxr-xr-x  3 mobile mobile  102 Nov  9 05:35 .
+drwx------ 59 mobile mobile 2312 Nov 11 10:53 ..
+drwxr-xr-x  2 mobile mobile  136 Nov  9 05:35 com.apple.opengl
+=== STATUS META ===
+STATUS_MTIME=-rw-r--r-- 1 mobile wheel 831 Nov 11 11:12 /var/tmp/pocketjs.status
+schema=3
+build_id=3a55a953099fae2edabe109fb46f505c
+state=running
+pid=516
+written_at=1794413565
+lifecycle=active
+http=sin-config
+orientation=4
+error=
+=== DONE ===

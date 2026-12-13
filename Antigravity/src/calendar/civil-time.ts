@@ -56,6 +56,21 @@ export interface WeekDayCell {
   readonly isToday: boolean;
 }
 
+export interface MonthDayCell {
+  readonly dateKey: string;
+  readonly day: number;
+  readonly inCurrentMonth: boolean;
+  readonly isToday: boolean;
+  readonly isoWeekday: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+}
+
+export interface CivilMonthGrid {
+  readonly year: number;
+  readonly month: number;
+  readonly title: string; // Ej: "Mayo de 2026"
+  readonly weeks: readonly (readonly MonthDayCell[])[]; // 6 filas x 7 columnas (Lunes..Domingo)
+}
+
 export interface CivilWeekRange {
   readonly weekStartKey: string; // Lunes YYYY-MM-DD
   readonly weekEndKey: string; // Domingo YYYY-MM-DD
@@ -332,6 +347,54 @@ export function buildCivilWeek(referenceDateKey: string, todayDateKey: string): 
     weekEndKey: last.dateKey,
     headerTitle,
     days: cells as unknown as CivilWeekRange["days"]
+  };
+}
+
+/**
+ * Devuelve el año y mes civil inmediatamente siguiente a `(year, month)` (1..12).
+ */
+export function nextCivilMonth(year: number, month: number): { readonly year: number; readonly month: number } {
+  if (month === 12) {
+    return { year: year + 1, month: 1 };
+  }
+  return { year, month: month + 1 };
+}
+
+/**
+ * Construye una cuadrícula mensual completa (6 semanas × 7 días, Lunes a Domingo)
+ * para `(year, month)` marcando `todayDateKey` cuando corresponda.
+ */
+export function buildCivilMonthGrid(year: number, month: number, todayDateKey: string): CivilMonthGrid {
+  const firstEpochDays = epochDaysFromCivil(year, month, 1);
+  const firstIsoWeekday = isoWeekdayFromEpochDays(firstEpochDays);
+  const gridStartEpochDays = firstEpochDays - (firstIsoWeekday - 1);
+
+  const weeks: MonthDayCell[][] = [];
+  for (let w = 0; w < 6; w += 1) {
+    const row: MonthDayCell[] = [];
+    for (let d = 0; d < 7; d += 1) {
+      const epochDays = gridStartEpochDays + w * 7 + d;
+      const civil = civilFromEpochDays(epochDays);
+      const dateKey = formatDateKey(civil.year, civil.month, civil.day);
+      row.push({
+        dateKey,
+        day: civil.day,
+        inCurrentMonth: civil.year === year && civil.month === month,
+        isToday: dateKey === todayDateKey,
+        isoWeekday: (d + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7
+      });
+    }
+    weeks.push(row);
+  }
+
+  const monthName = SPANISH_MONTHS_LONG[month] ?? "";
+  const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+  return {
+    year,
+    month,
+    title: `${capitalizedMonth} de ${year}`,
+    weeks
   };
 }
 

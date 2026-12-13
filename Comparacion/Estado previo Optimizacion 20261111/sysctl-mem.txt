@@ -1,0 +1,5 @@
+second level name page_pageable_internal_count in vm.page_pageable_internal_count is invalid
+hw.memsize: 527417344
+hw.physmem: 527417344
+vm.page_free_count: 1375
+hw.pagesize: 4096

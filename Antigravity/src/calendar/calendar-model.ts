@@ -1,12 +1,18 @@
 import {
   addCivilDays,
+  buildCivilMonthGrid,
   buildCivilWeek,
   type CivilDateParts,
+  type CivilMonthGrid,
   type CivilWeekRange,
   createDualClockState,
   type DualClockState,
+  epochDaysFromCivil,
   formatSpanishCivilTime,
   formatSpanishLongDate,
+  isoWeekdayFromEpochDays,
+  nextCivilMonth,
+  parseDateKey,
   toGuayaquilCivilParts,
   type WeekDayCell
 } from "./civil-time";
@@ -132,6 +138,111 @@ export function buildCalendarScreenViewModel(
       allDayEvents: panelAllDay,
       timedEvents: panelTimed,
       totalEventsCount: panelAllDay.length + panelTimed.length
+    }
+  };
+}
+
+export interface DayAgendaViewModel {
+  readonly dateKey: string;
+  readonly longDateLabel: string;
+  readonly allDayEvents: readonly FictitiousCalendarEvent[];
+  readonly timedEvents: readonly FictitiousCalendarEvent[];
+}
+
+export interface BatteryStatusViewModel {
+  readonly levelPercent: number;
+  readonly label: string;
+  readonly source: "simulado";
+}
+
+export interface ThreeColumnCalendarViewModel {
+  readonly viewport: {
+    readonly width: 1024;
+    readonly height: 768;
+    readonly rasterDensity: 1;
+    readonly columnWidthsPx: readonly [307, 410, 307]; // 30% / 40% / 30% de 1024px
+  };
+  readonly fictitiousBanner: string;
+  readonly dualClock: DualClockState;
+  readonly civilTimeLabel: string;
+  readonly leftColumn: {
+    readonly currentMonth: CivilMonthGrid;
+    readonly nextMonth: CivilMonthGrid;
+  };
+  readonly centerColumn: DayAgendaViewModel; // Día actual (Hoy)
+  readonly rightColumn: DayAgendaViewModel; // Día siguiente (Mañana)
+  readonly battery: BatteryStatusViewModel;
+}
+
+export interface BuildThreeColumnInput {
+  readonly civilEpochMs: number;
+  readonly frameCount: number;
+  readonly virtualElapsedMs: number;
+  readonly simulationHz: number;
+  readonly batteryLevelPercent?: number;
+  readonly events?: readonly FictitiousCalendarEvent[];
+}
+
+function buildDayAgenda(
+  events: readonly FictitiousCalendarEvent[],
+  dateKey: string
+): DayAgendaViewModel {
+  const { year, month, day } = parseDateKey(dateKey);
+  const isoWeekday = isoWeekdayFromEpochDays(epochDaysFromCivil(year, month, day));
+  return {
+    dateKey,
+    longDateLabel: formatSpanishLongDate({ year, month, day, isoWeekday }),
+    allDayEvents: getAllDayEventsForDate(events, dateKey),
+    timedEvents: getTimedEventsForDate(events, dateKey)
+  };
+}
+
+/**
+ * Construye el modelo de la vista de 3 columnas (30% / 40% / 30%) para 1024×768 densidad 1:
+ * - Izquierda (307px ≈ 30%): Mes actual arriba y Mes siguiente debajo.
+ * - Centro (410px ≈ 40%): Día actual (Hoy).
+ * - Derecha (307px ≈ 30%): Día siguiente (Mañana).
+ * - Barra inferior: Nivel de batería + hora civil America/Guayaquil + etiqueta [DATOS FICTICIOS].
+ */
+export function buildThreeColumnCalendarViewModel(
+  input: BuildThreeColumnInput
+): ThreeColumnCalendarViewModel {
+  const events = input.events ?? FICTITIOUS_CALENDAR_EVENTS;
+  const dualClock = createDualClockState({
+    frameCount: input.frameCount,
+    virtualElapsedMs: input.virtualElapsedMs,
+    simulationHz: input.simulationHz,
+    civilEpochMs: input.civilEpochMs
+  });
+
+  const today = dualClock.civilClock.civil;
+  const todayKey = today.dateKey;
+  const tomorrowKey = addCivilDays(todayKey, 1);
+  const nextMonthRef = nextCivilMonth(today.year, today.month);
+
+  const rawBattery = input.batteryLevelPercent ?? 84;
+  const clampedBattery = Math.max(0, Math.min(100, Math.round(rawBattery)));
+
+  return {
+    viewport: {
+      width: 1024,
+      height: 768,
+      rasterDensity: 1,
+      columnWidthsPx: [307, 410, 307]
+    },
+    fictitiousBanner: FICTITIOUS_DATA_BANNER,
+    dualClock,
+    civilTimeLabel: formatSpanishCivilTime(today, true),
+    leftColumn: {
+      currentMonth: buildCivilMonthGrid(today.year, today.month, todayKey),
+      nextMonth: buildCivilMonthGrid(nextMonthRef.year, nextMonthRef.month, todayKey)
+    },
+    centerColumn: buildDayAgenda(events, todayKey),
+    rightColumn: buildDayAgenda(events, tomorrowKey),
+    battery: {
+      levelPercent: clampedBattery,
+      label: `Batería: ${clampedBattery}% (simulado)`,
+      source: "simulado"
     }
   };
 }

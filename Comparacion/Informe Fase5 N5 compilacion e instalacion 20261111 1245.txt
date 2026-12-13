@@ -1,0 +1,39 @@
+Informe Fase5 N5 compilacion e instalacion — America/Guayaquil 2026-11-11 12:45:30
+=================================================================
+Autorización de instalación: t241u / pt241u («procede»). Compilación previa ya verificada (t240u), commit 919f158. No se abrió la app, no se reinició el iPad, no se tocó el jailbreak. Temporales SSH borrados. No se imprimieron secretos.
+
+1) Comprobación previa (verificado)
+- App CERRADA (ps no muestra PocketJSiPad2; ya no está el PID 516).
+- Tar local Comparacion\N5-entregas\PocketJSiPad2.app.tar SHA 788324540211d5f765831c9ca8c3c7c872afe50fa92d39f2ca2045c6ab7538d6 (6709760 B), coincidente.
+
+2) Respaldo N4l en el iPad (verificado)
+- Ruta: /var/mobile/Documents/PocketJSiPad2.app.bak-N4l-20261111-124416
+- exe    b2077afdceefc3d6f7540d3c9757c5f80db5eec3a7d9332e79bee87cb3b78c79  (N4l, coincide)
+- pocket b20b14612a5df5b3eb244040c63b2111f4c3f6b9c046f301ed34e05ab310d754  (N4l, coincide)
+- También se guardó pocketjs.status previo en /var/mobile/Documents/pocketjs.status.pre-N5-PocketJSiPad2.app.bak-N4l-20261111-124416
+
+3) Instalación N5 (verificado)
+- HostKey SHA256:+L+gt6jooCWV1o99QXeXorAWRkj6OH+JL9LGHIan3+I verificado. scp -O del tar OK (SHA remoto idéntico).
+- tar extract EXIT 0. Avisos LIBARCHIVE.xattr.com.apple.provenance: los mismos de N4l/N4k; los SHA del exe y del pocket coincidieron.
+- uicache EXIT 0.
+- App sigue CERRADA tras instalar (no se lanzó).
+- exe    a7b116e9d15b616b983c2b6ca3a1349edf29b1f73acd1fa89fde2e0d0438b979  (openssl en el iPad, coincide con la IPA N5)
+- pocket 3972b47eedf5239c92be82447a676fae91951b698d44c282ed86a6b610c1decf  (coincide)
+- buildId 6c2e86e149d8439f71d2ba2112f7a547  (build-receipt.json del bundle instalado, coincide)
+- bundleId dev.local.calendario-ipad2
+
+4) Config backend (verificado, intacta)
+- /var/mobile/Library/Preferences/dev.local.calendario-ipad2.backend.json
+- SHA-256 07cd3808be5d4b81ebd0b99ba7e50c361b72c9d71c5c619b5a17646330192d0e
+- 197 bytes, dueño mobile:mobile, permisos 600. No se mostró el contenido.
+
+SHAs de la compilación N5 (ya verificados en t240u, no se recompiló)
+- IPA      f0a213133076d194602a57c182489d760df66a27e174e60e5b41a72492c28156
+- exe suelto 6a68a1453d802a3e6e0bac0340c15cf8ac165e032e1e7a2c8a444bb9d1022db2
+- host.c   0c5cf5704def385a68893fbab0d7cc6b8abdf53d88612810b1234964cb54a268
+- buildId  6c2e86e149d8439f71d2ba2112f7a547
+- Respaldo Mac: backup-pre-parche-n5-20261111-123853
+
+Estado: N5 INSTALADA, app cerrada, lista para que Joel la abra cuando quiera.
+Informe de compile previo: Comparacion\Informe Fase5 N5 compilacion e instalacion 20261111 1241.txt
+Entregas: Comparacion\N5-entregas

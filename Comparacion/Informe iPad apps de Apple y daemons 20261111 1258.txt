@@ -1,0 +1,133 @@
+Informe iPad: apps de Apple y daemons del sistema — America/Guayaquil 2026-11-11 12:58:17
+================================================================================
+Solo lectura por SSH (pt243u). HostKey verificado. No se borró, desactivó, reinició ni hizo respring.
+Temporales SSH borrados. Sin secretos ni cuentas.
+
+Contexto de Joel: no se trata de quitar paquetes de Cydia, sino de aligerar el iPad 2 (iOS 9.3.5, Carbon) usando el jailbreak: apps de Apple y servicios/daemons. Requisitos de nuestra app: Wi-Fi, DNS, TLS, hora correcta, SpringBoard, y SSH/uicache para instalar.
+
+Fuentes consultadas (no ejecutar ciegamente listas viejas):
+- r/jailbreak, hilo «Safe Launch daemons to remove ios 9.3.5» (2020), sobre un iPad 2 de 512 MiB: recomiendan iCleaner Pro como interfaz, no una lista mágica. AdminLite de iOS 6 ya no existe en 9.3.5.
+- r/jailbreak, «iCleaner LaunchDaemon overview» (2014) y comentario atribuido a Saurik: muchos daemons solo cargan cuando se necesitan; borrarlos del disco es peor que descargarlos.
+- r/jailbreak, lista de «unload» de 2018 (UserActivity, AdTracking, AskPermission, Rapport, NFC, WebBookmarks, SafariCloudHistory, NanoBackup, VideoSubscriber, Tips): útil como pista, pero se probó sobre todo en Electra/iOS 11, no en iPad 2.
+- The iPhone Wiki (Launchd, Services, Category:Daemons): qué hace cada servicio (SpringBoard, installd, configd, mDNSResponder, lockdown, etc.).
+- Listas antiguas tipo ios_LaunchDaemons (pre-iOS 7/8): las tomo con pinzas; varias rutas y nombres ya no aplican.
+
+Estado verificado en este iPad
+- /Applications: 78 entradas, 120,6 MiB en total (111,2 MiB de Apple; Cydia 3,0 MiB; PocketJSiPad2 6,4 MiB).
+- No hay apps de usuario/App Store en /var/mobile/Containers/Bundle/Application ni en /var/mobile/Applications (rutas ausentes). Las únicas no-Apple en /Applications son Cydia y el Calendario (más un ._AppleDouble de 163 B).
+- /System/Library/LaunchDaemons: 254 plists. /System/Library/LaunchAgents no existe en este iOS. En /Library/LaunchDaemons solo OpenSSH, Cydia.Startup y un plist de SpringBoard.
+- launchctl list: 120 trabajos con PID (en ejecución) y ~150 cargados pero inactivos. disabled.plist solo tiene com.apple.bootpd (desactivado) y ftp-proxy; no hay optimizaciones previas.
+- iCloud: hay cuenta iniciada (prefs lo confirman, sin copiar el identificador). iCloud Drive: la app está oculta (show-icloud-drive-app=false) PERO el daemon bird sigue en marcha y en la medición iba al 57 % de CPU y ~9,8 MiB RSS. También corren cloudd, itunescloudd, lakitu, AOSNotification, Find My (findmydeviced y fmfd), llavero en la nube, accountsd.
+- Localización: desactivada (LocationServicesEnabledIn8.0=0). Aun así corre routined (~5,7 MiB).
+- Siri: com.apple.assistant.plist vacío; no aparece assistantd en ejecución. El iPad 2 no tiene Siri oficial.
+- Spotlight/sugerencias: searchd (~7,9 MiB) y suggestd (~5,6 MiB) están en marcha.
+- Game Center: gamed en marcha (~4,9 MiB); hay rastros de uso antiguo, no hace falta para el Calendario.
+- App Store / iTunes Store: itunesstored (~9,5 MiB), storebookkeeperd, softwareupdateservicesd (~12,0 MiB). En un iPad 2 con 9.3.5 no hay OTA útil.
+- Correo: la app Mail estaba en segundo plano (~10,0 MiB). No es un daemon; se cierra desde el multitarea.
+- «Reducir movimiento» ya está activado.
+- El Calendario (N5) estaba abierto (PID 652, ~31 MiB). No se tocó.
+- Particiones (informe anterior): / al 95 % con 102 MiB libres; /var con 8,1 GiB libres. RAM ~512 MiB, ~6,7 MiB realmente libres.
+
+Los RSS de abajo son el tamaño residente medido ahora. Es un techo: hay bibliotecas compartidas, así que al descargar varios daemons no se suma todo. El ahorro real se comprueba midiendo vm_stat / ps después de cada paso.
+
+(a) Apps de Apple: ocultar vs borrar
+Ocultar (mover, no borrar) es más seguro. Borrar de / libera los 102 MiB justos de la partición de sistema, pero en la comunidad se avisa que puede complicar un restore/iTunes; en este modelo ya no hay OTA a iOS 10. No borres nada de / sin una copia.
+
+Candidatas a OCULTAR/MOVER (no se usan para red, SSH ni nuestra app). Tamaño en /Applications (partición /):
+- iBooks.app 26,2 MiB (además hay 632 MiB de libros en /var/mobile/Media/Books: eso se libera solo si se borran los libros, no al ocultar la app).
+- Maps.app 12,5 MiB
+- Podcasts.app 9,7 MiB
+- News.app 9,5 MiB
+- MobileNotes.app 5,8 MiB
+- FindMyFriends.app 5,5 MiB (ocultar la app NO detiene el daemon fmfd)
+- FindMyiPhone.app 4,0 MiB (igual: findmydeviced sigue)
+- Feedback Assistant 2,7 MiB
+- Tips.app 0,4 MiB
+- Game Center 0,9 MiB + GameCenterUIService 0,8 MiB
+- Videos, Photo Booth, iPodOut, ServerDocuments, AdSheet, iCloudDriveApp, etc.: 0,3–0,9 MiB cada una.
+
+Si se movieran las «gordas» (iBooks, Maps, Podcasts, News, Notes, las dos Find My, Feedback): unos ~76 MiB en /, y el sistema pasaría de 102 a ~180 MiB libres. Eso no baja la RAM; solo el disco de sistema.
+
+NO mover ni borrar:
+- Preferences.app (Ajustes), Setup.app, SpringBoard (está en CoreServices), Cydia.app, PocketJSiPad2.app.
+- InCallService / FaceTime / MobileSafari / MobileMail / Contacts / MobileCal / Camera / MobileSlideShow / Music: no hacen falta para el Calendario, pero borrar Safari o Ajustes es mala idea; Mail/Calendario de Apple mejor solo ocultarlos si molestan en el SpringBoard.
+- WebSheet / CoreAuth / PreBoard y otros servicios: son piezas del sistema, no «apps» de usuario.
+
+Cómo (plan, NO ejecutado): crear /var/mobile/Documents/Apps Apple ocultas, mover ahí el .app elegido, luego uicache. Revertir: devolverlo a /Applications y uicache. No uses rm -rf sobre /Applications.
+
+(b) Daemons: candidatos a launchctl unload -w (reversible)
+Comando (cuando Joel lo autorice, uno por uno):
+  launchctl unload -w /System/Library/LaunchDaemons/NOMBRE.plist
+Revertir:
+  launchctl load -w /System/Library/LaunchDaemons/NOMBRE.plist
+Si el iPad no arrancara bien (poco probable si no se toca la lista negra): modo seguro / cargar de nuevo el plist por SSH, o restaurar. Por eso OpenSSH no se toca nunca. No renombrar ni borrar plists del sistema (peor de revertir que unload -w).
+
+Fase 1 — más beneficio, menor riesgo para red/hora/SSH/nuestra app (medido ahora):
+- com.apple.bird (iCloud Drive) — 9,8 MiB y 57 % CPU. La app Drive ya está oculta; el servicio sigue trabajando. El mayor premio.
+- com.apple.softwareupdateservicesd — 12,0 MiB. No hay actualización de iOS en este modelo.
+- com.apple.mobile.softwareupdated — 1,1 MiB. Igual.
+- com.apple.itunesstored — 9,5 MiB. Tienda en segundo plano.
+- com.apple.itunescloudd — 6,2 MiB. Música/datos de iTunes en iCloud.
+- com.apple.storebookkeeperd — 3,3 MiB.
+- com.apple.cloudd — 6,0 MiB. CloudKit.
+- com.apple.searchd — 7,9 MiB. Spotlight.
+- com.apple.suggestd — 5,6 MiB. Sugerencias.
+- com.apple.routined — 5,7 MiB. Ubicaciones frecuentes (la localización ya está off).
+- com.apple.aggregated — 7,7 MiB. Analítica.
+- com.apple.coreduetd + com.apple.DuetHeuristic-BM — 7,6+2,6 MiB. Heurísticas/sugerencias de apps.
+- com.apple.gamed — 4,9 MiB. Game Center.
+- com.apple.tipsd — 2,2 MiB. Consejos.
+- com.apple.geod + com.apple.Maps.mapspushd — 6,0+4,5 MiB. Mapas en segundo plano.
+- com.apple.awdd — 2,3 MiB. Diagnóstico inalámbrico de Apple.
+- com.apple.askpermissiond + com.apple.familynotificationd — 2,8+3,3 MiB. «En familia».
+- com.apple.iad.limitadtrackingd + com.apple.adid — 3,0+1,6 MiB. Publicidad.
+- com.apple.SafariCloudHistoryPushAgent + com.apple.WebBookmarks.webbookmarksd — 2,5+3,5 MiB. Safari/iCloud favoritos e historial.
+- com.apple.healthd — 2,3 MiB. Salud (poco útil en iPad 2).
+- com.apple.CallHistorySyncHelper — 3,2 MiB. Historial de llamadas (este iPad es solo Wi-Fi).
+- com.apple.MobileInternetSharing — 1,2 MiB. Tethering.
+- com.apple.followupd — 2,1 MiB.
+- com.apple.FileProvider / fileproviderd — 2,1 MiB. Hubo crashes de ServerFileProvider.
+
+Suma bruta de RSS de esta fase: del orden de 120–140 MiB, pero el RAM libre real será menor por el solapamiento. Lo más tangible, además de la RAM, es quitar el 57 % de CPU de bird. Tras cada unload, mirar vm_stat y que el Calendario siga pudiendo hablar por HTTPS.
+
+Fase 2 — útil, pero con costo de funciones Apple (preguntar a Joel):
+- Find My: findmydeviced 4,5 MiB + fmfd 3,9 MiB + AOSNotification 3,9 MiB. Si se descargan, este iPad deja de poder localizarse. Riesgo de seguridad si se pierde.
+- Mail/calendario de Apple en la nube: dataaccessd 6,4 MiB, calaccessd 3,9 MiB. No los usa nuestra app (habla con Vercel). Sí los usa Mail/Calendario/Recordatorios de Apple.
+- iCloud Keychain / respaldo: cloudkeychainproxy, sbd, lakitu (~4–7 MiB cada uno). No tocar si Joel usa el llavero o el escrow de iCloud.
+- accountsd (13,5 MiB): concentrador de cuentas. No está en la fase 1: puede romper Mail, App Store e iCloud a la vez. Nuestra app no lo necesita, pero el riesgo colateral es alto.
+- apsd, imagent, identityservicesd: notificaciones push, iMessage, FaceTime. No hacen falta para el Calendario; sí para mensajes de Apple.
+
+Cerrar Mail desde el multitarea (~10 MiB) no requiere jailbreak y se puede hacer ya.
+
+(c) Qué NO tocar
+Red, DNS, TLS, hora (nuestra app):
+- configd, wifid, networkd, networkd_privileged, mDNSResponder / mDNSResponderHelper, nehelper, nsurlsessiond, nsurlstoraged, timed.
+  nsurlsessiond es el que usa el host del Calendario para HTTPS. timed mantiene la hora (certificados TLS).
+
+Escritorio, toques, audio:
+- SpringBoard, backboardd, assertiond, mediaserverd, UserEventAgent-System, cfprefsd, notifyd, powerd, fseventsd.
+
+Instalación / jailbreak / SSH:
+- installd, lsd, containermanagerd, MobileInstallationHelperService, lockdown, fairplayd, securityd, mobile.keybagd, OpenSSH (com.openssh.sshd), Cydia.Startup, patcyh/iocaste (ya cubiertos en el informe de Cydia).
+
+Otros peligrosos:
+- CommCenter y callservicesd: aunque no hay SIM, algunos efectos raros de red/FaceTime se han visto al desactivarlos. No en la primera pasada.
+- locationd: la localización ya está off; desactivar el daemon no aporta mucho y a veces rompe otras cosas.
+- syslogd: está un poco activo (~11 % CPU en la muestra); sirve para diagnosticar. No lo apagues de primeras.
+- No borres ni renombres plists en /System/Library/LaunchDaemons.
+
+Plan reversible (NO se ejecutó)
+0. Condición: SSH funciona, anotar una captura de «launchctl list» y «ps aux» (ya tenemos esta base). Tener a mano el comando de revertir. No hacer un paquete entero de golpe.
+1. Cerrar Mail y otras apps de Apple desde el multitarea. Comprobar el Calendario.
+2. Fase 1, uno a uno, empezando por bird (CPU) y softwareupdateservicesd (RAM):
+     launchctl unload -w /System/Library/LaunchDaemons/com.apple.bird.plist
+   Esperar 30–60 s, ver CPU/RAM y que /api/calendario siga respondiendo en la app. Si algo falla:
+     launchctl load -w /System/Library/LaunchDaemons/com.apple.bird.plist
+3. Repetir con el resto de la fase 1. Si un plist no existiera con ese nombre exacto, buscarlo en /System/Library/LaunchDaemons (launchctl list da la etiqueta).
+4. Solo si Joel acepta perder Find My / Mail de Apple / iMessage, valorar la fase 2, igual de uno en uno.
+5. Disco en /: mover (no borrar) iBooks, News, Podcasts, Maps, Tips, Feedback, Game Center, las Find My, a /var/mobile/Documents/Apps Apple ocultas y ejecutar uicache. Revertir: devolver y uicache. Preferible después de ver que los daemons de la fase 1 están bien.
+6. No instalar iCleaner/Substrate solo para esto: este Carbon no tiene Substrate y añadir tweaks come RAM. launchctl unload -w basta y se revierte sin respring obligatorio. Un reboot mantiene lo desactivado con -w; load -w lo vuelve a dejar permanente.
+
+Criterio de éxito: el Calendario sigue sincronizando por Wi-Fi (TLS), la hora se mantiene, SSH responde, uicache sigue funcionando, y vm_stat muestra más páginas libres. Si el SpringBoard se vuelve inestable, revertir el último daemon y parar.
+
+Nada de esto se aplicó. Hace falta autorización expresa de Joel, paso a paso (sobre todo bird, actualizaciones, tienda y, aparte, Find My).
